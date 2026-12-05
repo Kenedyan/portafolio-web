@@ -75,7 +75,7 @@ export const PROFILE = {
   email: "bau.morales0695@gmail.com",
   phoneDisplay: "(967) 155 6722",
   phoneHref: "tel:+529671556722",
-  githubUrl: "https://github.com/carlosmorales",
+  githubUrl: "https://github.com/Kenedyan",
   linkedinUrl: "https://www.linkedin.com/in/carlos-david-morales-bautista",
   cvUrl: "/cv.pdf",
   avatarUrl: "/perfil.jpg",
@@ -112,7 +112,7 @@ export const PROJECTS: ProjectItem[] = [
       "Flujos automatizados para contratos, gestión de cartera y generación de reportes gerenciales, reduciendo tiempos operativos en un 40% y agilizando reportes en un 30%.",
     stack: ["n8n", "IA Generativa", "APIs", "CRM"],
     demoUrl: "https://n8n.io",
-    codeUrl: "https://github.com/carlosmorales/automatizacion-crm-ia",
+    codeUrl: "https://github.com/Kenedyan/automatizacion-crm-ia",
   },
   {
     id: "taller-lupita-pwa",
@@ -123,7 +123,7 @@ export const PROJECTS: ProjectItem[] = [
       "Sistema comercial vendido para gestión de taller mecánico industrial (v2.6.0). Cuenta con roles separados (Encargado y Terminal de Operador por NIP), asistente de órdenes en 4 pasos, cronómetro de tiempos efectivos y pausas por máquina, evidencias fotográficas, analítica operativa y vista pública de pantallas.",
     stack: ["Next.js", "TypeScript", "Supabase", "Netlify"],
     demoUrl: "https://thunderous-peony-ad8004.netlify.app/",
-    codeUrl: "https://github.com/carlosmorales/taller-lupita-pwa",
+    codeUrl: "https://github.com/Kenedyan/taller-lupita-pwa",
   },
   {
     id: "plataforma-mls",
@@ -134,7 +134,7 @@ export const PROJECTS: ProjectItem[] = [
       "Cartera inmobiliaria en producción (+700 propiedades en San Cristóbal y Tuxtla) conectada en tiempo real a EasyBroker vía proxy PHP. Incluye buscador multicriterio, comparador (hasta 3 inmuebles), favoritos, galería modal, captación, agenda/chat por WhatsApp, modo claro/oscuro y panel CMS.",
     stack: ["API EasyBroker", "Proxy PHP", "Tailwind CSS", "CMS & WhatsApp"],
     demoUrl: "https://www.gabrielinmobiliaria.com/",
-    codeUrl: "https://github.com/carlosmorales/plataforma-inmobiliaria-mls",
+    codeUrl: "https://github.com/Kenedyan/plataforma-inmobiliaria-mls",
   },
   {
     id: "catalogo-italika-3d",
@@ -144,7 +144,7 @@ export const PROJECTS: ProjectItem[] = [
       "Visualizador web interactivo de modelos de motocicletas en 3D con navegación fluida y presentación comercial.",
     stack: ["Next.js", "React Three Fiber", "Tailwind CSS"],
     demoUrl: "https://italika-3d-viewer.vercel.app",
-    codeUrl: "https://github.com/carlosmorales/catalogo-3d-italika",
+    codeUrl: "https://github.com/Kenedyan/catalogo-3d-italika",
   },
   {
     id: "erp-universitario",
@@ -154,7 +154,7 @@ export const PROJECTS: ProjectItem[] = [
       "Arquitectura de base de datos relacional y módulos administrativos para tesorería, control escolar y estados de cuenta estudiantiles.",
     stack: ["Next.js", "Prisma", "PostgreSQL", "SQL"],
     demoUrl: "https://erp-universitario-demo.vercel.app",
-    codeUrl: "https://github.com/carlosmorales/sistema-erp-universitario",
+    codeUrl: "https://github.com/Kenedyan/sistema-erp-universitario",
   },
   {
     id: "laboratorios-soc-infra",
@@ -166,7 +166,7 @@ export const PROJECTS: ProjectItem[] = [
       "Documentación técnica de análisis de alertas SIEM, enumeración web, redes VPN/Active Directory y planes de respaldo (DRP).",
     stack: ["TryHackMe", "Cisco CCNA", "Linux", "VPN/AD"],
     demoUrl: "https://tryhackme.com",
-    codeUrl: "https://github.com/carlosmorales/soc-l1-infra-labs",
+    codeUrl: "https://github.com/Kenedyan/soc-l1-infra-labs",
   },
 ];
 
@@ -187,7 +187,7 @@ export const SOC_LOGBOOK: SocLogbookData = {
   // Reemplaza "TU_ID" por el userPublicId de tu sección "Public Badge" en TryHackMe
   tryhackmePublicId: "TU_ID",
   tryhackmeProfileUrl: "https://tryhackme.com/p/bau.morales0695",
-  repoUrl: "https://github.com/carlosmorales/soc-l1-infra-labs",
+  repoUrl: "https://github.com/Kenedyan/soc-l1-infra-labs",
   scenarios: [
     {
       title: "Triaje y priorización de alertas SIEM",
