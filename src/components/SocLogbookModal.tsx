@@ -1,0 +1,281 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import {
+  Award,
+  CheckCircle2,
+  ExternalLink,
+  Shield,
+  Terminal,
+  X,
+} from "lucide-react";
+import { SOC_LOGBOOK } from "@/data/portfolio";
+import { GitHubIcon } from "./BrandIcons";
+
+export function SocLogbookModal() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
+
+  const badgeUrl = `https://tryhackme.com/api/v2/badges/public-profile?userPublicId=${SOC_LOGBOOK.tryhackmePublicId}`;
+  const hasCustomPublicId =
+    Boolean(SOC_LOGBOOK.tryhackmePublicId) &&
+    SOC_LOGBOOK.tryhackmePublicId !== "TU_ID";
+
+  const modalContent =
+    isOpen && typeof document !== "undefined"
+      ? createPortal(
+          <div
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+            onClick={() => setIsOpen(false)}
+            role="presentation"
+          >
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="soc-logbook-modal-title"
+              onClick={(e) => e.stopPropagation()}
+              className="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-700/90 bg-[#0F172A] shadow-2xl shadow-[#38BDF8]/10"
+            >
+              {/* Modal Header */}
+              <div className="flex items-start justify-between gap-4 border-b border-slate-800 bg-[#1E293B]/70 px-6 py-5">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#38BDF8]/40 bg-[#38BDF8]/15 text-[#38BDF8]">
+                    <Terminal className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3
+                        id="soc-logbook-modal-title"
+                        className="text-lg font-bold text-white sm:text-xl"
+                      >
+                        Bitácora SOC Level 1 &amp; Redes
+                      </h3>
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#10B981]/40 bg-[#10B981]/15 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#10B981]">
+                        <span className="relative flex h-2 w-2">
+                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-75" />
+                          <span className="relative inline-flex h-2 w-2 rounded-full bg-[#10B981]" />
+                        </span>
+                        En curso
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-xs text-slate-400">
+                      Registro técnico de prácticas Blue Team, análisis SIEM y
+                      hardening
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  aria-label="Cerrar bitácora SOC"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-700 bg-slate-900/80 text-slate-300 transition-colors hover:border-[#38BDF8]/60 hover:text-white"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+
+              {/* Scrollable Body */}
+              <div className="space-y-6 overflow-y-auto px-6 py-6">
+                {/* Progress Bar */}
+                <div className="rounded-xl border border-slate-800 bg-[#1E293B]/65 p-4">
+                  <div className="mb-2.5 flex items-center justify-between gap-2 text-xs sm:text-sm">
+                    <span className="font-semibold text-white">
+                      {SOC_LOGBOOK.pathLabel}
+                    </span>
+                    <span className="font-mono font-bold text-[#10B981]">
+                      {SOC_LOGBOOK.progressPercent}%
+                    </span>
+                  </div>
+                  <div
+                    role="progressbar"
+                    aria-valuenow={SOC_LOGBOOK.progressPercent}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-label="Progreso en ruta SOC Level 1"
+                    className="h-2.5 w-full overflow-hidden rounded-full bg-slate-900"
+                  >
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-[#10B981] to-[#38BDF8] transition-all duration-500"
+                      style={{ width: `${SOC_LOGBOOK.progressPercent}%` }}
+                    />
+                  </div>
+                  <p className="mt-2 font-mono text-[11px] text-slate-400">
+                    Entrenamiento continuo en detección de amenazas, respuesta
+                    inicial L1 y redes Cisco CCNA.
+                  </p>
+                </div>
+
+                {/* Practiced Labs & Scenarios */}
+                <div>
+                  <h4 className="mb-3 flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#38BDF8]">
+                    <Shield className="h-3.5 w-3.5" aria-hidden="true" />
+                    Laboratorios y Escenarios Practicados
+                  </h4>
+
+                  <ul className="space-y-2.5">
+                    {SOC_LOGBOOK.scenarios.map((scenario) => (
+                      <li
+                        key={scenario.title}
+                        className="flex flex-col justify-between gap-2 rounded-xl border border-slate-800 bg-[#1E293B]/55 p-3.5 sm:flex-row sm:items-center"
+                      >
+                        <div className="flex items-start gap-2.5">
+                          <CheckCircle2
+                            className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]"
+                            aria-hidden="true"
+                          />
+                          <div>
+                            <p className="text-sm font-medium text-white">
+                              {scenario.title}
+                            </p>
+                            <p className="text-xs text-slate-400">
+                              {scenario.focus}
+                            </p>
+                          </div>
+                        </div>
+
+                        <span className="w-fit shrink-0 rounded-md border border-[#10B981]/30 bg-[#10B981]/10 px-2.5 py-1 font-mono text-[11px] font-medium text-[#10B981]">
+                          {scenario.tool}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* TryHackMe Public Badge Container */}
+                <div className="rounded-xl border border-slate-800 bg-[#1E293B]/55 p-4">
+                  <div className="mb-3 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <Award
+                        className="h-4 w-4 text-[#38BDF8]"
+                        aria-hidden="true"
+                      />
+                      <span className="text-xs font-semibold uppercase tracking-wider text-slate-200">
+                        Badge Público TryHackMe
+                      </span>
+                    </div>
+                    <span className="font-mono text-[11px] text-[#10B981]">
+                      tryhackme.com
+                    </span>
+                  </div>
+
+                  {hasCustomPublicId ? (
+                    <div className="flex justify-center overflow-hidden rounded-lg border border-slate-800 bg-[#0F172A] p-2">
+                      <iframe
+                        src={badgeUrl}
+                        title="Badge público de TryHackMe de Carlos David Morales Bautista"
+                        className="h-[88px] w-full max-w-[340px] border-0"
+                        loading="lazy"
+                      />
+                    </div>
+                  ) : (
+                    <div className="space-y-3 rounded-lg border border-slate-700/80 bg-[#0F172A]/90 p-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <p className="font-mono text-sm font-semibold text-white">
+                            @{SOC_LOGBOOK.tryhackmeUsername}
+                          </p>
+                          <p className="text-xs text-[#38BDF8]">
+                            Nivel {SOC_LOGBOOK.tryhackmeLevel}
+                          </p>
+                        </div>
+
+                        <div className="flex flex-wrap gap-1.5">
+                          <span className="rounded-md border border-[#10B981]/35 bg-[#10B981]/10 px-2 py-0.5 font-mono text-[11px] text-[#10B981]">
+                            {SOC_LOGBOOK.tryhackmeRanking}
+                          </span>
+                          <span className="rounded-md border border-slate-700 bg-slate-800/80 px-2 py-0.5 font-mono text-[11px] text-slate-200">
+                            Liga {SOC_LOGBOOK.tryhackmeLeague}
+                          </span>
+                          <span className="rounded-md border border-[#38BDF8]/35 bg-[#38BDF8]/10 px-2 py-0.5 font-mono text-[11px] text-[#38BDF8]">
+                            Badge: {SOC_LOGBOOK.tryhackmeBadgeName}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="border-t border-slate-800 pt-2.5">
+                        <p className="mb-1.5 font-mono text-[11px] text-slate-400">
+                          Salas completadas ({SOC_LOGBOOK.completedRooms.length}):
+                        </p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {SOC_LOGBOOK.completedRooms.map((room) => (
+                            <span
+                              key={room}
+                              className="rounded border border-slate-800 bg-[#1E293B] px-2 py-0.5 text-[11px] text-slate-200"
+                            >
+                              {room}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <p className="border-t border-slate-800/80 pt-2 font-mono text-[10px] text-slate-400">
+                        Embed iframe listo:{" "}
+                        <span className="text-[#38BDF8]">{badgeUrl}</span>
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Modal Footer */}
+              <div className="flex flex-col gap-3 border-t border-slate-800 bg-[#1E293B]/70 px-6 py-4 sm:flex-row">
+                <a
+                  href={SOC_LOGBOOK.tryhackmeProfileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#38BDF8] px-4 py-2.5 text-xs font-semibold text-slate-950 transition-all hover:bg-sky-300"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  Ver perfil oficial en TryHackMe
+                </a>
+
+                <a
+                  href={SOC_LOGBOOK.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-700 bg-[#0F172A] px-4 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-[#38BDF8]/60 hover:text-white"
+                >
+                  <GitHubIcon className="h-3.5 w-3.5" />
+                  Repositorio en GitHub
+                </a>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )
+      : null;
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setIsOpen(true)}
+        className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[#38BDF8]/15 px-3.5 py-2.5 text-xs font-semibold text-[#38BDF8] transition-all duration-200 hover:bg-[#38BDF8] hover:text-slate-950"
+      >
+        <Shield className="h-3.5 w-3.5" aria-hidden="true" />
+        Ver Bitácora SOC
+      </button>
+      {modalContent}
+    </>
+  );
+}

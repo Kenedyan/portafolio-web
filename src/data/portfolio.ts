@@ -1,0 +1,321 @@
+export interface NavLink {
+  label: string;
+  href: string;
+}
+
+export interface KpiMetric {
+  value: string;
+  label: string;
+  href?: string;
+  isLiveStatus?: boolean;
+}
+
+export interface ProjectItem {
+  id: string;
+  anchorId?: string;
+  title: string;
+  category: string;
+  description: string;
+  stack: string[];
+  demoUrl: string;
+  codeUrl: string;
+  liveBadge?: string;
+}
+
+export interface SocLabScenario {
+  title: string;
+  focus: string;
+  tool: string;
+}
+
+export interface SocLogbookData {
+  pathLabel: string;
+  progressPercent: number;
+  tryhackmeUsername: string;
+  tryhackmeLevel: string;
+  tryhackmeRanking: string;
+  tryhackmeLeague: string;
+  tryhackmeBadgeName: string;
+  completedRooms: string[];
+  tryhackmePublicId: string;
+  tryhackmeProfileUrl: string;
+  repoUrl: string;
+  scenarios: SocLabScenario[];
+}
+
+export interface SkillCategory {
+  id: string;
+  title: string;
+  subtitle: string;
+  skills: string[];
+}
+
+export interface TimelineItem {
+  id: string;
+  role: string;
+  organization: string;
+  period: string;
+  type: "experience" | "education";
+  description: string;
+  impactBadge?: string;
+}
+
+export const PROFILE = {
+  name: "Carlos David Morales Bautista",
+  shortName: "Carlos Morales",
+  initials: "CM",
+  degree:
+    "Licenciado en Informática Administrativa · Maestría en Bases de Datos",
+  title:
+    "Desarrollador Web, Automatización con IA & Soporte TI / Ciberseguridad SOC L1",
+  summary:
+    "Especialista en Tecnologías de la Información y Bases de Datos con experiencia en sectores inmobiliario, financiero y retail. Enfocado en optimizar operaciones mediante desarrollo web, automatización con IA generativa, administración de infraestructura/redes y seguridad informática.",
+  location: "San Cristóbal de las Casas, Chiapas",
+  availability: "Disponible · San Cristóbal de las Casas o Remoto",
+  email: "bau.morales0695@gmail.com",
+  phoneDisplay: "(967) 155 6722",
+  phoneHref: "tel:+529671556722",
+  githubUrl: "https://github.com/carlosmorales",
+  linkedinUrl: "https://www.linkedin.com/in/carlos-david-morales-bautista",
+  cvUrl: "/cv.pdf",
+  avatarUrl: "/perfil.jpg",
+} as const;
+
+export const NAV_LINKS: NavLink[] = [
+  { label: "Inicio", href: "#inicio" },
+  { label: "Sobre mí", href: "#sobre-mi" },
+  { label: "Proyectos", href: "#proyectos" },
+  { label: "Habilidades", href: "#habilidades" },
+  { label: "Trayectoria", href: "#trayectoria" },
+  { label: "Contacto", href: "#contacto" },
+];
+
+export const HERO_KPIS: KpiMetric[] = [
+  { value: "-40%", label: "Tiempos operativos con IA" },
+  { value: "+30%", label: "Agilidad en reportes gerenciales" },
+  { value: "-25%", label: "Fallos operativos TI" },
+  { value: "99%", label: "Cumplimiento SLA" },
+  {
+    value: "SOC Level 1",
+    label: "Blue Team & Análisis SIEM | TryHackMe",
+    href: "#proyecto-laboratorios-soc",
+    isLiveStatus: true,
+  },
+];
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    id: "automatizacion-ia-crm",
+    title: "Automatización Documental y CRM con IA",
+    category: "IA & Automatización",
+    description:
+      "Flujos automatizados para contratos, gestión de cartera y generación de reportes gerenciales, reduciendo tiempos operativos en un 40% y agilizando reportes en un 30%.",
+    stack: ["n8n", "IA Generativa", "APIs", "CRM"],
+    demoUrl: "https://n8n.io",
+    codeUrl: "https://github.com/carlosmorales/automatizacion-crm-ia",
+  },
+  {
+    id: "taller-lupita-pwa",
+    title: "Taller Lupita PWA | Precisión que Impulsa",
+    category: "SaaS Industrial · PWA",
+    liveBadge: "Vendido · En producción",
+    description:
+      "Sistema comercial vendido para gestión de taller mecánico industrial (v2.6.0). Cuenta con roles separados (Encargado y Terminal de Operador por NIP), asistente de órdenes en 4 pasos, cronómetro de tiempos efectivos y pausas por máquina, evidencias fotográficas, analítica operativa y vista pública de pantallas.",
+    stack: ["Next.js", "TypeScript", "Supabase", "Netlify"],
+    demoUrl: "https://thunderous-peony-ad8004.netlify.app/",
+    codeUrl: "https://github.com/carlosmorales/taller-lupita-pwa",
+  },
+  {
+    id: "plataforma-mls",
+    title: "Plataforma Inmobiliaria MLS | Gabriel González iad",
+    category: "PropTech & APIs",
+    liveBadge: "En producción",
+    description:
+      "Cartera inmobiliaria en producción (+700 propiedades en San Cristóbal y Tuxtla) conectada en tiempo real a EasyBroker vía proxy PHP. Incluye buscador multicriterio, comparador (hasta 3 inmuebles), favoritos, galería modal, captación, agenda/chat por WhatsApp, modo claro/oscuro y panel CMS.",
+    stack: ["API EasyBroker", "Proxy PHP", "Tailwind CSS", "CMS & WhatsApp"],
+    demoUrl: "https://www.gabrielinmobiliaria.com/",
+    codeUrl: "https://github.com/carlosmorales/plataforma-inmobiliaria-mls",
+  },
+  {
+    id: "catalogo-italika-3d",
+    title: "Catálogo Interactivo 3D Italika",
+    category: "Visualización 3D Web",
+    description:
+      "Visualizador web interactivo de modelos de motocicletas en 3D con navegación fluida y presentación comercial.",
+    stack: ["Next.js", "React Three Fiber", "Tailwind CSS"],
+    demoUrl: "https://italika-3d-viewer.vercel.app",
+    codeUrl: "https://github.com/carlosmorales/catalogo-3d-italika",
+  },
+  {
+    id: "erp-universitario",
+    title: "Sistema ERP Universitario",
+    category: "Arquitectura de Datos",
+    description:
+      "Arquitectura de base de datos relacional y módulos administrativos para tesorería, control escolar y estados de cuenta estudiantiles.",
+    stack: ["Next.js", "Prisma", "PostgreSQL", "SQL"],
+    demoUrl: "https://erp-universitario-demo.vercel.app",
+    codeUrl: "https://github.com/carlosmorales/sistema-erp-universitario",
+  },
+  {
+    id: "laboratorios-soc-infra",
+    anchorId: "proyecto-laboratorios-soc",
+    title: "Laboratorios SOC Level 1 & Redes",
+    category: "Ciberseguridad & Redes",
+    liveBadge: "En curso",
+    description:
+      "Documentación técnica de análisis de alertas SIEM, enumeración web, redes VPN/Active Directory y planes de respaldo (DRP).",
+    stack: ["TryHackMe", "Cisco CCNA", "Linux", "VPN/AD"],
+    demoUrl: "https://tryhackme.com",
+    codeUrl: "https://github.com/carlosmorales/soc-l1-infra-labs",
+  },
+];
+
+export const SOC_LOGBOOK: SocLogbookData = {
+  pathLabel: "SOC Level 1 (TryHackMe - En curso)",
+  // Actualiza este porcentaje conforme avances en la ruta SOC Level 1
+  progressPercent: 65,
+  tryhackmeUsername: "bau.morales0695",
+  tryhackmeLevel: "0x2 Apprentice",
+  tryhackmeRanking: "Top 65%",
+  tryhackmeLeague: "Bronze",
+  tryhackmeBadgeName: "First Four",
+  completedRooms: [
+    "Security Analyst Intro",
+    "SOC Role in Blue Team",
+    "Humans as Attack Vectors",
+  ],
+  // Reemplaza "TU_ID" por el userPublicId de tu sección "Public Badge" en TryHackMe
+  tryhackmePublicId: "TU_ID",
+  tryhackmeProfileUrl: "https://tryhackme.com/p/bau.morales0695",
+  repoUrl: "https://github.com/carlosmorales/soc-l1-infra-labs",
+  scenarios: [
+    {
+      title: "Triaje y priorización de alertas SIEM",
+      focus: "Correlación de eventos, severidad y escalamiento L1",
+      tool: "SIEM / Logs",
+    },
+    {
+      title: "Investigación de tráfico sospechoso y nodos Tor",
+      focus: "Inspección de paquetes, IOCs y detección de anonimización",
+      tool: "Wireshark / Threat Intel",
+    },
+    {
+      title: "Descarte de falsos positivos en servidores",
+      focus: "Validación de procesos, endpoints y comportamiento legítimo",
+      tool: "Linux / Windows Logs",
+    },
+    {
+      title: "Enumeración de directorios web (DirBuster)",
+      focus: "Identificación de rutas expuestas y superficie de ataque",
+      tool: "DirBuster / HTTP",
+    },
+    {
+      title: "Mitigación y reglas de firewall",
+      focus: "Contención inicial, bloqueo de IPs maliciosas y hardening",
+      tool: "Firewall / Cisco CCNA",
+    },
+  ],
+};
+
+export const SKILL_CATEGORIES: SkillCategory[] = [
+  {
+    id: "web-dev",
+    title: "Desarrollo Web",
+    subtitle:
+      "Aplicaciones web modernas, rápidas y mantenibles orientadas a resultados.",
+    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "APIs REST"],
+  },
+  {
+    id: "ai-data-automation",
+    title: "IA, Datos & Automatización",
+    subtitle:
+      "Flujos inteligentes, modelado relacional e integración de datos.",
+    skills: [
+      "IA Generativa",
+      "n8n",
+      "SQL",
+      "PostgreSQL",
+      "Supabase",
+      "Prisma",
+    ],
+  },
+  {
+    id: "support-networks",
+    title: "Soporte TI & Redes",
+    subtitle:
+      "Continuidad operativa, administración de infraestructura y respaldos críticos.",
+    skills: [
+      "Mantenimiento PC",
+      "Windows / Linux",
+      "Redes",
+      "VPN",
+      "Active Directory",
+      "Respaldos (DRP)",
+    ],
+  },
+  {
+    id: "security-management",
+    title: "Ciberseguridad & Gestión",
+    subtitle:
+      "Monitoreo defensivo de alertas, operación bajo SLAs y gestión empresarial.",
+    skills: [
+      "SOC Level 1 (TryHackMe)",
+      "Cisco CCNA (en curso)",
+      "Gestión de CRM",
+      "Reportes y SLAs",
+    ],
+  },
+];
+
+export const TIMELINE_ITEMS: TimelineItem[] = [
+  {
+    id: "iad-2025-2026",
+    role: "Administrador de Inmobiliaria y Operaciones",
+    organization: "Inmobiliaria IAD",
+    period: "2025 – 2026",
+    type: "experience",
+    impactBadge: "-40% tiempos operativos · +30% agilidad en reportes · 99% SLA",
+    description:
+      "Administración de cartera (+700 inmuebles), desarrollo del portal inmobiliario conectado a EasyBroker (gabrielinmobiliaria.com) y parametrización de CRM corporativo (+30% agilidad en reportes). Implementación de flujos con IA generativa para automatizar contratos (-40% tiempos operativos) y atención con SLA del 99%.",
+  },
+  {
+    id: "alsol-cafi-2024-2025",
+    role: "Especialista en Atención Técnica y Soporte TI",
+    organization: "Alsol CAFI",
+    period: "2024 – 2025",
+    type: "experience",
+    impactBadge: "+50 usuarios · -25% fallos operativos · 100% protección de datos",
+    description:
+      "Resolución de incidencias para más de 50 usuarios del sector financiero bajo estrictos SLAs. Mantenimiento preventivo, redes (VPN/Active Directory) y respaldos (DRP), reduciendo fallos operativos en 25% y protegiendo el 100% de la información.",
+  },
+  {
+    id: "orged-movil-2022-2023",
+    role: "Atención al Cliente y Mantenimiento Técnico",
+    organization: "Orged Móvil",
+    period: "2022 – 2023",
+    type: "experience",
+    impactBadge: "95% satisfacción del cliente",
+    description:
+      "Recepción, diagnóstico técnico y seguimiento administrativo de equipos de cómputo, alcanzando un 95% de satisfacción del cliente.",
+  },
+  {
+    id: "maestria-uach-2020-2022",
+    role: "Maestría en Bases de Datos",
+    organization: "Universidad de los Altos de Chiapas",
+    period: "2020 – 2022",
+    type: "education",
+    impactBadge: "Posgrado en Arquitectura & Datos",
+    description:
+      "Especialización en arquitectura, modelado y administración de bases de datos relacionales (SQL, PostgreSQL) e integridad de la información.",
+  },
+  {
+    id: "licenciatura-mesoamericana-2015-2020",
+    role: "Licenciatura en Informática Administrativa",
+    organization: "Universidad Mesoamericana",
+    period: "2015 – 2020",
+    type: "education",
+    impactBadge: "Graduado con Honores",
+    description:
+      "Graduado con Honores. Formación integral en gestión administrativa, análisis de sistemas y optimización tecnológica empresarial.",
+  },
+];
