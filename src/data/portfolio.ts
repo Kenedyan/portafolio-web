@@ -28,6 +28,12 @@ export interface SocLabScenario {
   tool: string;
 }
 
+export interface SocAlertPlatform {
+  solution: string;
+  examples: string;
+  description: string;
+}
+
 export interface SocLogbookData {
   pathLabel: string;
   progressPercent: number;
@@ -41,6 +47,7 @@ export interface SocLogbookData {
   tryhackmeProfileUrl: string;
   repoUrl: string;
   scenarios: SocLabScenario[];
+  alertPlatforms: SocAlertPlatform[];
 }
 
 export interface SkillCategory {
@@ -215,6 +222,32 @@ export const SOC_LOGBOOK: SocLogbookData = {
       tool: "Firewall / Cisco CCNA",
     },
   ],
+  alertPlatforms: [
+    {
+      solution: "Sistema SIEM",
+      examples: "Splunk ES, Elastic",
+      description:
+        "SIEM cuenta con sólidas capacidades de gestión de alertas y es una opción perfecta para la mayoría de los equipos SOC.",
+    },
+    {
+      solution: "EDR o NDR",
+      examples: "MS Defender, CrowdStrike",
+      description:
+        "Aunque EDR y NDR proporcionan sus propios paneles de alerta, se prefiere utilizar SIEM o SOAR.",
+    },
+    {
+      solution: "Sistema SOAR",
+      examples: "Splunk SOAR, Cortex SOAR",
+      description:
+        "Los equipos SOC más grandes pueden utilizar SOAR para agregar y centralizar alertas de múltiples soluciones.",
+    },
+    {
+      solution: "Sistema ITSM",
+      examples: "Jira, TheHive",
+      description:
+        "Algunos equipos configuran una gestión de tickets personalizada (ITSM) usando soluciones dedicadas o herramientas adaptables como Trello.",
+    },
+  ],
 };
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
@@ -261,6 +294,10 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     skills: [
       "SOC Level 1 (TryHackMe)",
       "Cisco CCNA (en curso)",
+      "SIEM (Splunk ES / Elastic)",
+      "EDR / NDR (MS Defender / CrowdStrike)",
+      "SOAR (Splunk / Cortex)",
+      "ITSM (Jira / TheHive)",
       "Gestión de CRM",
       "Reportes y SLAs",
     ],

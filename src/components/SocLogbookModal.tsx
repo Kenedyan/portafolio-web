@@ -6,6 +6,7 @@ import {
   Award,
   CheckCircle2,
   ExternalLink,
+  Layers,
   Shield,
   Terminal,
   X,
@@ -159,6 +160,48 @@ export function SocLogbookModal() {
                       </li>
                     ))}
                   </ul>
+                </div>
+
+                {/* Alert Management Platforms Table */}
+                <div>
+                  <h4 className="mb-3 flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#38BDF8]">
+                    <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+                    Plataformas de gestión de alertas
+                  </h4>
+
+                  <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#1E293B]/55">
+                    <div className="overflow-x-auto">
+                      <table className="w-full border-collapse text-left text-xs">
+                        <thead>
+                          <tr className="border-b border-slate-800 bg-slate-900/70 font-mono text-[11px] uppercase tracking-wider text-slate-300">
+                            <th className="px-3.5 py-2.5">Solución</th>
+                            <th className="px-3.5 py-2.5">Ejemplos</th>
+                            <th className="px-3.5 py-2.5">Descripción</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-800/80">
+                          {SOC_LOGBOOK.alertPlatforms.map((platform) => (
+                            <tr
+                              key={platform.solution}
+                              className="transition-colors hover:bg-slate-800/40"
+                            >
+                              <td className="whitespace-nowrap px-3.5 py-3 font-semibold text-white">
+                                {platform.solution}
+                              </td>
+                              <td className="whitespace-nowrap px-3.5 py-3">
+                                <span className="inline-block rounded-md border border-[#10B981]/30 bg-[#10B981]/10 px-2 py-0.5 font-mono text-[11px] font-medium text-[#10B981]">
+                                  {platform.examples}
+                                </span>
+                              </td>
+                              <td className="px-3.5 py-3 leading-relaxed text-slate-300">
+                                {platform.description}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
                 </div>
 
                 {/* TryHackMe Public Badge Container */}
