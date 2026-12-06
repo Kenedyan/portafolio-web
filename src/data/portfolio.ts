@@ -23,6 +23,7 @@ export interface ProjectItem {
   codeUrl: string;
   liveBadge?: string;
   statusVariant?: ProjectStatusVariant;
+  fullWidth?: boolean;
 }
 
 export interface SocLabScenario {
@@ -145,8 +146,8 @@ export const PROJECTS: ProjectItem[] = [
     liveBadge: "En producción",
     statusVariant: "production",
     description:
-      "Implementación de flujos automatizados con n8n e IA generativa para gestión de contactos, parametrización de CRM y generación rápida de documentos administrativos y contratos, reduciendo tiempos operativos en un 40% y agilizando reportes en un 30%.",
-    stack: ["n8n", "IA Generativa", "APIs REST", "CRM"],
+      "Implementación de flujos automatizados con n8n, GoHighLevel e IA generativa (y adopción inicial de Kerys) para gestión de contactos, parametrización de CRM y generación rápida de documentos administrativos y contratos (-40% tiempos operativos y +30% agilidad en reportes).",
+    stack: ["n8n", "GoHighLevel", "Kerys", "IA Generativa", "APIs REST"],
     codeUrl: "https://github.com/Kenedyan/automatizacion-crm-ia",
   },
   {
@@ -182,6 +183,18 @@ export const PROJECTS: ProjectItem[] = [
       "Prototipo de interfaz interactiva en 3D construido con React Three Fiber y Next.js para explorar modelos de motocicletas en el navegador con control orbital e iluminación en tiempo real.",
     stack: ["Next.js", "React Three Fiber", "Tailwind CSS"],
     codeUrl: "https://github.com/Kenedyan/catalogo-3d-italika",
+  },
+  {
+    id: "blockchain-activos",
+    title: "Blockchain, Criptomoneda Propia & Documentos Inmutables",
+    category: "Blockchain · Proyecto Propio",
+    liveBadge: "Proyecto experimental",
+    statusVariant: "prototype",
+    fullWidth: true,
+    description:
+      "Desarrollo experimental propio de una criptomoneda (token / Smart Contract) junto con un esquema de registro y verificación documental en blockchain orientado a garantizar la integridad e inmutabilidad criptográfica de archivos.",
+    stack: ["Blockchain", "Smart Contracts", "Criptomoneda propia", "Integridad Documental"],
+    codeUrl: "https://github.com/Kenedyan",
   },
 ];
 
@@ -264,20 +277,31 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     title: "Desarrollo Web",
     subtitle:
       "Aplicaciones web modernas, rápidas y mantenibles orientadas a resultados.",
-    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "APIs REST"],
+    skills: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "APIs REST",
+      "Blockchain / Smart Contracts",
+    ],
   },
   {
     id: "ai-data-automation",
     title: "IA, Datos & Automatización",
     subtitle:
-      "Flujos inteligentes, modelado relacional e integración de datos.",
+      "Flujos inteligentes, modelado relacional, CRM automatizado e integración de datos.",
     skills: [
       "IA Generativa",
       "n8n",
+      "GoHighLevel (flujos)",
+      "Kerys (uso inicial)",
       "SQL",
       "PostgreSQL",
       "Supabase",
       "Prisma",
+      "Neon",
+      "Power BI",
     ],
   },
   {
@@ -306,6 +330,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       "EDR / NDR (MS Defender / CrowdStrike)",
       "SOAR (Splunk / Cortex)",
       "ITSM (Jira / TheHive)",
+      "Control documental y expedientes",
       "Gestión de CRM",
       "Reportes y SLAs",
     ],
@@ -321,7 +346,7 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     type: "experience",
     impactBadge: "-40% tiempos operativos · +30% agilidad en reportes · 99% SLA",
     description:
-      "Administración de cartera (+700 inmuebles), desarrollo del portal inmobiliario conectado a EasyBroker (gabrielinmobiliaria.com) y parametrización de CRM corporativo (+30% agilidad en reportes). Implementación de flujos con IA generativa para automatizar contratos (-40% tiempos operativos) y atención con SLA del 99%.",
+      "Administración de cartera (+700 inmuebles), desarrollo del portal inmobiliario conectado a EasyBroker (gabrielinmobiliaria.com) y parametrización de CRM corporativo (+30% agilidad en reportes). Implementación de flujos automatizados con n8n, GoHighLevel e IA generativa para contratos (-40% tiempos operativos) y atención con SLA del 99%.",
   },
   {
     id: "alsol-cafi-2024-2025",

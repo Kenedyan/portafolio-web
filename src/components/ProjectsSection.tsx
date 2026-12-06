@@ -2,6 +2,7 @@ import {
   Bot,
   Box,
   Building2,
+  Coins,
   ExternalLink,
   FolderCode,
   GraduationCap,
@@ -39,6 +40,7 @@ const PROJECT_ICONS: Record<string, typeof Wrench> = {
   "catalogo-italika-3d": Box,
   "erp-universitario": GraduationCap,
   "laboratorios-soc-infra": ShieldAlert,
+  "blockchain-activos": Coins,
 };
 
 export function ProjectsSection() {
@@ -81,7 +83,13 @@ export function ProjectsSection() {
               BADGE_STYLES[project.statusVariant ?? "production"];
 
             return (
-              <ScrollReveal key={project.id} delayMs={index * 70}>
+              <ScrollReveal
+                key={project.id}
+                delayMs={index * 70}
+                className={
+                  project.fullWidth ? "md:col-span-2 lg:col-span-3" : ""
+                }
+              >
                 <article
                   id={project.anchorId}
                   className="spotlight-card group flex h-full scroll-mt-24 flex-col justify-between rounded-2xl border border-slate-800/90 bg-[#1E293B]/90 p-6 transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#38BDF8]/10"
