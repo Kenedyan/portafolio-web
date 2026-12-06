@@ -15,7 +15,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 6 0 obj
-<< /Length 3096 >>
+<< /Length 3130 >>
 stream
 BT
 /F2 17 Tf
@@ -74,22 +74,22 @@ BT
 (PROYECTOS DESTACADOS) Tj
 /F1 9.5 Tf
 1 0 0 1 50 423 Tm
-(- Automatizacion Documental y CRM con IA \(n8n, IA Generativa, APIs, CRM\)) Tj
+(- Taller Lupita PWA [Vendido / En produccion] \(thunderous-peony-ad8004.netlify.app\)) Tj
 /F1 9.5 Tf
 1 0 0 1 50 409 Tm
-(- Taller Lupita PWA \(thunderous-peony-ad8004.netlify.app - Next.js, TypeScript, Supabase\)) Tj
+(- Plataforma Inmobiliaria MLS [En produccion] \(gabrielinmobiliaria.com - API EasyBroker\)) Tj
 /F1 9.5 Tf
 1 0 0 1 50 395 Tm
-(- Plataforma Inmobiliaria MLS \(gabrielinmobiliaria.com - EasyBroker API, Proxy PHP, CMS\)) Tj
+(- Automatizacion de Flujos y CRM iad [En produccion] \(n8n, IA Generativa, APIs, CRM\)) Tj
 /F1 9.5 Tf
 1 0 0 1 50 381 Tm
-(- Catalogo Interactivo 3D Italika \(Next.js, React Three Fiber, Tailwind CSS\)) Tj
+(- Laboratorios SOC Level 1 & Redes [En curso] \(TryHackMe, Cisco CCNA, SIEM, Linux\)) Tj
 /F1 9.5 Tf
 1 0 0 1 50 367 Tm
-(- Sistema ERP Universitario \(Next.js, Prisma, PostgreSQL, SQL\)) Tj
+(- Sistema ERP Universitario [En desarrollo] \(Arquitectura Prisma, PostgreSQL/Neon\)) Tj
 /F1 9.5 Tf
 1 0 0 1 50 353 Tm
-(- Laboratorios SOC Level 1 & Infraestructura \(TryHackMe, Cisco CCNA, Linux, VPN/AD\)) Tj
+(- Catalogo 3D Italika [Prototipo en curso] \(React Three Fiber, Next.js, Tailwind CSS\)) Tj
 /F2 11.5 Tf
 1 0 0 1 50 325 Tm
 (STACK TECNICO) Tj
@@ -120,5 +120,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-3544
+3578
 %%EOF

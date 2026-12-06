@@ -10,6 +10,8 @@ export interface KpiMetric {
   isLiveStatus?: boolean;
 }
 
+export type ProjectStatusVariant = "production" | "in-progress" | "prototype";
+
 export interface ProjectItem {
   id: string;
   anchorId?: string;
@@ -17,9 +19,10 @@ export interface ProjectItem {
   category: string;
   description: string;
   stack: string[];
-  demoUrl: string;
+  demoUrl?: string;
   codeUrl: string;
   liveBadge?: string;
+  statusVariant?: ProjectStatusVariant;
 }
 
 export interface SocLabScenario {
@@ -112,68 +115,73 @@ export const HERO_KPIS: KpiMetric[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: "automatizacion-ia-crm",
-    title: "Automatización Documental y CRM con IA",
-    category: "IA & Automatización",
-    description:
-      "Flujos automatizados para contratos, gestión de cartera y generación de reportes gerenciales, reduciendo tiempos operativos en un 40% y agilizando reportes en un 30%.",
-    stack: ["n8n", "IA Generativa", "APIs", "CRM"],
-    demoUrl: "https://n8n.io",
-    codeUrl: "https://github.com/Kenedyan/automatizacion-crm-ia",
-  },
-  {
     id: "taller-lupita-pwa",
-    title: "Taller Lupita PWA | Precisión que Impulsa",
+    title: "Taller Lupita (PWA de Gestión)",
     category: "SaaS Industrial · PWA",
     liveBadge: "Vendido · En producción",
+    statusVariant: "production",
     description:
-      "Sistema comercial vendido para gestión de taller mecánico industrial (v2.6.0). Cuenta con roles separados (Encargado y Terminal de Operador por NIP), asistente de órdenes en 4 pasos, cronómetro de tiempos efectivos y pausas por máquina, evidencias fotográficas, analítica operativa y vista pública de pantallas.",
-    stack: ["Next.js", "TypeScript", "Supabase", "Netlify"],
+      "Aplicación web progresiva desplegada en producción (Netlify) con sincronización en la nube usando Next.js, TypeScript, Tailwind CSS y Supabase. Incluye autenticación por roles de dueño/encargado y operador, asistente de órdenes en 4 pasos, cronómetro por maquinaria y evidencias fotográficas.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Netlify"],
     demoUrl: "https://thunderous-peony-ad8004.netlify.app/",
     codeUrl: "https://github.com/Kenedyan/taller-lupita-pwa",
   },
   {
     id: "plataforma-mls",
-    title: "Plataforma Inmobiliaria MLS | Gabriel González iad",
+    title: "Plataforma Inmobiliaria (Gabriel González)",
     category: "PropTech & APIs",
     liveBadge: "En producción",
+    statusVariant: "production",
     description:
-      "Cartera inmobiliaria en producción (+700 propiedades en San Cristóbal y Tuxtla) conectada en tiempo real a EasyBroker vía proxy PHP. Incluye buscador multicriterio, comparador (hasta 3 inmuebles), favoritos, galería modal, captación, agenda/chat por WhatsApp, modo claro/oscuro y panel CMS.",
-    stack: ["API EasyBroker", "Proxy PHP", "Tailwind CSS", "CMS & WhatsApp"],
+      "Sitio web de listado de propiedades integrado con la API REST de EasyBroker, diseño limpio y responsivo en Next.js / Tailwind CSS (+700 inmuebles en cartera). Incluye buscador multicriterio, comparador (hasta 3 propiedades), favoritos, galería modal, agenda por WhatsApp y panel CMS.",
+    stack: ["Next.js", "Tailwind CSS", "API EasyBroker", "Proxy PHP"],
     demoUrl: "https://www.gabrielinmobiliaria.com/",
     codeUrl: "https://github.com/Kenedyan/plataforma-inmobiliaria-mls",
   },
   {
-    id: "catalogo-italika-3d",
-    title: "Catálogo Interactivo 3D Italika",
-    category: "Visualización 3D Web",
+    id: "automatizacion-ia-crm",
+    title: "Automatización de Flujos y CRM (iad)",
+    category: "IA & Automatización",
+    liveBadge: "En producción",
+    statusVariant: "production",
     description:
-      "Visualizador web interactivo de modelos de motocicletas en 3D con navegación fluida y presentación comercial.",
-    stack: ["Next.js", "React Three Fiber", "Tailwind CSS"],
-    demoUrl: "https://italika-3d-viewer.vercel.app",
-    codeUrl: "https://github.com/Kenedyan/catalogo-3d-italika",
+      "Implementación de flujos automatizados con n8n e IA generativa para gestión de contactos, parametrización de CRM y generación rápida de documentos administrativos y contratos, reduciendo tiempos operativos en un 40% y agilizando reportes en un 30%.",
+    stack: ["n8n", "IA Generativa", "APIs REST", "CRM"],
+    codeUrl: "https://github.com/Kenedyan/automatizacion-crm-ia",
+  },
+  {
+    id: "laboratorios-soc-infra",
+    anchorId: "proyecto-laboratorios-soc",
+    title: "Laboratorios Prácticos de Ciberseguridad / SOC Level 1",
+    category: "TryHackMe · Blue Team",
+    liveBadge: "En curso",
+    statusVariant: "in-progress",
+    description:
+      "Bitácora técnica de prácticas en TryHackMe y redes (Cisco CCNA): triaje de alertas SIEM, investigación de tráfico sospechoso y nodos Tor, descarte de falsos positivos, enumeración web con DirBuster y mitigación en firewall.",
+    stack: ["TryHackMe", "Cisco CCNA", "Linux", "VPN/AD"],
+    codeUrl: "https://github.com/Kenedyan/soc-l1-infra-labs",
   },
   {
     id: "erp-universitario",
     title: "Sistema ERP Universitario",
     category: "Arquitectura de Datos",
+    liveBadge: "En desarrollo",
+    statusVariant: "prototype",
     description:
-      "Arquitectura de base de datos relacional y módulos administrativos para tesorería, control escolar y estados de cuenta estudiantiles.",
-    stack: ["Next.js", "Prisma", "PostgreSQL", "SQL"],
-    demoUrl: "https://erp-universitario-demo.vercel.app",
+      "Arquitectura en desarrollo enfocada en el modelado de base de datos relacional con Prisma y PostgreSQL/Neon para módulos de tesorería, control escolar, estados de cuenta y gestión de usuarios con permisos por rol.",
+    stack: ["Next.js", "Prisma", "PostgreSQL", "Neon"],
     codeUrl: "https://github.com/Kenedyan/sistema-erp-universitario",
   },
   {
-    id: "laboratorios-soc-infra",
-    anchorId: "proyecto-laboratorios-soc",
-    title: "Laboratorios SOC Level 1 & Redes",
-    category: "Ciberseguridad & Redes",
-    liveBadge: "En curso",
+    id: "catalogo-italika-3d",
+    title: "Catálogo 3D de Motocicletas Italika",
+    category: "Visualización 3D Web",
+    liveBadge: "Prototipo en curso",
+    statusVariant: "prototype",
     description:
-      "Documentación técnica de análisis de alertas SIEM, enumeración web, redes VPN/Active Directory y planes de respaldo (DRP).",
-    stack: ["TryHackMe", "Cisco CCNA", "Linux", "VPN/AD"],
-    demoUrl: "https://tryhackme.com",
-    codeUrl: "https://github.com/Kenedyan/soc-l1-infra-labs",
+      "Prototipo de interfaz interactiva en 3D construido con React Three Fiber y Next.js para explorar modelos de motocicletas en el navegador con control orbital e iluminación en tiempo real.",
+    stack: ["Next.js", "React Three Fiber", "Tailwind CSS"],
+    codeUrl: "https://github.com/Kenedyan/catalogo-3d-italika",
   },
 ];
 
