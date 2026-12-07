@@ -11,9 +11,9 @@ import {
 } from "lucide-react";
 import { PROJECTS, type ProjectStatusVariant } from "@/data/portfolio";
 import { GitHubIcon } from "./BrandIcons";
-import { ProjectsSpotlightGrid } from "./ProjectsSpotlightGrid";
 import { ScrollReveal } from "./ScrollReveal";
 import { SocLogbookModal } from "./SocLogbookModal";
+import { SpotlightGrid } from "./SpotlightGrid";
 
 const BADGE_STYLES: Record<
   ProjectStatusVariant,
@@ -76,7 +76,7 @@ export function ProjectsSection() {
           </div>
         </ScrollReveal>
 
-        <ProjectsSpotlightGrid>
+        <SpotlightGrid>
           {PROJECTS.map((project, index) => {
             const Icon = PROJECT_ICONS[project.id] ?? FolderCode;
             const badgeStyle =
@@ -102,10 +102,14 @@ export function ProjectsSection() {
                       <div className="flex flex-wrap items-center justify-end gap-2">
                         {project.liveBadge && (
                           <span
-                            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium ${badgeStyle.badge}`}
+                            className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-wide ${badgeStyle.badge}`}
                           >
                             <span
-                              className={`h-1.5 w-1.5 rounded-full ${badgeStyle.dot}`}
+                              className={`h-1.5 w-1.5 rounded-full ${badgeStyle.dot} ${
+                                project.statusVariant === "in-progress"
+                                  ? "animate-pulse"
+                                  : ""
+                              }`}
                             />
                             {project.liveBadge}
                           </span>
@@ -171,7 +175,7 @@ export function ProjectsSection() {
               </ScrollReveal>
             );
           })}
-        </ProjectsSpotlightGrid>
+        </SpotlightGrid>
       </div>
     </section>
   );

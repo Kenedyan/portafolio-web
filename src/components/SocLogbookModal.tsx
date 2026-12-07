@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import {
   Award,
   CheckCircle2,
+  Clock,
   ExternalLink,
   Layers,
   Shield,
@@ -195,6 +196,48 @@ export function SocLogbookModal() {
                               </td>
                               <td className="px-3.5 py-3 leading-relaxed text-slate-300">
                                 {platform.description}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+
+                {/* SOC Metrics & SLAs Table */}
+                <div>
+                  <h4 className="mb-3 flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#38BDF8]">
+                    <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                    Métricas y SLAs del equipo SOC
+                  </h4>
+
+                  <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#1E293B]/55">
+                    <div className="overflow-x-auto">
+                      <table className="w-full border-collapse text-left text-xs">
+                        <thead>
+                          <tr className="border-b border-slate-800 bg-slate-900/70 font-mono text-[11px] uppercase tracking-wider text-slate-300">
+                            <th className="px-3.5 py-2.5">Métrica</th>
+                            <th className="px-3.5 py-2.5">SLA común</th>
+                            <th className="px-3.5 py-2.5">Descripción</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-800/80">
+                          {SOC_LOGBOOK.socMetrics.map((item) => (
+                            <tr
+                              key={item.metric}
+                              className="transition-colors hover:bg-slate-800/40"
+                            >
+                              <td className="px-3.5 py-3 font-semibold text-white">
+                                {item.metric}
+                              </td>
+                              <td className="whitespace-nowrap px-3.5 py-3">
+                                <span className="inline-block rounded-md border border-[#38BDF8]/30 bg-[#38BDF8]/10 px-2 py-0.5 font-mono text-[11px] font-medium text-[#38BDF8]">
+                                  {item.sla}
+                                </span>
+                              </td>
+                              <td className="px-3.5 py-3 leading-relaxed text-slate-300">
+                                {item.description}
                               </td>
                             </tr>
                           ))}

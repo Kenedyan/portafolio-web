@@ -31,6 +31,20 @@ export function HeroSection() {
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
             {/* Left column: Intro & CTA */}
             <div className="space-y-6 lg:col-span-7">
+              {/* System Status Console Badge */}
+              <div className="inline-flex max-w-full items-center gap-2.5 rounded-lg border border-[#10B981]/35 bg-slate-950/80 px-3.5 py-2 font-mono text-xs text-slate-200 shadow-sm shadow-[#10B981]/10 backdrop-blur-sm">
+                <span className="relative flex h-2.5 w-2.5 shrink-0">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-75" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#10B981]" />
+                </span>
+                <span className="shrink-0 font-semibold text-[#10B981]">
+                  SYS_STATUS:
+                </span>
+                <span className="truncate sm:whitespace-normal">
+                  {PROFILE.availability}
+                </span>
+              </div>
+
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/35 bg-[#10B981]/10 px-3.5 py-1.5 text-xs font-medium text-[#10B981]">
                   <GraduationCap

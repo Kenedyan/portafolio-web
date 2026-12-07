@@ -2,17 +2,19 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-interface ProjectsSpotlightGridProps {
+interface SpotlightGridProps {
   children: ReactNode;
+  className?: string;
 }
 
 /**
  * Updates --mouse-x and --mouse-y CSS variables on each child .spotlight-card
  * in a single requestAnimationFrame pass. Disabled on coarse/touch devices.
  */
-export function ProjectsSpotlightGrid({
+export function SpotlightGrid({
   children,
-}: ProjectsSpotlightGridProps) {
+  className = "mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3",
+}: SpotlightGridProps) {
   const gridRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -50,10 +52,7 @@ export function ProjectsSpotlightGrid({
   }, []);
 
   return (
-    <div
-      ref={gridRef}
-      className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
-    >
+    <div ref={gridRef} className={className}>
       {children}
     </div>
   );

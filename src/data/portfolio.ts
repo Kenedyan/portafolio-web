@@ -38,6 +38,12 @@ export interface SocAlertPlatform {
   description: string;
 }
 
+export interface SocMetricSla {
+  metric: string;
+  sla: string;
+  description: string;
+}
+
 export interface SocLogbookData {
   pathLabel: string;
   progressPercent: number;
@@ -52,6 +58,7 @@ export interface SocLogbookData {
   repoUrl: string;
   scenarios: SocLabScenario[];
   alertPlatforms: SocAlertPlatform[];
+  socMetrics: SocMetricSla[];
 }
 
 export interface SkillCategory {
@@ -82,7 +89,8 @@ export const PROFILE = {
   summary:
     "Especialista en Tecnologías de la Información y Bases de Datos con experiencia en sectores inmobiliario, financiero y retail. Enfocado en optimizar operaciones mediante desarrollo web, automatización con IA generativa, administración de infraestructura/redes y seguridad informática.",
   location: "San Cristóbal de las Casas, Chiapas",
-  availability: "Disponible · San Cristóbal de las Casas o Remoto",
+  availability:
+    "Disponible para roles de Administración IT / Soporte / SOC Jr",
   email: "bau.morales0695@gmail.com",
   phoneDisplay: "(967) 155 6722",
   phoneHref: "tel:+529671556722",
@@ -119,7 +127,7 @@ export const PROJECTS: ProjectItem[] = [
     id: "taller-lupita-pwa",
     title: "Taller Lupita (PWA de Gestión)",
     category: "SaaS Industrial · PWA",
-    liveBadge: "Vendido · En producción",
+    liveBadge: "[DEPLOYED · VENDIDO]",
     statusVariant: "production",
     description:
       "Aplicación web progresiva desplegada en producción (Netlify) con sincronización en la nube usando Next.js, TypeScript, Tailwind CSS y Supabase. Incluye autenticación por roles de dueño/encargado y operador, asistente de órdenes en 4 pasos, cronómetro por maquinaria y evidencias fotográficas.",
@@ -131,7 +139,7 @@ export const PROJECTS: ProjectItem[] = [
     id: "plataforma-mls",
     title: "Plataforma Inmobiliaria (Gabriel González)",
     category: "PropTech & APIs",
-    liveBadge: "En producción",
+    liveBadge: "[DEPLOYED]",
     statusVariant: "production",
     description:
       "Sitio web de listado de propiedades integrado con la API REST de EasyBroker, diseño limpio y responsivo en Next.js / Tailwind CSS (+700 inmuebles en cartera). Incluye buscador multicriterio, comparador (hasta 3 propiedades), favoritos, galería modal, agenda por WhatsApp y panel CMS.",
@@ -143,7 +151,7 @@ export const PROJECTS: ProjectItem[] = [
     id: "automatizacion-ia-crm",
     title: "Automatización de Flujos y CRM (iad)",
     category: "IA & Automatización",
-    liveBadge: "En producción",
+    liveBadge: "[DEPLOYED · PROD]",
     statusVariant: "production",
     description:
       "Implementación de flujos automatizados con n8n, GoHighLevel e IA generativa (y adopción inicial de Kerys) para gestión de contactos, parametrización de CRM y generación rápida de documentos administrativos y contratos (-40% tiempos operativos y +30% agilidad en reportes).",
@@ -155,7 +163,7 @@ export const PROJECTS: ProjectItem[] = [
     anchorId: "proyecto-laboratorios-soc",
     title: "Laboratorios Prácticos de Ciberseguridad / SOC Level 1",
     category: "TryHackMe · Blue Team",
-    liveBadge: "En curso",
+    liveBadge: "[ACTIVE · EN CURSO]",
     statusVariant: "in-progress",
     description:
       "Bitácora técnica de prácticas en TryHackMe y redes (Cisco CCNA): triaje de alertas SIEM, investigación de tráfico sospechoso y nodos Tor, descarte de falsos positivos, enumeración web con DirBuster y mitigación en firewall.",
@@ -166,7 +174,7 @@ export const PROJECTS: ProjectItem[] = [
     id: "erp-universitario",
     title: "Sistema ERP Universitario",
     category: "Arquitectura de Datos",
-    liveBadge: "En desarrollo",
+    liveBadge: "[EN DESARROLLO / WIP]",
     statusVariant: "prototype",
     description:
       "Arquitectura en desarrollo enfocada en el modelado de base de datos relacional con Prisma y PostgreSQL/Neon para módulos de tesorería, control escolar, estados de cuenta y gestión de usuarios con permisos por rol.",
@@ -177,7 +185,7 @@ export const PROJECTS: ProjectItem[] = [
     id: "catalogo-italika-3d",
     title: "Catálogo 3D de Motocicletas Italika",
     category: "Visualización 3D Web",
-    liveBadge: "Prototipo en curso",
+    liveBadge: "[PROTOTIPO / WIP]",
     statusVariant: "prototype",
     description:
       "Prototipo de interfaz interactiva en 3D construido con React Three Fiber y Next.js para explorar modelos de motocicletas en el navegador con control orbital e iluminación en tiempo real.",
@@ -188,7 +196,7 @@ export const PROJECTS: ProjectItem[] = [
     id: "blockchain-activos",
     title: "Blockchain, Criptomoneda Propia & Documentos Inmutables",
     category: "Blockchain · Proyecto Propio",
-    liveBadge: "Proyecto experimental",
+    liveBadge: "[EXPERIMENTAL / WIP]",
     statusVariant: "prototype",
     fullWidth: true,
     description:
@@ -269,6 +277,32 @@ export const SOC_LOGBOOK: SocLogbookData = {
         "Algunos equipos configuran una gestión de tickets personalizada (ITSM) usando soluciones dedicadas o herramientas adaptables como Trello.",
     },
   ],
+  socMetrics: [
+    {
+      metric: "Disponibilidad del equipo SOC",
+      sla: "24/7",
+      description:
+        "Horario de trabajo del equipo SOC, a menudo de lunes a viernes (5/8) o 24/7.",
+    },
+    {
+      metric: "Tiempo medio de detección (MTTD)",
+      sla: "5 minutos",
+      description:
+        "Tiempo medio entre el ataque y su detección por las herramientas SOC.",
+    },
+    {
+      metric: "Tiempo medio para confirmar (MTTA)",
+      sla: "10 minutos",
+      description:
+        "Tiempo medio para que los analistas de L1 inicien el triaje de la nueva alerta.",
+    },
+    {
+      metric: "Tiempo medio para responder (MTTR)",
+      sla: "60 minutos",
+      description:
+        "Tiempo medio desde el momento en que el SOC recibe la alerta hasta que se detiene la brecha, por lo que incluye MTTA.",
+    },
+  ],
 };
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
@@ -330,6 +364,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       "EDR / NDR (MS Defender / CrowdStrike)",
       "SOAR (Splunk / Cortex)",
       "ITSM (Jira / TheHive)",
+      "Métricas SOC (MTTD / MTTA / MTTR)",
       "Control documental y expedientes",
       "Gestión de CRM",
       "Reportes y SLAs",
