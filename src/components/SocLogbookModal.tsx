@@ -356,7 +356,7 @@ export function SocLogbookModal() {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[var(--text-primary)] px-4 py-2.5 text-xs font-semibold text-[var(--bg-page)] transition-all duration-200 hover:opacity-90"
+        className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#f4f4f1] px-5 py-2.5 text-xs font-bold text-[#111315] transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:bg-white sm:w-auto"
       >
         <Shield className="h-3.5 w-3.5" aria-hidden="true" />
         Ver Bitácora SOC

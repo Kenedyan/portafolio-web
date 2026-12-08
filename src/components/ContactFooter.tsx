@@ -42,26 +42,19 @@ export function ContactFooter() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <div className="relative overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-8 shadow-xl sm:p-12">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full blur-3xl"
-              style={{ background: "var(--hero-sky-glow)" }}
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-24 left-12 h-56 w-56 rounded-full blur-3xl"
-              style={{ background: "var(--hero-glow)" }}
-            />
-
             <div className="relative grid items-center gap-10 lg:grid-cols-12">
               <div className="space-y-4 lg:col-span-6">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-emerald)]/35 bg-[var(--accent-emerald)]/10 px-3 py-1 font-mono text-xs font-semibold text-[var(--accent-emerald)]">
-                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-card-muted)] px-3 py-1 font-mono text-xs font-semibold text-[var(--text-secondary)]">
+                  <MapPin
+                    className="h-3.5 w-3.5 text-[#10B981]"
+                    aria-hidden="true"
+                  />
                   San Cristóbal de las Casas o Remoto
                 </span>
 
-                <h2 className="text-4xl font-black tracking-tight text-[var(--text-primary)] sm:text-5xl">
-                  Hablemos.
+                <h2 className="text-4xl font-black tracking-tight text-[var(--text-primary)] sm:text-6xl">
+                  Hablemos
+                  <span className="text-[#ff6b5b]">.</span>
                 </h2>
 
                 <p className="max-w-xl text-base leading-relaxed text-[var(--text-secondary)]">
@@ -79,9 +72,9 @@ export function ContactFooter() {
                 <div className="flex flex-col gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-muted)] p-4 sm:flex-row sm:items-center sm:justify-between">
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    className="flex min-w-0 items-center gap-3 text-sm font-medium text-[var(--text-primary)] transition-colors hover:text-[var(--accent-sky)]"
+                    className="flex min-w-0 items-center gap-3 text-sm font-medium text-[var(--text-primary)] transition-colors hover:text-[var(--accent-warm)]"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-sky)]/10 text-[var(--accent-sky)]">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)]">
                       <Mail className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <span className="truncate font-mono text-xs sm:text-sm">
@@ -92,9 +85,9 @@ export function ContactFooter() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className={`inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold transition-all duration-200 ${
+                    className={`inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold transition-all duration-300 ease-expo ${
                       copied
-                        ? "border border-[var(--accent-emerald)]/60 bg-[var(--accent-emerald)]/15 text-[var(--accent-emerald)]"
+                        ? "border border-[#10B981]/60 bg-[#10B981]/15 text-[#10B981]"
                         : "bg-[var(--text-primary)] text-[var(--bg-page)] hover:opacity-90"
                     }`}
                   >
@@ -116,10 +109,10 @@ export function ContactFooter() {
                 <div className="grid gap-3 sm:grid-cols-2">
                   <a
                     href={PROFILE.phoneHref}
-                    className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-muted)] px-4 py-3 text-xs font-medium text-[var(--text-primary)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-emerald)] hover:text-[var(--accent-emerald)] sm:text-sm"
+                    className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-muted)] px-4 py-3 text-xs font-medium text-[var(--text-primary)] transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:border-[var(--accent-warm)] sm:text-sm"
                   >
                     <Phone
-                      className="h-4 w-4 text-[var(--accent-emerald)]"
+                      className="h-4 w-4 text-[#10B981]"
                       aria-hidden="true"
                     />
                     <span className="font-mono">{PROFILE.phoneDisplay}</span>
@@ -129,7 +122,7 @@ export function ContactFooter() {
                     href={PROFILE.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-muted)] px-4 py-3 text-sm font-medium text-[var(--text-primary)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-sky)] hover:text-[var(--accent-sky)]"
+                    className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-muted)] px-4 py-3 text-sm font-medium text-[var(--text-primary)] transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:border-[var(--accent-warm)]"
                   >
                     <GitHubIcon className="h-4 w-4" />
                     <span>GitHub</span>
@@ -143,7 +136,7 @@ export function ContactFooter() {
                     href={PROFILE.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-muted)] px-4 py-3 text-sm font-medium text-[var(--text-primary)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-sky)] hover:text-[var(--accent-sky)]"
+                    className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-muted)] px-4 py-3 text-sm font-medium text-[var(--text-primary)] transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:border-[var(--accent-warm)]"
                   >
                     <LinkedInIcon className="h-4 w-4" />
                     <span>LinkedIn</span>
@@ -157,10 +150,10 @@ export function ContactFooter() {
                     href={SOC_LOGBOOK.tryhackmeProfileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-muted)] px-4 py-3 text-sm font-medium text-[var(--text-primary)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-emerald)] hover:text-[var(--accent-emerald)]"
+                    className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-muted)] px-4 py-3 text-sm font-medium text-[var(--text-primary)] transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:border-[var(--accent-warm)]"
                   >
                     <Shield
-                      className="h-4 w-4 text-[var(--accent-emerald)]"
+                      className="h-4 w-4 text-[#10B981]"
                       aria-hidden="true"
                     />
                     <span>TryHackMe</span>
@@ -194,7 +187,7 @@ export function ContactFooter() {
             <a
               href="#inicio"
               aria-label="Volver arriba"
-              className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1 text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-sky)] hover:text-[var(--accent-sky)]"
+              className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1 text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-warm)] hover:text-[var(--text-primary)]"
             >
               <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
               Subir
