@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     locale: "es_MX",
     title: siteTitle,
     description: siteDescription,
-    siteName: "Portafolio | Carlos David Morales Bautista",
+    siteName: "Carlos Morales | Portafolio",
   },
   twitter: {
     card: "summary_large_image",
@@ -53,9 +53,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#0F172A] text-slate-100 selection:bg-[#38BDF8]/30 selection:text-white">
+      <body className="min-h-full flex flex-col bg-[var(--bg-page)] text-[var(--text-primary)] selection:bg-[#38BDF8]/30 selection:text-white">
         {children}
       </body>
     </html>

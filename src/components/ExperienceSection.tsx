@@ -6,18 +6,18 @@ export function ExperienceSection() {
   return (
     <section
       id="trayectoria"
-      className="border-b border-slate-800/70 py-20 sm:py-24"
+      className="border-b border-[var(--border-subtle)] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <div className="max-w-3xl space-y-3">
-            <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#38BDF8]">
-              Historial Laboral &amp; Académico
+            <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent-sky)]">
+              04 // Historial Laboral &amp; Académico
             </span>
-            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Experiencia Profesional y Formación Académica
+            <h2 className="text-3xl font-black tracking-tight text-[var(--text-primary)] sm:text-5xl">
+              Experiencia y Formación
             </h2>
-            <p className="text-base text-slate-300">
+            <p className="text-base text-[var(--text-secondary)]">
               Evolución continua desde la formación en informática y bases de
               datos hasta la operación TI, soporte financiero y automatización
               con IA.
@@ -25,53 +25,57 @@ export function ExperienceSection() {
           </div>
         </ScrollReveal>
 
-        <div className="relative mt-12 space-y-6 before:absolute before:bottom-3 before:left-5 before:top-3 before:w-px before:bg-gradient-to-b before:from-[#38BDF8]/60 before:via-slate-700 before:to-[#10B981]/50 sm:before:left-6">
+        <div className="mt-12 divide-y divide-[var(--border-subtle)] rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)]">
           {TIMELINE_ITEMS.map((item, idx) => {
             const isEducation = item.type === "education";
             const Icon = isEducation ? GraduationCap : Briefcase;
 
             return (
-              <ScrollReveal key={item.id} delayMs={idx * 75}>
-                <div className="relative pl-14 sm:pl-16">
-                  {/* Timeline node */}
-                  <span
-                    className={`absolute left-0 top-5 flex h-10 w-10 items-center justify-center rounded-full border-2 bg-[#0F172A] shadow-md sm:h-12 sm:w-12 ${
-                      isEducation
-                        ? "border-[#10B981] text-[#10B981]"
-                        : "border-[#38BDF8] text-[#38BDF8]"
-                    }`}
-                  >
-                    <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
-                  </span>
-
-                  <article className="rounded-2xl border border-slate-800 bg-[#1E293B]/80 p-6 transition-all duration-200 hover:border-[#38BDF8]/50">
-                    <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+              <ScrollReveal key={item.id} delayMs={idx * 65}>
+                <article className="grid gap-4 p-6 transition-colors duration-200 hover:bg-[var(--bg-card-muted)]/70 sm:p-8 lg:grid-cols-12 lg:gap-8">
+                  {/* Left metadata column */}
+                  <div className="flex flex-col justify-between gap-2 lg:col-span-4">
+                    <div className="flex items-center gap-3">
+                      <span
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${
+                          isEducation
+                            ? "border-[var(--accent-emerald)]/35 bg-[var(--accent-emerald)]/10 text-[var(--accent-emerald)]"
+                            : "border-[var(--accent-sky)]/35 bg-[var(--accent-sky)]/10 text-[var(--accent-sky)]"
+                        }`}
+                      >
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      </span>
                       <div>
-                        <h3 className="text-lg font-semibold text-white">
-                          {item.role}
-                        </h3>
-                        <p className="text-sm font-medium text-[#38BDF8]">
+                        <p className="text-sm font-bold text-[var(--accent-sky)]">
                           {item.organization}
                         </p>
+                        <p className="font-mono text-xs text-[var(--text-muted)]">
+                          {item.period}
+                        </p>
                       </div>
-
-                      <span className="inline-flex w-fit items-center rounded-full border border-slate-700 bg-[#0F172A]/80 px-3 py-1 font-mono text-xs text-slate-300">
-                        {item.period}
-                      </span>
                     </div>
+                  </div>
 
-                    <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                  {/* Right narrative column */}
+                  <div className="space-y-3 lg:col-span-8">
+                    <h3 className="text-lg font-bold text-[var(--text-primary)]">
+                      {item.role}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
                       {item.description}
                     </p>
 
                     {item.impactBadge && (
-                      <div className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-[#10B981]/30 bg-[#10B981]/10 px-3 py-1.5 font-mono text-xs font-medium text-[#10B981]">
-                        <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <div className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--accent-emerald)]/30 bg-[var(--accent-emerald)]/10 px-3 py-1 font-mono text-xs font-medium text-[var(--accent-emerald)]">
+                        <Sparkles
+                          className="h-3.5 w-3.5 shrink-0"
+                          aria-hidden="true"
+                        />
                         <span>{item.impactBadge}</span>
                       </div>
                     )}
-                  </article>
-                </div>
+                  </div>
+                </article>
               </ScrollReveal>
             );
           })}

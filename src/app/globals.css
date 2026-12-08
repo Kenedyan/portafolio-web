@@ -1,43 +1,75 @@
 @import "tailwindcss";
 
-:root {
-  --background: #0f172a;
-  --foreground: #f8fafc;
-  --surface: #1e293b;
-  --accent-blue: #38bdf8;
+:root,
+html[data-theme="dark"] {
+  --bg-page: #0d100f;
+  --bg-elevated: #151918;
+  --bg-card: #161b1a;
+  --bg-card-muted: #111514;
+  --bg-header: rgba(13, 16, 15, 0.82);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text-primary: #f4f5f6;
+  --text-secondary: #c2c8cc;
+  --text-muted: #8a9399;
+  --accent-sky: #38bdf8;
   --accent-emerald: #10b981;
+  --hero-glow: rgba(16, 185, 129, 0.12);
+  --hero-sky-glow: rgba(56, 189, 248, 0.12);
+  --grid-line: rgba(255, 255, 255, 0.035);
+}
+
+html[data-theme="light"] {
+  --bg-page: #eef0f2;
+  --bg-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-muted: #f7f8fa;
+  --bg-header: rgba(238, 240, 242, 0.86);
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.2);
+  --text-primary: #111413;
+  --text-secondary: #374151;
+  --text-muted: #64748b;
+  --accent-sky: #0284c7;
+  --accent-emerald: #059669;
+  --hero-glow: rgba(5, 150, 105, 0.08);
+  --hero-sky-glow: rgba(2, 132, 199, 0.08);
+  --grid-line: rgba(15, 23, 42, 0.04);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--bg-page);
+  --color-foreground: var(--text-primary);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
-  background-color: #0f172a;
-  color: #f8fafc;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
 }
 
-/* Subtle tech grid backdrop */
-.bg-tech-grid {
+.bg-editorial-grid {
   background-image:
-    linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 /* Spotlight radial border glow driven by CSS variables (--mouse-x, --mouse-y) */
 .spotlight-card {
   position: relative;
-  background-color: #1e293b;
+  background-color: var(--bg-card);
+  border-color: var(--border-subtle);
 }
 
 .spotlight-card::before {
@@ -47,10 +79,10 @@ body {
   border-radius: inherit;
   padding: 1px;
   background: radial-gradient(
-    360px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
-    rgba(56, 189, 248, 0.7),
-    rgba(16, 185, 129, 0.35) 40%,
-    transparent 70%
+    380px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    rgba(56, 189, 248, 0.65),
+    rgba(16, 185, 129, 0.35) 42%,
+    transparent 72%
   );
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,

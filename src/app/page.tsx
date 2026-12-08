@@ -8,7 +8,7 @@ import { SkillsSection } from "@/components/SkillsSection";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#0F172A] text-slate-100">
+    <div className="flex min-h-screen flex-col bg-[var(--bg-page)] text-[var(--text-primary)]">
       <Navbar />
       <main className="flex-1">
         <HeroSection />
