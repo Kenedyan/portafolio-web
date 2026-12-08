@@ -22,7 +22,6 @@ interface HeroNote {
   detail: string;
   side: "left" | "right";
   pin: [number, number]; // Normalized [x, y] target on portrait stage
-  boxTopPct: number;
   loopRx: number;
   loopRy: number;
 }
@@ -41,8 +40,7 @@ const HERO_NOTES: HeroNote[] = [
     detail:
       "Univ. de los Altos de Chiapas + Lic. en Informática (Graduado con Honores).",
     side: "left",
-    pin: [0.43, 0.29],
-    boxTopPct: 29,
+    pin: [0.43, 0.27],
     loopRx: 26,
     loopRy: 18,
   },
@@ -53,8 +51,7 @@ const HERO_NOTES: HeroNote[] = [
     detail:
       "Flujos automatizados con n8n, GoHighLevel e IA generativa (+30% reportes).",
     side: "left",
-    pin: [0.42, 0.48],
-    boxTopPct: 45,
+    pin: [0.42, 0.42],
     loopRx: 32,
     loopRy: 20,
   },
@@ -65,8 +62,7 @@ const HERO_NOTES: HeroNote[] = [
     detail:
       "Taller Lupita PWA (vendida en Netlify) & Cartera EasyBroker (+700 inmuebles).",
     side: "right",
-    pin: [0.57, 0.31],
-    boxTopPct: 29,
+    pin: [0.57, 0.28],
     loopRx: 28,
     loopRy: 19,
   },
@@ -77,8 +73,7 @@ const HERO_NOTES: HeroNote[] = [
     detail:
       "TryHackMe (@bau.morales0695), análisis SIEM, redes VPN/AD, DRP y Cisco CCNA.",
     side: "right",
-    pin: [0.56, 0.49],
-    boxTopPct: 45,
+    pin: [0.56, 0.43],
     loopRx: 30,
     loopRy: 20,
   },
@@ -195,6 +190,9 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
     const frame = requestAnimationFrame(() => computeArrows());
     const ro = new ResizeObserver(() => computeArrows());
     ro.observe(stage);
+    stage
+      .querySelectorAll<HTMLElement>("[data-note-card]")
+      .forEach((card) => ro.observe(card));
     document.fonts?.ready?.then(() => computeArrows());
     window.addEventListener("resize", computeArrows);
 
@@ -204,6 +202,19 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
       window.removeEventListener("resize", computeArrows);
     };
   }, [computeArrows]);
+
+  useEffect(() => {
+    let rafId = 0;
+    const start = performance.now();
+    const syncWhileAnimating = (now: number) => {
+      computeArrows();
+      if (now - start < 420) {
+        rafId = requestAnimationFrame(syncWhileAnimating);
+      }
+    };
+    rafId = requestAnimationFrame(syncWhileAnimating);
+    return () => cancelAnimationFrame(rafId);
+  }, [openNoteId, computeArrows]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -351,7 +362,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
       <div
         ref={stageRef}
         data-has-open={openNoteId ? "true" : "false"}
-        className="hero-sequence hero-pin relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#0b110d]"
+        className="hero-sequence hero-pin relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#0b110d] lg:min-h-[max(100svh,44rem)]"
       >
         {/* Full-bleed atmospheric portrait stage */}
         <div
@@ -451,50 +462,61 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
             })}
           </svg>
 
-          <ul aria-label="Notas destacadas del perfil">
-            {HERO_NOTES.map((note) => {
-              const isOpen = openNoteId === note.id;
-              return (
-                <li
-                  key={note.id}
-                  data-note-card={note.id}
-                  data-open={isOpen ? "true" : "false"}
-                  style={{ top: `${note.boxTopPct}%` }}
-                  className={`note-light pointer-events-auto absolute w-[16.5rem] transition-opacity duration-300 ${
-                    note.side === "left"
-                      ? "left-[max(2rem,3.5vw)] text-right"
-                      : "right-[max(2rem,3.5vw)] text-left"
-                  }`}
-                >
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => toggleNote(note.id)}
-                    onMouseEnter={() => setOpenNoteId(note.id)}
-                    onMouseLeave={() => setOpenNoteId(null)}
-                    className={`block w-full cursor-pointer rounded-xl border border-[#38BDF8]/35 bg-[#07111a]/75 px-3 py-2 text-[#e0f2fe] shadow-lg shadow-[#38BDF8]/10 backdrop-blur-sm transition-colors duration-200 hover:border-[#38BDF8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] ${
-                      note.side === "left" ? "text-right" : "text-left"
+          {(["left", "right"] as const).map((side) => (
+            <ul
+              key={side}
+              aria-label={
+                side === "left"
+                  ? "Notas destacadas del perfil (izquierda)"
+                  : "Notas destacadas del perfil (derecha)"
+              }
+              className={`pointer-events-none absolute top-[clamp(11.5rem,21.5vh,13.5rem)] flex w-[16.5rem] flex-col gap-3 ${
+                side === "left"
+                  ? "left-[max(2rem,3.5vw)]"
+                  : "right-[max(2rem,3.5vw)]"
+              }`}
+            >
+              {HERO_NOTES.filter((note) => note.side === side).map((note) => {
+                const isOpen = openNoteId === note.id;
+                return (
+                  <li
+                    key={note.id}
+                    data-note-card={note.id}
+                    data-open={isOpen ? "true" : "false"}
+                    className={`note-light pointer-events-auto relative w-full transition-opacity duration-300 ${
+                      side === "left" ? "text-right" : "text-left"
                     }`}
                   >
-                    <span className="font-hand block text-[18px] font-semibold leading-none text-[#38BDF8]">
-                      {note.part}
-                    </span>
-                    <span className="font-hand mt-1 block text-[24px] font-bold leading-[1.02] text-[#bae6fd]">
-                      {note.title}
-                    </span>
-                    <span
-                      className="note-detail"
-                      data-open={isOpen ? "true" : "false"}
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => toggleNote(note.id)}
+                      onMouseEnter={() => setOpenNoteId(note.id)}
+                      onMouseLeave={() => setOpenNoteId(null)}
+                      className={`block w-full cursor-pointer rounded-xl border border-[#38BDF8]/35 bg-[#07111a]/75 px-3 py-2 text-[#e0f2fe] shadow-lg shadow-[#38BDF8]/10 backdrop-blur-sm transition-colors duration-200 hover:border-[#38BDF8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] ${
+                        side === "left" ? "text-right" : "text-left"
+                      }`}
                     >
-                      <span className="font-hand block pt-1 text-[18px] font-medium leading-[1.1] text-sky-100/90">
-                        {note.detail}
+                      <span className="font-hand block text-[18px] font-semibold leading-none text-[#38BDF8]">
+                        {note.part}
                       </span>
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+                      <span className="font-hand mt-1 block text-[24px] font-bold leading-[1.02] text-[#bae6fd]">
+                        {note.title}
+                      </span>
+                      <span
+                        className="note-detail"
+                        data-open={isOpen ? "true" : "false"}
+                      >
+                        <span className="font-hand block pt-1 text-[18px] font-medium leading-[1.1] text-sky-100/90">
+                          {note.detail}
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          ))}
         </div>
 
         {/* Scroll-pinned Statement Reveal */}

@@ -17,6 +17,7 @@ import {
 import { PROJECTS } from "@/data/portfolio";
 import { GitHubIcon } from "./BrandIcons";
 import { SocLogbookModal } from "./SocLogbookModal";
+import { SpotlightGrid } from "./SpotlightGrid";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -162,7 +163,7 @@ export function ProjectsSection() {
         </div>
 
         {/* Stacking Color-Blocked Chapters */}
-        <div className="chapter-stack relative space-y-8 pb-6">
+        <SpotlightGrid className="chapter-stack relative space-y-8 pb-6">
           {flagshipChapters.map((project, idx) => {
             const theme = CHAPTER_THEMES[project.id] ?? {
               bg: "#18181b",
@@ -178,7 +179,7 @@ export function ProjectsSection() {
                 key={project.id}
                 id={project.anchorId}
                 style={{ backgroundColor: theme.bg }}
-                className="chapter-card relative overflow-hidden rounded-[28px] border border-white/15 text-[#f4f4f1] shadow-2xl lg:sticky lg:top-20"
+                className="chapter-card spotlight-card relative overflow-hidden rounded-[28px] border border-white/15 text-[#f4f4f1] shadow-2xl lg:sticky lg:top-20"
               >
                 {/* Shade overlay darkened by ScrollTrigger when next card overlaps */}
                 <div
@@ -328,7 +329,7 @@ export function ProjectsSection() {
               </article>
             );
           })}
-        </div>
+        </SpotlightGrid>
 
         {/* Prototypes & WIP Grid */}
         <div className="mt-20 border-t border-[var(--border-subtle)] pt-14">
@@ -346,7 +347,7 @@ export function ProjectsSection() {
             </p>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-3">
+          <SpotlightGrid className="grid gap-5 md:grid-cols-3">
             {prototypeProjects.map((project, idx) => {
               const Icon = PROTOTYPE_ICONS[project.id] ?? Box;
               const num = String(flagshipChapters.length + idx + 1).padStart(
@@ -407,7 +408,7 @@ export function ProjectsSection() {
                 </article>
               );
             })}
-          </div>
+          </SpotlightGrid>
         </div>
       </div>
     </section>

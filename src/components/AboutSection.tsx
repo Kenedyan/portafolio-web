@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Bot, Database, ShieldCheck } from "lucide-react";
 import { ScrollReveal } from "./ScrollReveal";
+import { SpotlightGrid } from "./SpotlightGrid";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -94,7 +95,7 @@ export function AboutSection() {
             </h2>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-3">
+          <SpotlightGrid className="grid gap-5 sm:grid-cols-3">
             {PILLARS.map((pillar, idx) => {
               const Icon = pillar.icon;
               return (
@@ -120,7 +121,7 @@ export function AboutSection() {
                 </ScrollReveal>
               );
             })}
-          </div>
+          </SpotlightGrid>
         </div>
       </div>
     </section>
