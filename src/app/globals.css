@@ -14,9 +14,10 @@ html[data-theme="dark"] {
   --text-muted: #8a9399;
   --accent-sky: #38bdf8;
   --accent-emerald: #10b981;
-  --hero-glow: rgba(16, 185, 129, 0.12);
-  --hero-sky-glow: rgba(56, 189, 248, 0.12);
+  --hero-glow: rgba(16, 185, 129, 0.13);
+  --hero-sky-glow: rgba(56, 189, 248, 0.13);
   --grid-line: rgba(255, 255, 255, 0.035);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html[data-theme="light"] {
@@ -35,6 +36,7 @@ html[data-theme="light"] {
   --hero-glow: rgba(5, 150, 105, 0.08);
   --hero-sky-glow: rgba(2, 132, 199, 0.08);
   --grid-line: rgba(15, 23, 42, 0.04);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
@@ -54,8 +56,8 @@ body {
   color: var(--text-primary);
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   transition:
-    background-color 0.25s ease,
-    color 0.25s ease;
+    background-color 0.35s var(--ease-expo),
+    color 0.35s var(--ease-expo);
 }
 
 .bg-editorial-grid {
@@ -65,11 +67,97 @@ body {
   background-size: 48px 48px;
 }
 
+/* Editorial Expo Animations */
+@keyframes hero-line-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 105%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.985);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes exposure-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-hero-line {
+  animation: hero-line-reveal 0.85s var(--ease-expo) both;
+}
+
+.animate-hero-fade {
+  animation: hero-fade-up 0.85s var(--ease-expo) both;
+}
+
+.exposure-dot {
+  animation: exposure-blink 1.4s ease-in-out infinite;
+}
+
+.animate-modal-pop {
+  animation: modal-pop 0.35s var(--ease-expo) both;
+}
+
+.ease-expo {
+  transition-timing-function: var(--ease-expo);
+}
+
+/* Smooth accordion expansion like editorial viewfinder notes */
+.note-detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.38s var(--ease-expo);
+}
+
+.note-detail[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.note-detail > div {
+  overflow: hidden;
+}
+
 /* Spotlight radial border glow driven by CSS variables (--mouse-x, --mouse-y) */
 .spotlight-card {
   position: relative;
   background-color: var(--bg-card);
   border-color: var(--border-subtle);
+  transition:
+    transform 0.55s var(--ease-expo),
+    box-shadow 0.55s var(--ease-expo),
+    border-color 0.35s var(--ease-expo),
+    background-color 0.35s var(--ease-expo);
 }
 
 .spotlight-card::before {
@@ -79,10 +167,10 @@ body {
   border-radius: inherit;
   padding: 1px;
   background: radial-gradient(
-    380px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
-    rgba(56, 189, 248, 0.65),
-    rgba(16, 185, 129, 0.35) 42%,
-    transparent 72%
+    400px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    rgba(56, 189, 248, 0.72),
+    rgba(16, 185, 129, 0.42) 42%,
+    transparent 74%
   );
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
@@ -91,7 +179,7 @@ body {
   mask-composite: exclude;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.3s var(--ease-expo);
 }
 
 .spotlight-card:hover::before {
@@ -107,6 +195,12 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-hero-line,
+  .animate-hero-fade,
+  .exposure-dot,
+  .animate-modal-pop {
+    animation: none;
   }
   .spotlight-card::before {
     display: none;

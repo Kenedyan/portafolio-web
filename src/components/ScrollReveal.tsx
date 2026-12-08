@@ -9,7 +9,8 @@ interface ScrollRevealProps {
 }
 
 /**
- * Reveals its children with a subtle slide-and-fade transition when scrolled into view.
+ * Reveals children with an editorial expo-out deceleration (translate, subtle scale, unblur)
+ * when scrolled into view.
  */
 export function ScrollReveal({
   children,
@@ -42,7 +43,7 @@ export function ScrollReveal({
           }
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
     );
 
     observer.observe(element);
@@ -52,9 +53,14 @@ export function ScrollReveal({
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: `${delayMs}ms` }}
-      className={`transition-all duration-700 ease-out will-change-transform ${
-        isVisible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
+      style={{
+        transitionDelay: `${delayMs}ms`,
+        transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
+      }}
+      className={`transition-[transform,opacity,filter] duration-[850ms] will-change-transform ${
+        isVisible
+          ? "translate-y-0 scale-100 opacity-100 blur-0"
+          : "translate-y-7 scale-[0.975] opacity-0 blur-[3px]"
       } ${className}`}
     >
       {children}

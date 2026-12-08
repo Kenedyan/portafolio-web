@@ -55,7 +55,7 @@ export function SocLogbookModal() {
               aria-modal="true"
               aria-labelledby="soc-logbook-modal-title"
               onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-700/90 bg-[#0F172A] shadow-2xl shadow-[#38BDF8]/10"
+              className="animate-modal-pop relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-700/90 bg-[#0F172A] shadow-2xl shadow-[#38BDF8]/10"
             >
               {/* Modal Header */}
               <div className="flex items-start justify-between gap-4 border-b border-slate-800 bg-[#1E293B]/70 px-6 py-5">

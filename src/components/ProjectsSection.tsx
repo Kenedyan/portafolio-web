@@ -1,9 +1,9 @@
 import {
+  ArrowUpRight,
   Bot,
   Box,
   Building2,
   Coins,
-  ExternalLink,
   FolderCode,
   Globe,
   GraduationCap,
@@ -106,7 +106,7 @@ export function ProjectsSection() {
               >
                 <article
                   id={project.anchorId}
-                  className="spotlight-card group flex h-full scroll-mt-24 flex-col justify-between rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-7"
+                  className="spotlight-card group flex h-full scroll-mt-24 flex-col justify-between rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 hover:-translate-y-1.5 hover:shadow-2xl sm:p-7"
                 >
                   <div className="relative z-10 space-y-4">
                     {/* Top editorial index + status */}
@@ -183,13 +183,13 @@ export function ProjectsSection() {
                         href={project.demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[var(--text-primary)] px-4 py-2.5 text-xs font-semibold text-[var(--bg-page)] transition-all duration-200 hover:opacity-90"
+                        className="group/btn inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[var(--text-primary)] px-4 py-2.5 text-xs font-semibold text-[var(--bg-page)] transition-all duration-300 ease-expo hover:opacity-90"
                       >
-                        <ExternalLink
-                          className="h-3.5 w-3.5"
+                        <span>Demo en vivo</span>
+                        <ArrowUpRight
+                          className="h-3.5 w-3.5 transition-transform duration-300 ease-expo group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
                           aria-hidden="true"
                         />
-                        Demo en vivo
                       </a>
                     ) : null}
 

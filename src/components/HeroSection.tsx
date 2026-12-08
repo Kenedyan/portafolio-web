@@ -13,6 +13,7 @@ import {
 import { HERO_KPIS, PROFILE } from "@/data/portfolio";
 import { GitHubIcon } from "./BrandIcons";
 import { HeroSpotlight } from "./HeroSpotlight";
+import { HeroViewfinderCard } from "./HeroViewfinderCard";
 
 export function HeroSection() {
   const hasProfilePhoto = fs.existsSync(
@@ -42,7 +43,7 @@ export function HeroSection() {
 
         <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-24 sm:px-6 sm:pb-24 sm:pt-32 lg:px-8">
           {/* Top console status bar */}
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
+          <div className="animate-hero-fade mb-8 flex flex-wrap items-center justify-between gap-3">
             <div className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-[var(--accent-emerald)]/35 bg-[var(--bg-card)]/90 px-3.5 py-1.5 font-mono text-xs text-[var(--text-secondary)] shadow-sm backdrop-blur-sm">
               <span className="relative flex h-2 w-2 shrink-0">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent-emerald)] opacity-75" />
@@ -65,10 +66,13 @@ export function HeroSection() {
 
           {/* Editorial Split Cover */}
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Left column: Giant Editorial Typography */}
+            {/* Left column: Giant Masked Display Typography */}
             <div className="space-y-6 lg:col-span-7">
               <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)]/80 px-3 py-1 text-xs font-medium text-[var(--text-secondary)]">
+                <div
+                  style={{ animationDelay: "60ms" }}
+                  className="animate-hero-fade inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)]/80 px-3 py-1 text-xs font-medium text-[var(--text-secondary)]"
+                >
                   <GraduationCap
                     className="h-3.5 w-3.5 text-[var(--accent-emerald)]"
                     aria-hidden="true"
@@ -77,30 +81,51 @@ export function HeroSection() {
                 </div>
 
                 <h1 className="text-[clamp(3rem,7.2vw,5.4rem)] font-black uppercase leading-[0.88] tracking-[-0.045em] text-[var(--text-primary)]">
-                  Carlos
-                  <span className="block text-[var(--accent-sky)]">
-                    Morales
+                  <span className="block overflow-hidden">
+                    <span
+                      style={{ animationDelay: "90ms" }}
+                      className="animate-hero-line block"
+                    >
+                      Carlos
+                    </span>
+                  </span>
+                  <span className="block overflow-hidden text-[var(--accent-sky)]">
+                    <span
+                      style={{ animationDelay: "190ms" }}
+                      className="animate-hero-line block"
+                    >
+                      Morales
+                    </span>
                   </span>
                 </h1>
 
-                <p className="font-mono text-sm font-medium uppercase tracking-wider text-[var(--text-secondary)] sm:text-base">
+                <p
+                  style={{ animationDelay: "260ms" }}
+                  className="animate-hero-fade font-mono text-sm font-medium uppercase tracking-wider text-[var(--text-secondary)] sm:text-base"
+                >
                   {PROFILE.title}
                 </p>
               </div>
 
-              <p className="max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+              <p
+                style={{ animationDelay: "330ms" }}
+                className="animate-hero-fade max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg"
+              >
                 {PROFILE.summary}
               </p>
 
               {/* Action buttons */}
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div
+                style={{ animationDelay: "400ms" }}
+                className="animate-hero-fade flex flex-wrap items-center gap-3 pt-1"
+              >
                 <a
                   href="#proyectos"
-                  className="group inline-flex items-center gap-2 rounded-full bg-[var(--text-primary)] px-6 py-3 text-sm font-semibold text-[var(--bg-page)] transition-all duration-200 hover:-translate-y-0.5 hover:opacity-90"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[var(--text-primary)] px-6 py-3 text-sm font-semibold text-[var(--bg-page)] transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:opacity-90"
                 >
                   Ver Proyectos
                   <ArrowUpRight
-                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    className="h-4 w-4 transition-transform duration-300 ease-expo group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     aria-hidden="true"
                   />
                 </a>
@@ -109,7 +134,7 @@ export function HeroSection() {
                   href={PROFILE.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-card)] px-5 py-3 text-sm font-semibold text-[var(--text-primary)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-sky)] hover:text-[var(--accent-sky)]"
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-card)] px-5 py-3 text-sm font-semibold text-[var(--text-primary)] transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:border-[var(--accent-sky)] hover:text-[var(--accent-sky)]"
                 >
                   <GitHubIcon className="h-4 w-4" />
                   GitHub
@@ -117,7 +142,7 @@ export function HeroSection() {
 
                 <a
                   href="#contacto"
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-emerald)]/40 bg-[var(--accent-emerald)]/10 px-5 py-3 text-sm font-semibold text-[var(--accent-emerald)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-emerald)] hover:bg-[var(--accent-emerald)]/20"
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-emerald)]/40 bg-[var(--accent-emerald)]/10 px-5 py-3 text-sm font-semibold text-[var(--accent-emerald)] transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:border-[var(--accent-emerald)] hover:bg-[var(--accent-emerald)]/20"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
                   Contactar
@@ -125,84 +150,42 @@ export function HeroSection() {
               </div>
             </div>
 
-            {/* Right column: Editorial Viewfinder Portrait Card */}
-            <div className="flex justify-center lg:col-span-5 lg:justify-end">
+            {/* Right column: Editorial 3D Parallax Viewfinder Portrait */}
+            <div
+              style={{ animationDelay: "220ms" }}
+              className="animate-hero-fade flex justify-center lg:col-span-5 lg:justify-end"
+            >
               <div className="relative w-full max-w-[340px]">
-                {/* Ambient backdrop */}
                 <div
                   aria-hidden="true"
                   className="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-[var(--accent-emerald)]/20 via-[var(--accent-sky)]/15 to-transparent blur-2xl"
                 />
 
-                <div className="relative overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-3 shadow-2xl">
-                  {/* Viewfinder top metadata strip */}
-                  <div className="mb-2.5 flex items-center justify-between px-1 font-mono text-[10px] uppercase tracking-widest text-[var(--text-muted)]">
-                    <span>[ REC · PORTAFOLIO ]</span>
-                    <span className="text-[var(--accent-emerald)]">
-                      cm.
-                    </span>
-                  </div>
-
-                  {/* Portrait frame with subtle viewfinder corners */}
-                  <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-2xl bg-[var(--bg-card-muted)]">
-                    {hasProfilePhoto ? (
-                      <Image
-                        src={PROFILE.avatarUrl}
-                        alt={`Fotografía de perfil de ${PROFILE.name}`}
-                        fill
-                        priority
-                        sizes="(min-width: 1024px) 340px, 300px"
-                        className="object-cover object-top"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full flex-col items-center justify-center">
-                        <span className="font-mono text-5xl font-bold text-[var(--text-primary)]">
-                          {PROFILE.initials}
-                        </span>
-                      </div>
-                    )}
-
-                    {/* Viewfinder corner reticles */}
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute left-3 top-3 h-4 w-4 border-l-2 border-t-2 border-white/70"
+                <HeroViewfinderCard>
+                  {hasProfilePhoto ? (
+                    <Image
+                      src={PROFILE.avatarUrl}
+                      alt={`Fotografía de perfil de ${PROFILE.name}`}
+                      fill
+                      priority
+                      sizes="(min-width: 1024px) 340px, 300px"
+                      className="object-cover object-top"
                     />
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute right-3 top-3 h-4 w-4 border-r-2 border-t-2 border-white/70"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b-2 border-l-2 border-white/70"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute bottom-3 right-3 h-4 w-4 border-b-2 border-r-2 border-white/70"
-                    />
-                  </div>
-
-                  {/* Editorial caption below photo */}
-                  <div className="mt-3 flex items-center justify-between px-1 text-xs">
-                    <div>
-                      <p className="font-semibold text-[var(--text-primary)]">
-                        {PROFILE.name}
-                      </p>
-                      <p className="font-mono text-[11px] text-[var(--text-muted)]">
-                        Chiapas, México
-                      </p>
+                  ) : (
+                    <div className="flex h-full w-full flex-col items-center justify-center">
+                      <span className="font-mono text-5xl font-bold text-[var(--text-primary)]">
+                        {PROFILE.initials}
+                      </span>
                     </div>
-                    <span className="rounded-full border border-[var(--accent-emerald)]/35 bg-[var(--accent-emerald)]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--accent-emerald)]">
-                      Online
-                    </span>
-                  </div>
-                </div>
+                  )}
+                </HeroViewfinderCard>
               </div>
             </div>
           </div>
 
           {/* KPI Impact Strip */}
           <div className="mt-14 grid grid-cols-2 gap-3.5 md:grid-cols-3 lg:grid-cols-5">
-            {HERO_KPIS.map((kpi) => {
+            {HERO_KPIS.map((kpi, idx) => {
               const cardContent = (
                 <>
                   <div className="flex items-center justify-between gap-2">
@@ -224,12 +207,12 @@ export function HeroSection() {
 
                     {kpi.isLiveStatus ? (
                       <Shield
-                        className="h-4 w-4 shrink-0 text-[var(--accent-sky)] transition-transform duration-200 group-hover:scale-110"
+                        className="h-4 w-4 shrink-0 text-[var(--accent-sky)] transition-transform duration-300 ease-expo group-hover:scale-110"
                         aria-hidden="true"
                       />
                     ) : (
                       <TrendingUp
-                        className="h-4 w-4 shrink-0 text-[var(--accent-sky)] opacity-80 transition-transform duration-200 group-hover:scale-110"
+                        className="h-4 w-4 shrink-0 text-[var(--accent-sky)] opacity-80 transition-transform duration-300 ease-expo group-hover:scale-110"
                         aria-hidden="true"
                       />
                     )}
@@ -241,7 +224,7 @@ export function HeroSection() {
                     </p>
                     {kpi.href && (
                       <ArrowDownRight
-                        className="h-3.5 w-3.5 shrink-0 text-[var(--accent-emerald)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                        className="h-3.5 w-3.5 shrink-0 text-[var(--accent-emerald)] transition-transform duration-300 ease-expo group-hover:translate-x-0.5 group-hover:translate-y-0.5"
                         aria-hidden="true"
                       />
                     )}
@@ -260,7 +243,8 @@ export function HeroSection() {
                   <a
                     key={kpi.label}
                     href={kpi.href}
-                    className="group col-span-2 flex flex-col justify-between rounded-2xl border border-[var(--accent-emerald)]/35 bg-[var(--bg-card)]/90 p-4 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-sky)] hover:shadow-lg md:col-span-1 sm:p-5"
+                    style={{ animationDelay: `${450 + idx * 60}ms` }}
+                    className="animate-hero-fade group col-span-2 flex flex-col justify-between rounded-2xl border border-[var(--accent-emerald)]/35 bg-[var(--bg-card)]/90 p-4 backdrop-blur-sm transition-all duration-500 ease-expo hover:-translate-y-1 hover:border-[var(--accent-sky)] hover:shadow-lg md:col-span-1 sm:p-5"
                   >
                     {cardContent}
                   </a>
@@ -270,7 +254,8 @@ export function HeroSection() {
               return (
                 <div
                   key={kpi.label}
-                  className="group flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/85 p-4 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-emerald)]/50 sm:p-5"
+                  style={{ animationDelay: `${450 + idx * 60}ms` }}
+                  className="animate-hero-fade group flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/85 p-4 backdrop-blur-sm transition-all duration-500 ease-expo hover:-translate-y-1 hover:border-[var(--accent-emerald)]/50 sm:p-5"
                 >
                   {cardContent}
                 </div>

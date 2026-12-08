@@ -73,7 +73,7 @@ export function SkillsSection() {
                 delayMs={idx * 75}
                 className={`${bento.spanClass} ${bento.orderClass}`}
               >
-                <div className="spotlight-card group flex h-full flex-col justify-between rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+                <div className="spotlight-card group flex h-full flex-col justify-between rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 hover:-translate-y-1.5 hover:shadow-2xl">
                   <div className="relative z-10">
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
