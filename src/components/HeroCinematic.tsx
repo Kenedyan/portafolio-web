@@ -27,6 +27,12 @@ interface HeroNote {
   loopRy: number;
 }
 
+interface ArrowGeometry {
+  line: string;
+  loop: string;
+  loopLen: number;
+}
+
 const HERO_NOTES: HeroNote[] = [
   {
     id: "formacion",
@@ -35,8 +41,8 @@ const HERO_NOTES: HeroNote[] = [
     detail:
       "Univ. de los Altos de Chiapas + Lic. en Informática (Graduado con Honores).",
     side: "left",
-    pin: [0.43, 0.34],
-    boxTopPct: 24,
+    pin: [0.43, 0.27],
+    boxTopPct: 22,
     loopRx: 26,
     loopRy: 18,
   },
@@ -47,10 +53,10 @@ const HERO_NOTES: HeroNote[] = [
     detail:
       "Flujos automatizados con n8n, GoHighLevel e IA generativa (+30% reportes).",
     side: "left",
-    pin: [0.41, 0.62],
-    boxTopPct: 54,
-    loopRx: 34,
-    loopRy: 22,
+    pin: [0.42, 0.47],
+    boxTopPct: 40,
+    loopRx: 32,
+    loopRy: 20,
   },
   {
     id: "produccion",
@@ -59,8 +65,8 @@ const HERO_NOTES: HeroNote[] = [
     detail:
       "Taller Lupita PWA (vendida en Netlify) & Cartera EasyBroker (+700 inmuebles).",
     side: "right",
-    pin: [0.58, 0.36],
-    boxTopPct: 25,
+    pin: [0.57, 0.29],
+    boxTopPct: 22,
     loopRx: 28,
     loopRy: 19,
   },
@@ -71,8 +77,8 @@ const HERO_NOTES: HeroNote[] = [
     detail:
       "TryHackMe (@bau.morales0695), análisis SIEM, redes VPN/AD, DRP y Cisco CCNA.",
     side: "right",
-    pin: [0.57, 0.61],
-    boxTopPct: 54,
+    pin: [0.56, 0.48],
+    boxTopPct: 40,
     loopRx: 30,
     loopRy: 20,
   },
@@ -89,7 +95,7 @@ function buildCurvedArrow(
   const dx = x2 - x1;
   const dy = y2 - y1;
   const dist = Math.hypot(dx, dy) || 1;
-  const bend = dist * 0.17 * (side === "left" ? -1 : 1);
+  const bend = dist * 0.16 * (side === "left" ? -1 : 1);
   const cx = (x1 + x2) / 2 + (-dy / dist) * bend;
   const cy = (y1 + y2) / 2 + (dx / dist) * bend;
   const angle = Math.atan2(y2 - cy, x2 - cx);
@@ -133,73 +139,71 @@ interface HeroCinematicProps {
 export function HeroCinematic({ portrait }: HeroCinematicProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
-  const overlayRef = useRef<HTMLDivElement | null>(null);
   const [openNoteId, setOpenNoteId] = useState<string | null>(null);
+  const [arrows, setArrows] = useState<Record<string, ArrowGeometry>>({});
 
-  const layoutArrows = useCallback(() => {
+  const computeArrows = useCallback(() => {
     const stage = stageRef.current;
-    const overlay = overlayRef.current;
-    if (!stage || !overlay || overlay.offsetWidth === 0) return;
+    if (!stage) return;
 
     const stageRect = stage.getBoundingClientRect();
     const w = stageRect.width;
     const h = stageRect.height;
+    if (w < 1024 || h === 0) return;
+
+    const nextArrows: Record<string, ArrowGeometry> = {};
 
     HERO_NOTES.forEach((note, idx) => {
       const card = stage.querySelector<HTMLElement>(
         `[data-note-card="${note.id}"]`
       );
-      const linePath = stage.querySelector<SVGPathElement>(
-        `[data-note-line="${note.id}"]`
-      );
-      const loopPath = stage.querySelector<SVGPathElement>(
-        `[data-note-loop="${note.id}"]`
-      );
-      if (!card || !linePath || !loopPath) return;
+      if (!card) return;
 
       const cardRect = card.getBoundingClientRect();
+      if (cardRect.width === 0) return;
+
       const startX =
         note.side === "left"
-          ? cardRect.right - stageRect.left + 10
-          : cardRect.left - stageRect.left - 10;
-      const startY = cardRect.top - stageRect.top + 28;
+          ? cardRect.right - stageRect.left + 12
+          : cardRect.left - stageRect.left - 12;
+      const startY = cardRect.top - stageRect.top + 26;
 
       const targetX = note.pin[0] * w;
       const targetY = note.pin[1] * h;
 
-      linePath.setAttribute(
-        "d",
-        buildCurvedArrow(startX, startY, targetX, targetY, note.side)
-      );
-      loopPath.setAttribute(
-        "d",
-        buildHandLoop(targetX, targetY, note.loopRx, note.loopRy, idx)
-      );
-      const len = loopPath.getTotalLength();
-      loopPath.style.strokeDasharray = `${len}`;
-      if (openNoteId !== note.id) {
-        loopPath.style.strokeDashoffset = `${len}`;
-      } else {
-        loopPath.style.strokeDashoffset = "0";
-      }
+      const line = buildCurvedArrow(startX, startY, targetX, targetY, note.side);
+      const loop = buildHandLoop(targetX, targetY, note.loopRx, note.loopRy, idx);
+      const approxLen =
+        Math.PI * (3 * (note.loopRx + note.loopRy) - Math.sqrt((3 * note.loopRx + note.loopRy) * (note.loopRx + 3 * note.loopRy))) * 1.18;
+
+      nextArrows[note.id] = {
+        line,
+        loop,
+        loopLen: Math.round(approxLen),
+      };
     });
-  }, [openNoteId]);
+
+    if (Object.keys(nextArrows).length > 0) {
+      setArrows(nextArrows);
+    }
+  }, []);
 
   useLayoutEffect(() => {
-    layoutArrows();
-    const overlay = overlayRef.current;
-    if (!overlay) return;
+    const stage = stageRef.current;
+    if (!stage) return;
 
-    const ro = new ResizeObserver(() => layoutArrows());
-    ro.observe(overlay);
-    document.fonts?.ready?.then(() => layoutArrows());
-    window.addEventListener("resize", layoutArrows);
+    const frame = requestAnimationFrame(() => computeArrows());
+    const ro = new ResizeObserver(() => computeArrows());
+    ro.observe(stage);
+    document.fonts?.ready?.then(() => computeArrows());
+    window.addEventListener("resize", computeArrows);
 
     return () => {
+      cancelAnimationFrame(frame);
       ro.disconnect();
-      window.removeEventListener("resize", layoutArrows);
+      window.removeEventListener("resize", computeArrows);
     };
-  }, [layoutArrows]);
+  }, [computeArrows]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -215,7 +219,6 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
     const ctx = gsap.context(() => {
       if (prefersReduced) return;
 
-      // Initial entrance animations (expo.out staggered reveals)
       gsap.from(".cover-word", {
         yPercent: 120,
         opacity: 0,
@@ -233,16 +236,6 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
         delay: 0.18,
       });
 
-      // Draw arrows on initial load
-      gsap.from("[data-note-line]", {
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.1,
-        delay: 0.35,
-        ease: "power2.out",
-      });
-
-      // Subtle pointer parallax on desktop
       if (isFinePointer) {
         const typeEl = stage.querySelectorAll(".cover-type");
         const mediaEl = stage.querySelectorAll(".cover-photo, .note-overlay");
@@ -284,7 +277,6 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
         stage.addEventListener("pointerleave", handleLeave);
       }
 
-      // GSAP ScrollTrigger pinned cinematic morph (desktop)
       if (isDesktop) {
         const tl = gsap.timeline({
           defaults: { ease: "none" },
@@ -366,17 +358,14 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
           className="hero-frame absolute inset-0 overflow-hidden bg-[#0b110d]"
           style={{ clipPath: "inset(0% 0% 0% 0% round 0px)" }}
         >
-          {/* Ambient deep forest & warm amber glow */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(21,128,61,0.22),rgba(11,17,13,0.92)_68%)]"
           />
 
-          {/* Centered editorial portrait */}
           <div className="cover-photo hero-image pointer-events-none absolute inset-0 flex items-center justify-center">
-            <div className="relative h-[78svh] w-full max-w-[560px] overflow-hidden opacity-90 sm:h-[84svh]">
+            <div className="relative h-[78svh] w-full max-w-[540px] overflow-hidden opacity-90 sm:h-[84svh]">
               {portrait}
-              {/* Soft edge fade into #0b110d */}
               <div
                 aria-hidden="true"
                 className="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,transparent_38%,#0b110d_92%)]"
@@ -384,14 +373,13 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
             </div>
           </div>
 
-          {/* Scrim for crisp contrast */}
           <div
             aria-hidden="true"
             className="hero-scrim pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-[#0b110d]/95"
           />
         </div>
 
-        {/* Viewfinder corner reticles & live status */}
+        {/* Viewfinder corner reticles */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-[5%] z-10 hidden border border-[#f4f4f1]/10 md:block"
@@ -403,7 +391,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
         </div>
 
         {/* Giant editorial cover typography (CARLOS left / MORALES right) */}
-        <div className="cover-type pointer-events-none relative z-20 mx-auto flex w-full max-w-7xl items-start justify-between px-5 pt-24 sm:px-8 sm:pt-28">
+        <div className="cover-type pointer-events-none relative z-20 mx-auto flex w-full max-w-7xl items-start justify-between px-5 pt-20 sm:px-8 sm:pt-24">
           <h1 className="sr-only">
             {PROFILE.name} — {PROFILE.title}
           </h1>
@@ -424,11 +412,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
         </div>
 
         {/* Handwritten Caveat callouts & SVG curved arrows overlay (desktop) */}
-        <div
-          ref={overlayRef}
-          className="note-overlay pointer-events-none absolute inset-0 z-30 hidden lg:block"
-        >
-          {/* SVG arrows & loops layer */}
+        <div className="note-overlay pointer-events-none absolute inset-0 z-30 hidden lg:block">
           <svg
             aria-hidden="true"
             className="note-glow absolute inset-0 h-full w-full overflow-visible"
@@ -439,24 +423,34 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
           >
             {HERO_NOTES.map((note) => {
               const isOpen = openNoteId === note.id;
+              const geom = arrows[note.id];
               return (
                 <g key={note.id}>
-                  <path
-                    data-note-loop={note.id}
-                    data-open={isOpen ? "true" : "false"}
-                    strokeWidth={2.25}
-                  />
-                  <path
-                    data-note-line={note.id}
-                    data-open={isOpen ? "true" : "false"}
-                    strokeWidth={2}
-                  />
+                  {geom ? (
+                    <>
+                      <path
+                        data-note-loop={note.id}
+                        data-open={isOpen ? "true" : "false"}
+                        d={geom.loop}
+                        strokeWidth={2.25}
+                        style={{
+                          strokeDasharray: geom.loopLen,
+                          strokeDashoffset: isOpen ? 0 : geom.loopLen,
+                        }}
+                      />
+                      <path
+                        data-note-line={note.id}
+                        data-open={isOpen ? "true" : "false"}
+                        d={geom.line}
+                        strokeWidth={2}
+                      />
+                    </>
+                  ) : null}
                 </g>
               );
             })}
           </svg>
 
-          {/* Interactive handwritten callout cards */}
           <ul aria-label="Notas destacadas del perfil">
             {HERO_NOTES.map((note) => {
               const isOpen = openNoteId === note.id;
@@ -466,10 +460,10 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
                   data-note-card={note.id}
                   data-open={isOpen ? "true" : "false"}
                   style={{ top: `${note.boxTopPct}%` }}
-                  className={`note-light pointer-events-auto absolute w-[16.5rem] transition-opacity duration-300 ${
+                  className={`note-light pointer-events-auto absolute w-[15.5rem] transition-opacity duration-300 ${
                     note.side === "left"
-                      ? "left-[max(2rem,4vw)] text-right"
-                      : "right-[max(2rem,4vw)] text-left"
+                      ? "left-[max(2rem,3.5vw)] text-right"
+                      : "right-[max(2rem,3.5vw)] text-left"
                   }`}
                 >
                   <button
@@ -482,17 +476,17 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
                       note.side === "left" ? "text-right" : "text-left"
                     }`}
                   >
-                    <span className="font-hand block text-[21px] font-medium leading-none text-[#ffd29a]">
+                    <span className="font-hand block text-[19px] font-medium leading-none text-[#ffd29a]">
                       {note.part}
                     </span>
-                    <span className="font-hand mt-1 block text-[28px] font-semibold leading-[1.02]">
+                    <span className="font-hand mt-1 block text-[25px] font-semibold leading-[1.02]">
                       {note.title}
                     </span>
                     <span
                       className="note-detail"
                       data-open={isOpen ? "true" : "false"}
                     >
-                      <span className="font-hand block pt-1 text-[21px] font-medium leading-[1.1] text-[#fff7ec]/85">
+                      <span className="font-hand block pt-1 text-[19px] font-medium leading-[1.1] text-[#fff7ec]/85">
                         {note.detail}
                       </span>
                     </span>
@@ -503,7 +497,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
           </ul>
         </div>
 
-        {/* Scroll-pinned Statement Reveal (appears when Hero morphs on scroll) */}
+        {/* Scroll-pinned Statement Reveal */}
         <div className="pointer-events-none absolute inset-0 z-25 hidden items-center justify-center px-6 text-center lg:flex">
           <div className="max-w-3xl space-y-5">
             <p className="statement-reveal text-3xl font-bold leading-tight tracking-tight text-[#f4f4f1] xl:text-4xl">
@@ -525,11 +519,10 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
           </div>
         </div>
 
-        {/* Bottom hero lead + CTAs + exposure bar matching ref_hero.png */}
-        <div className="hero-lead relative z-30 mx-auto w-full max-w-7xl px-5 pb-10 sm:px-8 sm:pb-12">
+        {/* Bottom hero lead + CTAs + exposure bar */}
+        <div className="hero-lead relative z-30 mx-auto w-full max-w-7xl px-5 pb-8 sm:px-8 sm:pb-10">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div className="hero-fade max-w-xl space-y-3">
-              {/* System status pill */}
+            <div className="hero-fade max-w-xl space-y-2.5">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/40 bg-black/55 px-3 py-1 font-mono text-[11px] text-[#f4f4f1] backdrop-blur-sm">
                 <span className="relative flex h-2 w-2 shrink-0">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-75" />
@@ -546,11 +539,11 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
                 <span className="text-[#ffd29a]">{PROFILE.location}</span>
               </p>
 
-              <p className="text-base leading-relaxed text-[#f4f4f1]/85 sm:text-lg">
+              <p className="text-sm leading-relaxed text-[#f4f4f1]/85 sm:text-base">
                 {PROFILE.summary}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-wrap items-center gap-3 pt-1.5">
                 <a
                   href="#proyectos"
                   className="inline-flex items-center gap-2 rounded-full bg-[#f4f4f1] px-5 py-2.5 text-sm font-semibold text-[#111315] transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:bg-white"
@@ -578,14 +571,12 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
               </div>
             </div>
 
-            {/* Right viewfinder telemetry + mobile notes */}
             <div className="hero-fade flex flex-col items-start gap-2 lg:items-end">
               <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#f4f4f1]/75">
                 <span className="exposure-dot inline-block h-2 w-2 rounded-full bg-[#ff6b5b]" />
                 <span>EXP 1/125s · MAESTRÍA BD · HONORES</span>
               </div>
 
-              {/* Compact handwritten notes for mobile / tablet */}
               <div className="mt-2 grid w-full grid-cols-2 gap-2 lg:hidden">
                 {HERO_NOTES.map((n) => (
                   <div
@@ -619,7 +610,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
                       {kpi.value}
                     </span>
                   ) : (
-                    <span className="font-mono text-2xl font-bold text-[#ffd29a] dark:text-[#ffd29a] [.light_&]:text-[#b45309]">
+                    <span className="font-mono text-2xl font-bold text-[var(--accent-warm)]">
                       {kpi.value}
                     </span>
                   )}
@@ -635,7 +626,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
                 <a
                   key={kpi.label}
                   href={kpi.href}
-                  className="col-span-2 flex flex-col justify-between rounded-2xl border border-[#10B981]/35 bg-[var(--bg-card)] p-4 transition-transform duration-300 ease-expo hover:-translate-y-1 hover:border-[#ffd29a] md:col-span-1"
+                  className="col-span-2 flex flex-col justify-between rounded-2xl border border-[#10B981]/35 bg-[var(--bg-card)] p-4 transition-transform duration-300 ease-expo hover:-translate-y-1 hover:border-[var(--accent-warm)] md:col-span-1"
                 >
                   {inner}
                 </a>
