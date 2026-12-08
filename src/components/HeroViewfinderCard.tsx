@@ -68,7 +68,7 @@ export function HeroViewfinderCard({ children }: HeroViewfinderCardProps) {
 
       {/* Portrait frame with subtle viewfinder corner reticles */}
       <div className="group relative aspect-[4/4.3] w-full overflow-hidden rounded-2xl bg-[var(--bg-card-muted)]">
-        <div className="h-full w-full transition-transform duration-700 ease-expo group-hover:scale-[1.03]">
+        <div className="relative h-full w-full transition-transform duration-700 ease-expo group-hover:scale-[1.03]">
           {children}
         </div>
 
