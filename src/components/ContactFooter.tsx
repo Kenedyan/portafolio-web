@@ -38,10 +38,10 @@ export function ContactFooter() {
   };
 
   return (
-    <footer id="contacto" className="pb-12 pt-20 sm:pt-24">
+    <footer id="contacto" className="bg-[var(--bg-page)] pb-12 pt-20 sm:pt-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
-          <div className="glass-card relative overflow-hidden rounded-3xl p-8 shadow-xl sm:p-12">
+          <div className="relative overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-8 shadow-xl sm:p-12">
             <div className="relative grid items-center gap-10 lg:grid-cols-12">
               <div className="space-y-4 lg:col-span-6">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-card-muted)] px-3 py-1 font-mono text-xs font-semibold text-[var(--text-secondary)]">

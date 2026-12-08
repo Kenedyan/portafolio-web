@@ -8,24 +8,16 @@ import { SkillsSection } from "@/components/SkillsSection";
 
 export default function Home() {
   return (
-    <div className="relative flex min-h-screen flex-col bg-[var(--bg-page)] text-[var(--text-primary)]">
-      {/* Global subtle dot grid with radial edge fade mask */}
-      <div
-        aria-hidden="true"
-        className="bg-dot-grid pointer-events-none fixed inset-0 z-0"
-      />
-
+    <div className="flex min-h-screen flex-col bg-[var(--bg-page)] text-[var(--text-primary)]">
       <Navbar />
-      <main className="relative z-10 flex-1">
+      <main className="flex-1">
         <HeroSection />
         <AboutSection />
         <ProjectsSection />
         <SkillsSection />
         <ExperienceSection />
       </main>
-      <div className="relative z-10">
-        <ContactFooter />
-      </div>
+      <ContactFooter />
     </div>
   );
 }
