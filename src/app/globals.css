@@ -2,36 +2,38 @@
 
 :root,
 html[data-theme="dark"] {
-  --bg-page: #141414;
-  --bg-elevated: #1b1b1b;
-  --bg-card: #18181b;
-  --bg-card-muted: #111113;
-  --bg-header: rgba(20, 20, 20, 0.78);
-  --border-subtle: rgba(244, 244, 241, 0.11);
-  --border-strong: rgba(244, 244, 241, 0.22);
+  --bg-page: #0b0e11;
+  --bg-elevated: rgba(18, 23, 29, 0.72);
+  --bg-card: rgba(17, 22, 28, 0.62);
+  --bg-card-muted: rgba(13, 17, 22, 0.65);
+  --bg-header: rgba(11, 14, 17, 0.78);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
   --text-primary: #f4f4f1;
-  --text-secondary: #c8c8c3;
-  --text-muted: #8e8e88;
+  --text-secondary: #c4cad0;
+  --text-muted: #8b949e;
   --accent-warm: #38bdf8;
   --accent-sky: #38bdf8;
   --accent-emerald: #10b981;
+  --dot-color: rgba(255, 255, 255, 0.13);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html[data-theme="light"] {
   --bg-page: #eef0f2;
-  --bg-elevated: #ffffff;
-  --bg-card: #ffffff;
-  --bg-card-muted: #f4f4f1;
-  --bg-header: rgba(238, 240, 242, 0.85);
-  --border-subtle: rgba(17, 19, 21, 0.11);
-  --border-strong: rgba(17, 19, 21, 0.24);
+  --bg-elevated: rgba(255, 255, 255, 0.82);
+  --bg-card: rgba(255, 255, 255, 0.72);
+  --bg-card-muted: rgba(244, 245, 247, 0.78);
+  --bg-header: rgba(238, 240, 242, 0.82);
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.18);
   --text-primary: #111315;
-  --text-secondary: #3b3b3b;
-  --text-muted: #5c5c5c;
+  --text-secondary: #3b424c;
+  --text-muted: #64748b;
   --accent-warm: #0284c7;
-  --accent-sky: #2563eb;
-  --accent-emerald: #15803d;
+  --accent-sky: #0284c7;
+  --accent-emerald: #059669;
+  --dot-color: rgba(15, 23, 42, 0.14);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -53,12 +55,32 @@ body {
   color: var(--text-primary);
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   transition:
-    background-color 0.35s var(--ease-expo),
-    color 0.35s var(--ease-expo);
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 .font-hand {
   font-family: var(--font-caveat), cursive;
+}
+
+/* 1. Subtle dot-grid background with radial edge fade mask */
+.bg-dot-grid {
+  background-image: radial-gradient(
+    circle,
+    var(--dot-color) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 82% 72% at 50% 38%,
+    #000 32%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 82% 72% at 50% 38%,
+    #000 32%,
+    transparent 100%
+  );
 }
 
 /* Handwritten callouts & electric blue glow */
@@ -75,8 +97,8 @@ body {
 
 [data-note-line] {
   transition:
-    opacity 0.3s ease,
-    stroke-width 0.3s ease;
+    opacity 0.25s ease,
+    stroke-width 0.25s ease;
 }
 
 [data-note-line][data-open="true"] {
@@ -87,7 +109,7 @@ body {
   opacity: 0;
   transition:
     opacity 0.25s ease,
-    stroke-dashoffset 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+    stroke-dashoffset 0.55s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 [data-note-loop][data-open="true"] {
@@ -105,7 +127,7 @@ body {
 .note-detail {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.38s var(--ease-expo);
+  transition: grid-template-rows 0.35s var(--ease-expo);
 }
 
 .note-detail[data-open="true"] {
@@ -133,7 +155,7 @@ body {
 @keyframes modal-pop {
   from {
     opacity: 0;
-    transform: translate3d(0, 16px, 0) scale(0.97);
+    transform: translate3d(0, 12px, 0) scale(0.98);
   }
   to {
     opacity: 1;
@@ -142,34 +164,57 @@ body {
 }
 
 .animate-modal-pop {
-  animation: modal-pop 0.35s var(--ease-expo) both;
+  animation: modal-pop 0.3s var(--ease-expo) both;
 }
 
 .ease-expo {
   transition-timing-function: var(--ease-expo);
 }
 
-/* Word mark highlight sweep */
-.word-mark {
-  background-image: linear-gradient(
-    transparent 58%,
-    rgba(255, 210, 154, 0.28) 58%
-  );
-  background-repeat: no-repeat;
-  background-size: var(--mark, 0%) 100%;
-  transition: background-size 0.7s var(--ease-expo);
-}
-
-/* Spotlight radial border glow driven by CSS variables (--mouse-x, --mouse-y) */
-.spotlight-card {
+/* 3. Dark Glassmorphism surface (translucent + subtle blur + 1px gradient border) */
+.glass-card {
   position: relative;
   background-color: var(--bg-card);
-  border-color: var(--border-subtle);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.14),
+    rgba(56, 189, 248, 0.08) 45%,
+    rgba(255, 255, 255, 0.03)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* 2. Spotlight Cards: Glassmorphism + Cursor Border Spotlight (::before) + Subtle Inner Glow (::after) */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
   transition:
-    transform 0.55s var(--ease-expo),
-    box-shadow 0.55s var(--ease-expo),
-    border-color 0.35s var(--ease-expo),
-    background-color 0.35s var(--ease-expo);
+    transform 0.35s var(--ease-expo),
+    box-shadow 0.35s var(--ease-expo),
+    border-color 0.25s ease,
+    background-color 0.25s ease;
 }
 
 .spotlight-card::before {
@@ -178,28 +223,55 @@ body {
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: radial-gradient(
-    400px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
-    rgba(255, 210, 154, 0.65),
-    rgba(56, 189, 248, 0.4) 42%,
-    transparent 74%
-  );
+  background:
+    radial-gradient(
+      340px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+      rgba(56, 189, 248, 0.72),
+      rgba(16, 185, 129, 0.35) 45%,
+      transparent 72%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.14),
+      rgba(56, 189, 248, 0.06) 45%,
+      rgba(255, 255, 255, 0.02)
+    );
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
+  opacity: 0.7;
+  transition: opacity 0.25s ease;
+}
+
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    320px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    rgba(56, 189, 248, 0.09),
+    rgba(16, 185, 129, 0.035) 42%,
+    transparent 70%
+  );
+  pointer-events: none;
   opacity: 0;
-  transition: opacity 0.3s var(--ease-expo);
+  transition: opacity 0.25s ease;
 }
 
 .spotlight-card:hover::before {
   opacity: 1;
 }
 
+.spotlight-card:hover::after {
+  opacity: 1;
+}
+
 @media (pointer: coarse) {
-  .spotlight-card::before {
+  .spotlight-card::after {
     display: none;
   }
 }
@@ -212,7 +284,7 @@ body {
   .animate-modal-pop {
     animation: none;
   }
-  .spotlight-card::before {
+  .spotlight-card::after {
     display: none;
   }
 }

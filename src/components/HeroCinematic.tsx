@@ -9,11 +9,8 @@ import {
   type ReactNode,
 } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDown, ArrowUpRight, Shield } from "lucide-react";
 import { HERO_KPIS, PROFILE } from "@/data/portfolio";
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface HeroNote {
   id: string;
@@ -213,46 +210,45 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
     const isFinePointer = window.matchMedia("(pointer: fine)").matches;
 
     const ctx = gsap.context(() => {
       if (prefersReduced) return;
 
       gsap.from(".cover-word", {
-        yPercent: 120,
-        opacity: 0,
-        duration: 1.15,
-        ease: "expo.out",
-        stagger: 0.12,
-      });
-
-      gsap.from(".hero-fade", {
-        y: 26,
+        yPercent: 110,
         opacity: 0,
         duration: 0.9,
         ease: "expo.out",
-        stagger: 0.08,
-        delay: 0.18,
+        stagger: 0.1,
+      });
+
+      gsap.from(".hero-fade", {
+        y: 18,
+        opacity: 0,
+        duration: 0.7,
+        ease: "expo.out",
+        stagger: 0.06,
+        delay: 0.14,
       });
 
       if (isFinePointer) {
         const typeEl = stage.querySelectorAll(".cover-type");
         const mediaEl = stage.querySelectorAll(".cover-photo, .note-overlay");
         const qTypeX = gsap.quickTo(typeEl, "x", {
-          duration: 1.1,
+          duration: 0.9,
           ease: "power3.out",
         });
         const qTypeY = gsap.quickTo(typeEl, "y", {
-          duration: 1.1,
+          duration: 0.9,
           ease: "power3.out",
         });
         const qMediaX = gsap.quickTo(mediaEl, "x", {
-          duration: 1.35,
+          duration: 1.1,
           ease: "power3.out",
         });
         const qMediaY = gsap.quickTo(mediaEl, "y", {
-          duration: 1.35,
+          duration: 1.1,
           ease: "power3.out",
         });
 
@@ -260,10 +256,10 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
           const rect = stage.getBoundingClientRect();
           const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
           const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-          qTypeX(nx * -18);
-          qTypeY(ny * -9);
-          qMediaX(nx * 8);
-          qMediaY(ny * 4);
+          qTypeX(nx * -12);
+          qTypeY(ny * -6);
+          qMediaX(nx * 6);
+          qMediaY(ny * 3);
         };
 
         const handleLeave = () => {
@@ -275,67 +271,6 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
 
         stage.addEventListener("pointermove", handlePointer);
         stage.addEventListener("pointerleave", handleLeave);
-      }
-
-      if (isDesktop) {
-        const tl = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: ".hero-pin",
-            start: "top top",
-            end: "+=135%",
-            pin: true,
-            scrub: 0.85,
-            anticipatePin: 1,
-          },
-        });
-
-        tl.to(
-          ".hero-frame",
-          {
-            clipPath: "inset(9% 29% 9% 29% round 28px)",
-            duration: 1,
-          },
-          0
-        )
-          .fromTo(
-            ".hero-image",
-            { scale: 1.07 },
-            { scale: 1, duration: 1 },
-            0
-          )
-          .to(
-            ".hero-first",
-            { xPercent: -48, opacity: 0, duration: 0.55, ease: "power2.in" },
-            0
-          )
-          .to(
-            ".hero-last",
-            { xPercent: 48, opacity: 0, duration: 0.55, ease: "power2.in" },
-            0
-          )
-          .to(
-            ".hero-lead",
-            { y: -28, opacity: 0, duration: 0.3, ease: "power1.in" },
-            0
-          )
-          .to(
-            ".note-overlay",
-            { autoAlpha: 0, duration: 0.22, ease: "power1.in" },
-            0
-          )
-          .from(
-            ".statement-reveal",
-            {
-              y: 36,
-              opacity: 0,
-              duration: 0.42,
-              stagger: 0.08,
-              ease: "power3.out",
-            },
-            0.58
-          )
-          .to({}, { duration: 0.25 });
       }
     }, root);
 
@@ -497,28 +432,6 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
           </ul>
         </div>
 
-        {/* Scroll-pinned Statement Reveal */}
-        <div className="pointer-events-none absolute inset-0 z-25 hidden items-center justify-center px-6 text-center lg:flex">
-          <div className="max-w-3xl space-y-5">
-            <p className="statement-reveal text-3xl font-bold leading-tight tracking-tight text-[#f4f4f1] xl:text-4xl">
-              Diseño y construyo{" "}
-              <span className="text-[#38BDF8]">software en producción</span>,
-              automatizo procesos con IA y protejo datos e infraestructura.
-            </p>
-            <div className="statement-reveal flex flex-wrap justify-center gap-2.5 font-mono text-xs text-[#f4f4f1]/85">
-              {HERO_KPIS.map((k) => (
-                <span
-                  key={k.label}
-                  className="rounded-full border border-[#38BDF8]/30 bg-black/65 px-3 py-1 backdrop-blur-sm"
-                >
-                  <strong className="text-[#38BDF8]">{k.value}</strong> ·{" "}
-                  {k.label}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-
         {/* Bottom hero lead + CTAs + exposure bar */}
         <div className="hero-lead relative z-30 mx-auto w-full max-w-7xl px-5 pb-8 sm:px-8 sm:pb-10">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -598,24 +511,24 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
       </div>
 
       {/* KPI Summary Bar right below the cover */}
-      <div className="border-y border-[var(--border-subtle)] bg-[var(--bg-page)] py-8 text-[var(--text-primary)]">
+      <div className="border-y border-[var(--border-subtle)] bg-[var(--bg-page)]/85 py-8 text-[var(--text-primary)] backdrop-blur-sm">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3.5 px-4 sm:px-6 md:grid-cols-3 lg:grid-cols-5 lg:px-8">
           {HERO_KPIS.map((kpi) => {
             const inner = (
               <>
-                <div className="flex items-center justify-between gap-2">
+                <div className="relative z-10 flex items-center justify-between gap-2">
                   {kpi.isLiveStatus ? (
                     <span className="inline-flex items-center gap-2 font-mono text-lg font-bold text-[var(--text-primary)]">
                       <span className="h-2.5 w-2.5 rounded-full bg-[#10B981]" />
                       {kpi.value}
                     </span>
                   ) : (
-                    <span className="font-mono text-2xl font-bold text-[var(--accent-warm)]">
+                    <span className="font-mono text-2xl font-bold text-[var(--accent-sky)]">
                       {kpi.value}
                     </span>
                   )}
                 </div>
-                <p className="mt-1 text-xs font-medium text-[var(--text-secondary)]">
+                <p className="relative z-10 mt-1 text-xs font-medium text-[var(--text-secondary)]">
                   {kpi.label}
                 </p>
               </>
@@ -626,7 +539,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
                 <a
                   key={kpi.label}
                   href={kpi.href}
-                  className="col-span-2 flex flex-col justify-between rounded-2xl border border-[#10B981]/35 bg-[var(--bg-card)] p-4 transition-transform duration-300 ease-expo hover:-translate-y-1 hover:border-[var(--accent-warm)] md:col-span-1"
+                  className="glass-card col-span-2 flex flex-col justify-between rounded-2xl p-4 transition-transform duration-300 ease-expo hover:-translate-y-1 md:col-span-1"
                 >
                   {inner}
                 </a>
@@ -636,7 +549,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
             return (
               <div
                 key={kpi.label}
-                className="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4"
+                className="glass-card flex flex-col justify-between rounded-2xl p-4"
               >
                 {inner}
               </div>

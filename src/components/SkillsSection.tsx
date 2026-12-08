@@ -40,12 +40,12 @@ export function SkillsSection() {
   return (
     <section
       id="habilidades"
-      className="border-b border-[var(--border-subtle)] bg-[var(--bg-card-muted)] py-20 sm:py-28"
+      className="border-b border-[var(--border-subtle)] py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <div className="max-w-2xl space-y-3">
-            <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
+            <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent-sky)]">
               03 // Competencias Técnicas
             </span>
             <h2 className="text-3xl font-black tracking-tight text-[var(--text-primary)] sm:text-5xl">
@@ -70,17 +70,17 @@ export function SkillsSection() {
             return (
               <ScrollReveal
                 key={category.id}
-                delayMs={idx * 75}
+                delayMs={idx * 65}
                 className={`${bento.spanClass} ${bento.orderClass}`}
               >
-                <div className="spotlight-card group flex h-full flex-col justify-between rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 hover:-translate-y-1.5 hover:shadow-2xl">
+                <div className="spotlight-card group flex h-full flex-col justify-between rounded-3xl p-6 hover:-translate-y-1 hover:shadow-xl">
                   <div className="relative z-10">
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-muted)] text-[var(--text-primary)] transition-transform duration-300 ease-expo group-hover:scale-105">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--accent-sky)]/30 bg-[var(--accent-sky)]/10 text-[var(--accent-sky)] transition-transform duration-300 ease-expo group-hover:scale-105">
                           <Icon className="h-5 w-5" aria-hidden="true" />
                         </span>
-                        <h3 className="text-lg font-bold text-[var(--text-primary)]">
+                        <h3 className="text-lg font-bold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-sky)]">
                           {category.title}
                         </h3>
                       </div>
@@ -99,7 +99,7 @@ export function SkillsSection() {
                     {category.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="inline-flex items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card-muted)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--text-primary)] transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:border-[var(--accent-warm)]"
+                        className="inline-flex items-center rounded-lg border border-[#10B981]/30 bg-[#10B981]/10 px-3 py-1.5 font-mono text-xs font-medium text-[#10B981] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#10B981]/60 hover:bg-[#10B981]/20"
                       >
                         {skill}
                       </span>
