@@ -472,7 +472,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
                     onClick={() => toggleNote(note.id)}
                     onMouseEnter={() => setOpenNoteId(note.id)}
                     onMouseLeave={() => setOpenNoteId(null)}
-                    className={`block w-full cursor-pointer rounded-xl border border-[#38BDF8]/35 bg-[#07111a]/75 px-3 py-2 text-[#e0f2fe] shadow-lg shadow-[#38BDF8]/10 backdrop-blur-sm transition-colors duration-200 hover:border-[#38BDF8] ${
+                    className={`block w-full cursor-pointer rounded-xl border border-[#38BDF8]/35 bg-[#07111a]/75 px-3 py-2 text-[#e0f2fe] shadow-lg shadow-[#38BDF8]/10 backdrop-blur-sm transition-colors duration-200 hover:border-[#38BDF8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] ${
                       note.side === "left" ? "text-right" : "text-left"
                     }`}
                   >
