@@ -63,7 +63,7 @@ export function Navbar() {
           }`}
         >
           <span className="text-xl font-black tracking-tighter">
-            cm<span className="text-[#ffd29a]">.</span>
+            cm<span className="text-[#38BDF8]">.</span>
           </span>
           <span className="text-sm font-medium opacity-85 transition-opacity group-hover:opacity-100">
             {PROFILE.shortName}
@@ -82,10 +82,10 @@ export function Navbar() {
                     className={`text-sm font-medium transition-colors duration-200 ${
                       scrolled
                         ? isActive
-                          ? "text-[var(--text-primary)] underline decoration-[#ffd29a] decoration-2 underline-offset-4"
+                          ? "text-[var(--text-primary)] underline decoration-[#38BDF8] decoration-2 underline-offset-4"
                           : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                         : isActive
-                          ? "text-white underline decoration-[#ffd29a] decoration-2 underline-offset-4"
+                          ? "text-white underline decoration-[#38BDF8] decoration-2 underline-offset-4"
                           : "text-[#f4f4f1]/75 hover:text-white"
                     }`}
                   >

@@ -41,8 +41,8 @@ const HERO_NOTES: HeroNote[] = [
     detail:
       "Univ. de los Altos de Chiapas + Lic. en Informática (Graduado con Honores).",
     side: "left",
-    pin: [0.43, 0.27],
-    boxTopPct: 22,
+    pin: [0.43, 0.29],
+    boxTopPct: 29,
     loopRx: 26,
     loopRy: 18,
   },
@@ -53,8 +53,8 @@ const HERO_NOTES: HeroNote[] = [
     detail:
       "Flujos automatizados con n8n, GoHighLevel e IA generativa (+30% reportes).",
     side: "left",
-    pin: [0.42, 0.47],
-    boxTopPct: 40,
+    pin: [0.42, 0.48],
+    boxTopPct: 45,
     loopRx: 32,
     loopRy: 20,
   },
@@ -65,8 +65,8 @@ const HERO_NOTES: HeroNote[] = [
     detail:
       "Taller Lupita PWA (vendida en Netlify) & Cartera EasyBroker (+700 inmuebles).",
     side: "right",
-    pin: [0.57, 0.29],
-    boxTopPct: 22,
+    pin: [0.57, 0.31],
+    boxTopPct: 29,
     loopRx: 28,
     loopRy: 19,
   },
@@ -77,8 +77,8 @@ const HERO_NOTES: HeroNote[] = [
     detail:
       "TryHackMe (@bau.morales0695), análisis SIEM, redes VPN/AD, DRP y Cisco CCNA.",
     side: "right",
-    pin: [0.56, 0.48],
-    boxTopPct: 40,
+    pin: [0.56, 0.49],
+    boxTopPct: 45,
     loopRx: 30,
     loopRy: 20,
   },
@@ -398,14 +398,14 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
 
           <div
             aria-hidden="true"
-            className="hero-first overflow-hidden text-[clamp(2.8rem,8.5vw,7.4rem)] font-black uppercase leading-[0.86] tracking-[-0.04em] text-[#f4f4f1]"
+            className="hero-first overflow-hidden text-[clamp(2.5rem,6.8vw,6.2rem)] font-black uppercase leading-[0.86] tracking-[-0.04em] text-[#f4f4f1]"
           >
             <span className="cover-word block">Carlos</span>
           </div>
 
           <div
             aria-hidden="true"
-            className="hero-last overflow-hidden text-right text-[clamp(2.8rem,8.5vw,7.4rem)] font-black uppercase leading-[0.86] tracking-[-0.04em] text-[#f4f4f1]/95"
+            className="hero-last overflow-hidden text-right text-[clamp(2.5rem,6.8vw,6.2rem)] font-black uppercase leading-[0.86] tracking-[-0.04em] text-[#f4f4f1]/95"
           >
             <span className="cover-word block">Morales</span>
           </div>
@@ -417,7 +417,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
             aria-hidden="true"
             className="note-glow absolute inset-0 h-full w-full overflow-visible"
             fill="none"
-            stroke="#fff1dc"
+            stroke="#38BDF8"
             strokeLinecap="round"
             strokeLinejoin="round"
           >
@@ -432,7 +432,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
                         data-note-loop={note.id}
                         data-open={isOpen ? "true" : "false"}
                         d={geom.loop}
-                        strokeWidth={2.25}
+                        strokeWidth={2.4}
                         style={{
                           strokeDasharray: geom.loopLen,
                           strokeDashoffset: isOpen ? 0 : geom.loopLen,
@@ -442,7 +442,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
                         data-note-line={note.id}
                         data-open={isOpen ? "true" : "false"}
                         d={geom.line}
-                        strokeWidth={2}
+                        strokeWidth={2.2}
                       />
                     </>
                   ) : null}
@@ -460,7 +460,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
                   data-note-card={note.id}
                   data-open={isOpen ? "true" : "false"}
                   style={{ top: `${note.boxTopPct}%` }}
-                  className={`note-light pointer-events-auto absolute w-[15.5rem] transition-opacity duration-300 ${
+                  className={`note-light pointer-events-auto absolute w-[16.5rem] transition-opacity duration-300 ${
                     note.side === "left"
                       ? "left-[max(2rem,3.5vw)] text-right"
                       : "right-[max(2rem,3.5vw)] text-left"
@@ -472,21 +472,21 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
                     onClick={() => toggleNote(note.id)}
                     onMouseEnter={() => setOpenNoteId(note.id)}
                     onMouseLeave={() => setOpenNoteId(null)}
-                    className={`block w-full cursor-pointer rounded-md px-1 py-0.5 text-[#fff7ec] ${
+                    className={`block w-full cursor-pointer rounded-xl border border-[#38BDF8]/35 bg-[#07111a]/75 px-3 py-2 text-[#e0f2fe] shadow-lg shadow-[#38BDF8]/10 backdrop-blur-sm transition-colors duration-200 hover:border-[#38BDF8] ${
                       note.side === "left" ? "text-right" : "text-left"
                     }`}
                   >
-                    <span className="font-hand block text-[19px] font-medium leading-none text-[#ffd29a]">
+                    <span className="font-hand block text-[18px] font-semibold leading-none text-[#38BDF8]">
                       {note.part}
                     </span>
-                    <span className="font-hand mt-1 block text-[25px] font-semibold leading-[1.02]">
+                    <span className="font-hand mt-1 block text-[24px] font-bold leading-[1.02] text-[#bae6fd]">
                       {note.title}
                     </span>
                     <span
                       className="note-detail"
                       data-open={isOpen ? "true" : "false"}
                     >
-                      <span className="font-hand block pt-1 text-[19px] font-medium leading-[1.1] text-[#fff7ec]/85">
+                      <span className="font-hand block pt-1 text-[18px] font-medium leading-[1.1] text-sky-100/90">
                         {note.detail}
                       </span>
                     </span>
@@ -502,16 +502,16 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
           <div className="max-w-3xl space-y-5">
             <p className="statement-reveal text-3xl font-bold leading-tight tracking-tight text-[#f4f4f1] xl:text-4xl">
               Diseño y construyo{" "}
-              <span className="text-[#ffd29a]">software en producción</span>,
+              <span className="text-[#38BDF8]">software en producción</span>,
               automatizo procesos con IA y protejo datos e infraestructura.
             </p>
             <div className="statement-reveal flex flex-wrap justify-center gap-2.5 font-mono text-xs text-[#f4f4f1]/85">
               {HERO_KPIS.map((k) => (
                 <span
                   key={k.label}
-                  className="rounded-full border border-white/15 bg-black/55 px-3 py-1 backdrop-blur-sm"
+                  className="rounded-full border border-[#38BDF8]/30 bg-black/65 px-3 py-1 backdrop-blur-sm"
                 >
-                  <strong className="text-[#ffd29a]">{k.value}</strong> ·{" "}
+                  <strong className="text-[#38BDF8]">{k.value}</strong> ·{" "}
                   {k.label}
                 </span>
               ))}
@@ -536,7 +536,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
 
               <p className="text-sm font-semibold text-[#f4f4f1] sm:text-base">
                 {PROFILE.title} ·{" "}
-                <span className="text-[#ffd29a]">{PROFILE.location}</span>
+                <span className="text-[#38BDF8]">{PROFILE.location}</span>
               </p>
 
               <p className="text-sm leading-relaxed text-[#f4f4f1]/85 sm:text-base">
@@ -555,7 +555,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
                 <a
                   href={PROFILE.cvUrl}
                   download="CV_Carlos_David_Morales_Bautista.pdf"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#f4f4f1]/30 bg-black/35 px-5 py-2.5 text-sm font-semibold text-[#f4f4f1] backdrop-blur-sm transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:border-[#ffd29a] hover:text-[#ffd29a]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/40 bg-black/45 px-5 py-2.5 text-sm font-semibold text-[#e0f2fe] backdrop-blur-sm transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:border-[#38BDF8] hover:text-[#38BDF8]"
                 >
                   <span>Currículum</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -573,7 +573,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
 
             <div className="hero-fade flex flex-col items-start gap-2 lg:items-end">
               <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#f4f4f1]/75">
-                <span className="exposure-dot inline-block h-2 w-2 rounded-full bg-[#ff6b5b]" />
+                <span className="exposure-dot inline-block h-2 w-2 rounded-full bg-[#38BDF8]" />
                 <span>EXP 1/125s · MAESTRÍA BD · HONORES</span>
               </div>
 
@@ -581,12 +581,12 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
                 {HERO_NOTES.map((n) => (
                   <div
                     key={n.id}
-                    className="rounded-xl border border-white/10 bg-black/50 p-2.5 backdrop-blur-sm"
+                    className="rounded-xl border border-[#38BDF8]/30 bg-[#07111a]/75 p-2.5 backdrop-blur-sm"
                   >
-                    <span className="font-hand block text-sm text-[#ffd29a]">
+                    <span className="font-hand block text-sm text-[#38BDF8]">
                       {n.part}
                     </span>
-                    <span className="font-hand block text-lg font-semibold leading-tight text-[#fff7ec]">
+                    <span className="font-hand block text-lg font-semibold leading-tight text-[#bae6fd]">
                       {n.title}
                     </span>
                   </div>
