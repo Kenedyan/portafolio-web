@@ -160,80 +160,89 @@ body {
   transition: background-size 0.7s var(--ease-expo);
 }
 
-/* Spotlight cursor flashlight: subtle electric-blue / emerald glow on border + surface */
-.spotlight-card {
-  position: relative;
-  overflow: hidden;
-  border-color: var(--border-subtle);
-  transition:
-    transform 0.55s var(--ease-expo),
-    box-shadow 0.55s var(--ease-expo),
-    border-color 0.35s var(--ease-expo),
-    background-color 0.35s var(--ease-expo);
-}
+/* Spotlight cursor flashlight: layered inside @layer components so Tailwind utilities (e.g. lg:sticky) always win */
+@layer components {
+  .spotlight-card {
+    position: relative;
+    overflow: hidden;
+    border-color: var(--border-subtle);
+    transition:
+      transform 0.55s var(--ease-expo),
+      box-shadow 0.55s var(--ease-expo),
+      border-color 0.35s var(--ease-expo),
+      background-color 0.35s var(--ease-expo);
+  }
 
-.spotlight-card:not(.chapter-card) {
-  background-color: var(--bg-card);
-}
+  /* GSAP ScrollTrigger scrubs transform on .chapter-card, so CSS must not transition transform */
+  .chapter-card.spotlight-card {
+    transition:
+      box-shadow 0.55s var(--ease-expo),
+      border-color 0.35s var(--ease-expo);
+  }
 
-.spotlight-card::before,
-.spotlight-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.35s var(--ease-expo);
-}
+  .spotlight-card:not(.chapter-card) {
+    background-color: var(--bg-card);
+  }
 
-.spotlight-card::after {
-  z-index: 1;
-  background: radial-gradient(
-    340px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
-    rgba(56, 189, 248, 0.12),
-    rgba(16, 185, 129, 0.05) 45%,
-    transparent 72%
-  );
-}
+  .spotlight-card::before,
+  .spotlight-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s var(--ease-expo);
+  }
 
-.spotlight-card::before {
-  z-index: 2;
-  padding: 1px;
-  background: radial-gradient(
-    360px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
-    rgba(56, 189, 248, 0.8),
-    rgba(16, 185, 129, 0.45) 42%,
-    transparent 74%
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-}
+  .spotlight-card::after {
+    z-index: 1;
+    background: radial-gradient(
+      340px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+      rgba(56, 189, 248, 0.12),
+      rgba(16, 185, 129, 0.05) 45%,
+      transparent 72%
+    );
+  }
 
-html[data-theme="light"] .spotlight-card::after {
-  background: radial-gradient(
-    340px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
-    rgba(2, 132, 199, 0.07),
-    rgba(21, 128, 61, 0.03) 45%,
-    transparent 72%
-  );
-}
+  .spotlight-card::before {
+    z-index: 2;
+    padding: 1px;
+    background: radial-gradient(
+      360px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+      rgba(56, 189, 248, 0.8),
+      rgba(16, 185, 129, 0.45) 42%,
+      transparent 74%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
 
-html[data-theme="light"] .spotlight-card::before {
-  background: radial-gradient(
-    360px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
-    rgba(2, 132, 199, 0.65),
-    rgba(21, 128, 61, 0.35) 42%,
-    transparent 74%
-  );
-}
+  html[data-theme="light"] .spotlight-card::after {
+    background: radial-gradient(
+      340px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+      rgba(2, 132, 199, 0.07),
+      rgba(21, 128, 61, 0.03) 45%,
+      transparent 72%
+    );
+  }
 
-.spotlight-card:hover::before,
-.spotlight-card:hover::after {
-  opacity: 1;
+  html[data-theme="light"] .spotlight-card::before {
+    background: radial-gradient(
+      360px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+      rgba(2, 132, 199, 0.65),
+      rgba(21, 128, 61, 0.35) 42%,
+      transparent 74%
+    );
+  }
+
+  .spotlight-card:hover::before,
+  .spotlight-card:hover::after {
+    opacity: 1;
+  }
 }
 
 @media (pointer: coarse) {

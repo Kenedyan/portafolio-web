@@ -85,15 +85,16 @@ export function ProjectsSection() {
           scrollTrigger: {
             trigger: nextCard,
             start: "top bottom",
-            end: "top 14%",
+            end: "top 80px",
             scrub: true,
+            invalidateOnRefresh: true,
           },
         });
 
         tl.to(
           card,
           {
-            scale: 0.92,
+            scale: 0.9,
             borderRadius: 28,
             ease: "none",
           },
@@ -121,10 +122,14 @@ export function ProjectsSection() {
               start: "top bottom",
               end: "top 20%",
               scrub: true,
+              invalidateOnRefresh: true,
             },
           }
         );
       });
+
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+      document.fonts?.ready?.then(() => ScrollTrigger.refresh());
     }, section);
 
     return () => ctx.revert();
@@ -163,7 +168,7 @@ export function ProjectsSection() {
         </div>
 
         {/* Stacking Color-Blocked Chapters */}
-        <SpotlightGrid className="chapter-stack relative space-y-8 pb-6">
+        <SpotlightGrid className="chapter-stack relative flex flex-col gap-8 pb-6 lg:gap-0">
           {flagshipChapters.map((project, idx) => {
             const theme = CHAPTER_THEMES[project.id] ?? {
               bg: "#18181b",
@@ -173,13 +178,16 @@ export function ProjectsSection() {
             };
             const Icon = theme.icon;
             const num = String(idx + 1).padStart(2, "0");
+            const isLastChapter = idx === flagshipChapters.length - 1;
 
             return (
               <article
                 key={project.id}
                 id={project.anchorId}
-                style={{ backgroundColor: theme.bg }}
-                className="chapter-card spotlight-card relative overflow-hidden rounded-[28px] border border-white/15 text-[#f4f4f1] shadow-2xl lg:sticky lg:top-20"
+                style={{ backgroundColor: theme.bg, zIndex: idx + 1 }}
+                className={`chapter-card spotlight-card overflow-hidden rounded-[28px] border border-white/15 text-[#f4f4f1] shadow-2xl lg:sticky lg:top-20 lg:flex lg:min-h-[62svh] lg:items-center ${
+                  isLastChapter ? "" : "lg:mb-[28svh]"
+                }`}
               >
                 {/* Shade overlay darkened by ScrollTrigger when next card overlaps */}
                 <div
@@ -187,7 +195,7 @@ export function ProjectsSection() {
                   className="chapter-shade pointer-events-none absolute inset-0 z-20 bg-black opacity-0"
                 />
 
-                <div className="relative z-10 grid gap-8 p-7 sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-12">
+                <div className="relative z-10 grid w-full gap-8 p-7 sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-12">
                   {/* Left narrative column */}
                   <div className="space-y-5 lg:col-span-7">
                     <div className="flex flex-wrap items-center gap-3">
