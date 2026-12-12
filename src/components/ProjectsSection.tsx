@@ -26,27 +26,27 @@ const CHAPTER_THEMES: Record<
   { bg: string; panelBg: string; accent: string; icon: typeof Wrench }
 > = {
   "taller-lupita-pwa": {
-    bg: "#0b110d",
-    panelBg: "rgba(255,255,255,0.06)",
-    accent: "#ffd29a",
+    bg: "#052536",
+    panelBg: "rgba(244, 233, 205, 0.06)",
+    accent: "#F4E9CD",
     icon: Wrench,
   },
   "plataforma-mls": {
-    bg: "#1e3a8a",
-    panelBg: "rgba(255,255,255,0.10)",
-    accent: "#93c5fd",
+    bg: "#154652",
+    panelBg: "rgba(157, 190, 187, 0.10)",
+    accent: "#F4E9CD",
     icon: Building2,
   },
   "automatizacion-ia-crm": {
-    bg: "#14532d",
-    panelBg: "rgba(255,255,255,0.08)",
-    accent: "#86efac",
+    bg: "#2d6067",
+    panelBg: "rgba(244, 233, 205, 0.08)",
+    accent: "#F4E9CD",
     icon: Bot,
   },
   "laboratorios-soc-infra": {
-    bg: "#881337",
-    panelBg: "rgba(255,255,255,0.08)",
-    accent: "#fda4af",
+    bg: "#0a3342",
+    panelBg: "rgba(119, 172, 162, 0.10)",
+    accent: "#9DBEBB",
     icon: ShieldAlert,
   },
 };
@@ -154,7 +154,7 @@ export function ProjectsSection() {
                 reales
                 <span
                   aria-hidden="true"
-                  className="ml-1 inline-block h-[0.18em] w-[0.18em] rounded-full bg-[#ff6b5b] align-baseline"
+                  className="ml-1 inline-block h-[0.18em] w-[0.18em] rounded-full bg-[#77ACA2] align-baseline"
                 />
               </span>
             </h2>
@@ -207,12 +207,12 @@ export function ProjectsSection() {
                       </span>
 
                       {project.liveBadge && (
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/30 px-3 py-0.5 font-mono text-[11px] font-semibold text-white">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#9DBEBB]/30 bg-[#031926]/45 px-3 py-0.5 font-mono text-[11px] font-semibold text-[#F4E9CD]">
                           <span
                             className={`h-1.5 w-1.5 rounded-full ${
                               project.statusVariant === "in-progress"
-                                ? "animate-pulse bg-[#38BDF8]"
-                                : "bg-[#10B981]"
+                                ? "animate-pulse bg-[#77ACA2]"
+                                : "bg-[#9DBEBB]"
                             }`}
                           />
                           {project.liveBadge}
@@ -220,11 +220,11 @@ export function ProjectsSection() {
                       )}
                     </div>
 
-                    <h3 className="text-2xl font-black tracking-tight text-white sm:text-4xl">
+                    <h3 className="text-2xl font-black tracking-tight text-[#F4E9CD] sm:text-4xl">
                       {project.title}
                     </h3>
 
-                    <p className="text-sm leading-relaxed text-[#f4f4f1]/85 sm:text-base">
+                    <p className="text-sm leading-relaxed text-[#9DBEBB] sm:text-base">
                       {project.description}
                     </p>
 
@@ -233,7 +233,7 @@ export function ProjectsSection() {
                       {project.stack.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-full border border-white/20 bg-white/10 px-3 py-1 font-mono text-xs font-medium text-white"
+                          className="rounded-full border border-[#9DBEBB]/25 bg-[#031926]/35 px-3 py-1 font-mono text-xs font-medium text-[#F4E9CD]"
                         >
                           {tech}
                         </span>
@@ -251,7 +251,7 @@ export function ProjectsSection() {
                           href={project.demoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group/btn inline-flex items-center gap-1.5 rounded-full bg-[#f4f4f1] px-5 py-2.5 text-xs font-bold text-[#111315] transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:bg-white"
+                          className="group/btn inline-flex items-center gap-1.5 rounded-full bg-[#F4E9CD] px-5 py-2.5 text-xs font-bold text-[#031926] transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:bg-white"
                         >
                           <span>Demo en vivo</span>
                           <ArrowUpRight
@@ -294,9 +294,9 @@ export function ProjectsSection() {
                       </div>
 
                       {project.demoUrl ? (
-                        <div className="mb-4 flex items-center gap-2 rounded-lg border border-white/15 bg-black/30 px-3 py-2 font-mono text-xs text-white/90">
+                        <div className="mb-4 flex items-center gap-2 rounded-lg border border-[#9DBEBB]/20 bg-[#031926]/45 px-3 py-2 font-mono text-xs text-[#F4E9CD]">
                           <Globe
-                            className="h-3.5 w-3.5 shrink-0 text-[#10B981]"
+                            className="h-3.5 w-3.5 shrink-0 text-[#77ACA2]"
                             aria-hidden="true"
                           />
                           <span className="truncate">
@@ -305,7 +305,7 @@ export function ProjectsSection() {
                         </div>
                       ) : null}
 
-                      <div className="space-y-2 border-t border-white/15 pt-4 font-hand text-xl leading-snug text-[#fff7ec]">
+                      <div className="space-y-2 border-t border-[#9DBEBB]/20 pt-4 font-hand text-xl leading-snug text-[#F4E9CD]">
                         {project.id === "taller-lupita-pwa" && (
                           <p>
                             “Control completo de órdenes, tiempos por maquinaria y
@@ -343,7 +343,7 @@ export function ProjectsSection() {
         <div className="mt-20 border-t border-[var(--border-subtle)] pt-14">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span className="font-mono text-xs font-semibold uppercase tracking-widest text-amber-400">
+              <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#77ACA2]">
                 En desarrollo &amp; experimentación
               </span>
               <h3 className="mt-1 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
@@ -370,10 +370,10 @@ export function ProjectsSection() {
                 >
                   <div className="relative z-10 space-y-4">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-400">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#77ACA2]/40 bg-[#468189]/15 text-[#77ACA2]">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
-                      <span className="rounded-md border border-amber-500/40 bg-amber-500/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-amber-400">
+                      <span className="rounded-md border border-[#77ACA2]/40 bg-[#468189]/20 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#9DBEBB]">
                         {project.liveBadge}
                       </span>
                     </div>

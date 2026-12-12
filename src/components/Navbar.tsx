@@ -48,29 +48,29 @@ export function Navbar() {
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-expo ${
         scrolled
           ? "border-b border-[var(--border-subtle)] bg-[var(--bg-header)] backdrop-blur-md"
-          : "bg-gradient-to-b from-black/55 to-transparent text-[#f4f4f1]"
+          : "bg-gradient-to-b from-[#031926]/75 to-transparent text-[#F4E9CD]"
       }`}
     >
       <nav
         aria-label="Navegación principal"
         className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8"
       >
-        {/* Left signature matching ha. Hardik Agarwal */}
+        {/* Left signature */}
         <a
           href="#inicio"
           className={`group flex items-baseline gap-2.5 transition-colors ${
-            scrolled ? "text-[var(--text-primary)]" : "text-[#f4f4f1]"
+            scrolled ? "text-[var(--text-primary)]" : "text-[#F4E9CD]"
           }`}
         >
           <span className="text-xl font-black tracking-tighter">
-            cm<span className="text-[#38BDF8]">.</span>
+            cm<span className="text-[#77ACA2]">.</span>
           </span>
           <span className="text-sm font-medium opacity-85 transition-opacity group-hover:opacity-100">
             {PROFILE.shortName}
           </span>
         </a>
 
-        {/* Right clean links + pill CTA matching reference */}
+        {/* Right clean links + pill CTA */}
         <div className="hidden items-center gap-6 lg:flex">
           <ul className="flex items-center gap-5">
             {NAV_LINKS.filter((l) => l.href !== "#contacto").map((link) => {
@@ -82,11 +82,11 @@ export function Navbar() {
                     className={`text-sm font-medium transition-colors duration-200 ${
                       scrolled
                         ? isActive
-                          ? "text-[var(--text-primary)] underline decoration-[#38BDF8] decoration-2 underline-offset-4"
+                          ? "text-[var(--text-primary)] underline decoration-[#77ACA2] decoration-2 underline-offset-4"
                           : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                         : isActive
-                          ? "text-white underline decoration-[#38BDF8] decoration-2 underline-offset-4"
-                          : "text-[#f4f4f1]/75 hover:text-white"
+                          ? "text-[#F4E9CD] underline decoration-[#77ACA2] decoration-2 underline-offset-4"
+                          : "text-[#9DBEBB] hover:text-[#F4E9CD]"
                     }`}
                   >
                     {link.label}
@@ -101,7 +101,7 @@ export function Navbar() {
                 className={`inline-flex items-center gap-1 text-sm font-medium transition-colors duration-200 ${
                   scrolled
                     ? "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                    : "text-[#f4f4f1]/75 hover:text-white"
+                    : "text-[#9DBEBB] hover:text-[#F4E9CD]"
                 }`}
               >
                 <span>CV</span>
@@ -115,7 +115,7 @@ export function Navbar() {
             className={`inline-flex items-center rounded-full px-5 py-2 text-sm font-semibold transition-all duration-300 ease-expo hover:-translate-y-0.5 ${
               scrolled
                 ? "bg-[var(--text-primary)] text-[var(--bg-page)] hover:opacity-90"
-                : "bg-[#f4f4f1] text-[#111315] hover:bg-white"
+                : "bg-[#F4E9CD] text-[#031926] hover:bg-white"
             }`}
           >
             Contactar

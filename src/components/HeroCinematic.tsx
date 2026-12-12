@@ -359,20 +359,20 @@ export function HeroCinematic({ portrait, companion }: HeroCinematicProps) {
   };
 
   return (
-    <div ref={rootRef} className="relative bg-[#0b110d] text-[#f4f4f1]">
+    <div ref={rootRef} className="relative bg-[#031926] text-[#F4E9CD]">
       <div
         ref={stageRef}
         data-has-open={openNoteId ? "true" : "false"}
-        className="hero-sequence hero-pin relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#0b110d] lg:min-h-[max(100svh,44rem)]"
+        className="hero-sequence hero-pin relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#031926] lg:min-h-[max(100svh,44rem)]"
       >
         {/* Full-bleed atmospheric portrait stage */}
         <div
-          className="hero-frame absolute inset-0 overflow-hidden bg-[#0b110d]"
+          className="hero-frame absolute inset-0 overflow-hidden bg-[#031926]"
           style={{ clipPath: "inset(0% 0% 0% 0% round 0px)" }}
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(21,128,61,0.22),rgba(11,17,13,0.92)_68%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(70,129,137,0.34),rgba(3,25,38,0.94)_68%)]"
           />
 
           <div className="cover-photo hero-image pointer-events-none absolute inset-0 flex items-center justify-center">
@@ -380,26 +380,26 @@ export function HeroCinematic({ portrait, companion }: HeroCinematicProps) {
               {portrait}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,transparent_38%,#0b110d_92%)]"
+                className="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,transparent_38%,#031926_92%)]"
               />
             </div>
           </div>
 
           <div
             aria-hidden="true"
-            className="hero-scrim pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-[#0b110d]/95"
+            className="hero-scrim pointer-events-none absolute inset-0 bg-gradient-to-b from-[#031926]/55 via-transparent to-[#031926]/95"
           />
         </div>
 
         {/* Viewfinder corner reticles */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-[5%] z-10 hidden border border-[#f4f4f1]/10 md:block"
+          className="pointer-events-none absolute inset-[5%] z-10 hidden border border-[#9DBEBB]/15 md:block"
         >
-          <span className="absolute -left-1 -top-1 h-4 w-4 border-l-2 border-t-2 border-[#f4f4f1]/45" />
-          <span className="absolute -right-1 -top-1 h-4 w-4 border-r-2 border-t-2 border-[#f4f4f1]/45" />
-          <span className="absolute -bottom-1 -left-1 h-4 w-4 border-b-2 border-l-2 border-[#f4f4f1]/45" />
-          <span className="absolute -bottom-1 -right-1 h-4 w-4 border-b-2 border-r-2 border-[#f4f4f1]/45" />
+          <span className="absolute -left-1 -top-1 h-4 w-4 border-l-2 border-t-2 border-[#77ACA2]/60" />
+          <span className="absolute -right-1 -top-1 h-4 w-4 border-r-2 border-t-2 border-[#77ACA2]/60" />
+          <span className="absolute -bottom-1 -left-1 h-4 w-4 border-b-2 border-l-2 border-[#77ACA2]/60" />
+          <span className="absolute -bottom-1 -right-1 h-4 w-4 border-b-2 border-r-2 border-[#77ACA2]/60" />
         </div>
 
         {/* Giant editorial cover typography (CARLOS left / MORALES right) */}
@@ -410,14 +410,14 @@ export function HeroCinematic({ portrait, companion }: HeroCinematicProps) {
 
           <div
             aria-hidden="true"
-            className="hero-first overflow-hidden text-[clamp(2.5rem,6.8vw,6.2rem)] font-black uppercase leading-[0.86] tracking-[-0.04em] text-[#f4f4f1]"
+            className="hero-first overflow-hidden text-[clamp(2.5rem,6.8vw,6.2rem)] font-black uppercase leading-[0.86] tracking-[-0.04em] text-[#F4E9CD]"
           >
             <span className="cover-word block">Carlos</span>
           </div>
 
           <div
             aria-hidden="true"
-            className="hero-last overflow-hidden text-right text-[clamp(2.5rem,6.8vw,6.2rem)] font-black uppercase leading-[0.86] tracking-[-0.04em] text-[#f4f4f1]/95"
+            className="hero-last overflow-hidden text-right text-[clamp(2.5rem,6.8vw,6.2rem)] font-black uppercase leading-[0.86] tracking-[-0.04em] text-[#F4E9CD]/95"
           >
             <span className="cover-word block">Morales</span>
           </div>
@@ -429,7 +429,7 @@ export function HeroCinematic({ portrait, companion }: HeroCinematicProps) {
             aria-hidden="true"
             className="note-glow absolute inset-0 h-full w-full overflow-visible"
             fill="none"
-            stroke="#38BDF8"
+            stroke="#77ACA2"
             strokeLinecap="round"
             strokeLinejoin="round"
           >
@@ -494,21 +494,21 @@ export function HeroCinematic({ portrait, companion }: HeroCinematicProps) {
                       onClick={() => toggleNote(note.id)}
                       onMouseEnter={() => setOpenNoteId(note.id)}
                       onMouseLeave={() => setOpenNoteId(null)}
-                      className={`block w-full cursor-pointer rounded-xl border border-[#38BDF8]/35 bg-[#07111a]/75 px-3 py-2 text-[#e0f2fe] shadow-lg shadow-[#38BDF8]/10 backdrop-blur-sm transition-colors duration-200 hover:border-[#38BDF8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] ${
+                      className={`block w-full cursor-pointer rounded-xl border border-[#77ACA2]/40 bg-[#031926]/80 px-3 py-2 text-[#F4E9CD] shadow-lg shadow-[#468189]/20 backdrop-blur-sm transition-colors duration-200 hover:border-[#9DBEBB] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#77ACA2] ${
                         side === "left" ? "text-right" : "text-left"
                       }`}
                     >
-                      <span className="font-hand block text-[18px] font-semibold leading-none text-[#38BDF8]">
+                      <span className="font-hand block text-[18px] font-semibold leading-none text-[#77ACA2]">
                         {note.part}
                       </span>
-                      <span className="font-hand mt-1 block text-[24px] font-bold leading-[1.02] text-[#bae6fd]">
+                      <span className="font-hand mt-1 block text-[24px] font-bold leading-[1.02] text-[#F4E9CD]">
                         {note.title}
                       </span>
                       <span
                         className="note-detail"
                         data-open={isOpen ? "true" : "false"}
                       >
-                        <span className="font-hand block pt-1 text-[18px] font-medium leading-[1.1] text-sky-100/90">
+                        <span className="font-hand block pt-1 text-[18px] font-medium leading-[1.1] text-[#9DBEBB]">
                           {note.detail}
                         </span>
                       </span>
@@ -523,18 +523,18 @@ export function HeroCinematic({ portrait, companion }: HeroCinematicProps) {
         {/* Scroll-pinned Statement Reveal */}
         <div className="pointer-events-none absolute inset-0 z-25 hidden items-center justify-center px-6 text-center lg:flex">
           <div className="max-w-3xl space-y-5">
-            <p className="statement-reveal text-3xl font-bold leading-tight tracking-tight text-[#f4f4f1] xl:text-4xl">
+            <p className="statement-reveal text-3xl font-bold leading-tight tracking-tight text-[#F4E9CD] xl:text-4xl">
               Diseño y construyo{" "}
-              <span className="text-[#38BDF8]">software en producción</span>,
+              <span className="text-[#77ACA2]">software en producción</span>,
               automatizo procesos con IA y protejo datos e infraestructura.
             </p>
-            <div className="statement-reveal flex flex-wrap justify-center gap-2.5 font-mono text-xs text-[#f4f4f1]/85">
+            <div className="statement-reveal flex flex-wrap justify-center gap-2.5 font-mono text-xs text-[#9DBEBB]">
               {HERO_KPIS.map((k) => (
                 <span
                   key={k.label}
-                  className="rounded-full border border-[#38BDF8]/30 bg-black/65 px-3 py-1 backdrop-blur-sm"
+                  className="rounded-full border border-[#77ACA2]/35 bg-[#031926]/75 px-3 py-1 backdrop-blur-sm"
                 >
-                  <strong className="text-[#38BDF8]">{k.value}</strong> ·{" "}
+                  <strong className="text-[#F4E9CD]">{k.value}</strong> ·{" "}
                   {k.label}
                 </span>
               ))}
@@ -546,30 +546,30 @@ export function HeroCinematic({ portrait, companion }: HeroCinematicProps) {
         <div className="hero-lead relative z-30 mx-auto w-full max-w-7xl px-5 pb-8 sm:px-8 sm:pb-10">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="hero-fade max-w-xl space-y-2.5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/40 bg-black/55 px-3 py-1 font-mono text-[11px] text-[#f4f4f1] backdrop-blur-sm">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#77ACA2]/45 bg-[#031926]/75 px-3 py-1 font-mono text-[11px] text-[#F4E9CD] backdrop-blur-sm">
                 <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#10B981]" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#77ACA2] opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#77ACA2]" />
                 </span>
-                <span className="font-semibold text-[#10B981]">
+                <span className="font-semibold text-[#9DBEBB]">
                   SYS_STATUS:
                 </span>
                 <span>{PROFILE.availability}</span>
               </div>
 
-              <p className="text-sm font-semibold text-[#f4f4f1] sm:text-base">
+              <p className="text-sm font-semibold text-[#F4E9CD] sm:text-base">
                 {PROFILE.title} ·{" "}
-                <span className="text-[#38BDF8]">{PROFILE.location}</span>
+                <span className="text-[#77ACA2]">{PROFILE.location}</span>
               </p>
 
-              <p className="text-sm leading-relaxed text-[#f4f4f1]/85 sm:text-base">
+              <p className="text-sm leading-relaxed text-[#9DBEBB] sm:text-base">
                 {PROFILE.summary}
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1.5">
                 <a
                   href="#proyectos"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#f4f4f1] px-5 py-2.5 text-sm font-semibold text-[#111315] transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:bg-white"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#F4E9CD] px-5 py-2.5 text-sm font-semibold text-[#031926] transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:bg-white"
                 >
                   <span>Ver proyectos</span>
                   <ArrowDown className="h-4 w-4" aria-hidden="true" />
@@ -578,7 +578,7 @@ export function HeroCinematic({ portrait, companion }: HeroCinematicProps) {
                 <a
                   href={PROFILE.cvUrl}
                   download="CV_Carlos_David_Morales_Bautista.pdf"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/40 bg-black/45 px-5 py-2.5 text-sm font-semibold text-[#e0f2fe] backdrop-blur-sm transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:border-[#38BDF8] hover:text-[#38BDF8]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#77ACA2]/45 bg-[#031926]/65 px-5 py-2.5 text-sm font-semibold text-[#F4E9CD] backdrop-blur-sm transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:border-[#F4E9CD] hover:text-[#77ACA2]"
                 >
                   <span>Currículum</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -586,7 +586,7 @@ export function HeroCinematic({ portrait, companion }: HeroCinematicProps) {
 
                 <a
                   href="#proyecto-laboratorios-soc"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#10B981]/40 bg-[#10B981]/15 px-4 py-2.5 font-mono text-xs font-semibold text-[#10B981] backdrop-blur-sm transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:bg-[#10B981]/25"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#468189]/60 bg-[#468189]/25 px-4 py-2.5 font-mono text-xs font-semibold text-[#9DBEBB] backdrop-blur-sm transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:bg-[#468189]/40 hover:text-[#F4E9CD]"
                 >
                   <Shield className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>SOC Level 1 (En curso)</span>
@@ -605,15 +605,15 @@ export function HeroCinematic({ portrait, companion }: HeroCinematicProps) {
                   <div className="companion-float relative -mb-3 h-36 w-36 transition-transform duration-500 ease-expo group-hover:scale-105 xl:h-40 xl:w-40">
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-3 rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.24),rgba(16,185,129,0.08)_52%,transparent_74%)] blur-md"
+                      className="pointer-events-none absolute inset-3 rounded-full bg-[radial-gradient(circle,rgba(119,172,162,0.28),rgba(70,129,137,0.12)_52%,transparent_74%)] blur-md"
                     />
                     <div className="relative h-full w-full">{companion}</div>
                   </div>
                 ) : null}
 
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/45 bg-[#07111a]/85 px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider text-[#e0f2fe] shadow-[0_0_24px_rgba(56,189,248,0.2)] backdrop-blur-md transition-all duration-300 ease-expo group-hover:border-[#38BDF8] group-hover:text-[#38BDF8]">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#77ACA2]/45 bg-[#031926]/85 px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider text-[#F4E9CD] shadow-[0_0_24px_rgba(119,172,162,0.2)] backdrop-blur-md transition-all duration-300 ease-expo group-hover:border-[#F4E9CD] group-hover:text-[#9DBEBB]">
                   <span>Baja para ver más</span>
-                  <span className="flex flex-col -space-y-2 text-[#38BDF8]">
+                  <span className="flex flex-col -space-y-2 text-[#77ACA2]">
                     <ChevronDown
                       className="scroll-chevron-1 h-3.5 w-3.5"
                       aria-hidden="true"
@@ -626,25 +626,25 @@ export function HeroCinematic({ portrait, companion }: HeroCinematicProps) {
                 </span>
               </a>
 
-              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#f4f4f1]/75">
-                <span className="exposure-dot inline-block h-2 w-2 rounded-full bg-[#38BDF8]" />
+              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#9DBEBB]">
+                <span className="exposure-dot inline-block h-2 w-2 rounded-full bg-[#77ACA2]" />
                 <span>EXP 1/125s · MAESTRÍA BD · HONORES</span>
               </div>
 
               <a
                 href="#sobre-mi"
                 aria-label="Bajar para explorar más del portafolio"
-                className="group mt-1 inline-flex items-center gap-2.5 rounded-full border border-[#38BDF8]/40 bg-[#07111a]/80 py-1 pl-2 pr-3.5 backdrop-blur-md transition-colors hover:border-[#38BDF8] lg:hidden"
+                className="group mt-1 inline-flex items-center gap-2.5 rounded-full border border-[#77ACA2]/45 bg-[#031926]/80 py-1 pl-2 pr-3.5 backdrop-blur-md transition-colors hover:border-[#F4E9CD] lg:hidden"
               >
                 {companion ? (
                   <span className="companion-float h-10 w-10 shrink-0">
                     {companion}
                   </span>
                 ) : null}
-                <span className="font-mono text-[11px] font-semibold text-[#e0f2fe]">
+                <span className="font-mono text-[11px] font-semibold text-[#F4E9CD]">
                   Baja para ver más
                 </span>
-                <span className="flex flex-col -space-y-2 text-[#38BDF8]">
+                <span className="flex flex-col -space-y-2 text-[#77ACA2]">
                   <ChevronDown
                     className="scroll-chevron-1 h-3.5 w-3.5"
                     aria-hidden="true"
@@ -660,12 +660,12 @@ export function HeroCinematic({ portrait, companion }: HeroCinematicProps) {
                 {HERO_NOTES.map((n) => (
                   <div
                     key={n.id}
-                    className="rounded-xl border border-[#38BDF8]/30 bg-[#07111a]/75 p-2.5 backdrop-blur-sm"
+                    className="rounded-xl border border-[#77ACA2]/35 bg-[#031926]/80 p-2.5 backdrop-blur-sm"
                   >
-                    <span className="font-hand block text-sm text-[#38BDF8]">
+                    <span className="font-hand block text-sm text-[#77ACA2]">
                       {n.part}
                     </span>
-                    <span className="font-hand block text-lg font-semibold leading-tight text-[#bae6fd]">
+                    <span className="font-hand block text-lg font-semibold leading-tight text-[#F4E9CD]">
                       {n.title}
                     </span>
                   </div>
@@ -685,7 +685,7 @@ export function HeroCinematic({ portrait, companion }: HeroCinematicProps) {
                 <div className="flex items-center justify-between gap-2">
                   {kpi.isLiveStatus ? (
                     <span className="inline-flex items-center gap-2 font-mono text-lg font-bold text-[var(--text-primary)]">
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#10B981]" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#77ACA2]" />
                       {kpi.value}
                     </span>
                   ) : (
@@ -705,7 +705,7 @@ export function HeroCinematic({ portrait, companion }: HeroCinematicProps) {
                 <a
                   key={kpi.label}
                   href={kpi.href}
-                  className="col-span-2 flex flex-col justify-between rounded-2xl border border-[#10B981]/35 bg-[var(--bg-card)] p-4 transition-transform duration-300 ease-expo hover:-translate-y-1 hover:border-[var(--accent-warm)] md:col-span-1"
+                  className="col-span-2 flex flex-col justify-between rounded-2xl border border-[#77ACA2]/40 bg-[var(--bg-card)] p-4 transition-transform duration-300 ease-expo hover:-translate-y-1 hover:border-[var(--accent-warm)] md:col-span-1"
                 >
                   {inner}
                 </a>

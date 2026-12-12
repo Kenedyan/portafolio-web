@@ -26,8 +26,8 @@ export function HeroSection() {
               className="object-cover object-top"
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center bg-[#0b110d]">
-              <span className="font-mono text-6xl font-bold text-[#f4f4f1]">
+            <div className="flex h-full w-full items-center justify-center bg-[#031926]">
+              <span className="font-mono text-6xl font-bold text-[#F4E9CD]">
                 {PROFILE.initials}
               </span>
             </div>
@@ -41,7 +41,7 @@ export function HeroSection() {
               width={320}
               height={320}
               priority
-              className="h-full w-full object-contain drop-shadow-[0_12px_28px_rgba(56,189,248,0.28)]"
+              className="h-full w-full object-contain drop-shadow-[0_12px_28px_rgba(119,172,162,0.3)]"
             />
           ) : null
         }
