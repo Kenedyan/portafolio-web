@@ -18,6 +18,7 @@ import { PROJECTS } from "@/data/portfolio";
 import { GitHubIcon } from "./BrandIcons";
 import { SocLogbookModal } from "./SocLogbookModal";
 import { SpotlightGrid } from "./SpotlightGrid";
+import { TryHackMeCard } from "./TryHackMeCard";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -280,59 +281,58 @@ export function ProjectsSection() {
 
                   {/* Right visual art panel (animated tilt on scroll) */}
                   <div className="lg:col-span-5">
-                    <div
-                      style={{ backgroundColor: theme.panelBg }}
-                      className="chapter-art rounded-2xl border border-white/15 p-6 backdrop-blur-sm"
-                    >
-                      <div className="mb-4 flex items-center justify-between">
-                        <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/20 bg-black/25 text-white">
-                          <Icon className="h-6 w-6" aria-hidden="true" />
-                        </span>
-                        <span className="font-mono text-xs text-white/60">
-                          CAPÍTULO {num}
-                        </span>
+                    {project.id === "laboratorios-soc-infra" ? (
+                      <div className="chapter-art">
+                        <TryHackMeCard compact />
                       </div>
-
-                      {project.demoUrl ? (
-                        <div className="mb-4 flex items-center gap-2 rounded-lg border border-[#9DBEBB]/20 bg-[#031926]/45 px-3 py-2 font-mono text-xs text-[#F4E9CD]">
-                          <Globe
-                            className="h-3.5 w-3.5 shrink-0 text-[#77ACA2]"
-                            aria-hidden="true"
-                          />
-                          <span className="truncate">
-                            {project.demoUrl.replace(/^https?:\/\//, "")}
+                    ) : (
+                      <div
+                        style={{ backgroundColor: theme.panelBg }}
+                        className="chapter-art rounded-2xl border border-white/15 p-6 backdrop-blur-sm"
+                      >
+                        <div className="mb-4 flex items-center justify-between">
+                          <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/20 bg-black/25 text-white">
+                            <Icon className="h-6 w-6" aria-hidden="true" />
+                          </span>
+                          <span className="font-mono text-xs text-white/60">
+                            CAPÍTULO {num}
                           </span>
                         </div>
-                      ) : null}
 
-                      <div className="space-y-2 border-t border-[#9DBEBB]/20 pt-4 font-hand text-xl leading-snug text-[#F4E9CD]">
-                        {project.id === "taller-lupita-pwa" && (
-                          <p>
-                            “Control completo de órdenes, tiempos por maquinaria y
-                            roles en producción real.”
-                          </p>
-                        )}
-                        {project.id === "plataforma-mls" && (
-                          <p>
-                            “Más de 700 inmuebles sincronizados en tiempo real con
-                            EasyBroker y citas por WhatsApp.”
-                          </p>
-                        )}
-                        {project.id === "automatizacion-ia-crm" && (
-                          <p>
-                            “-40% en tiempos operativos y +30% de agilidad en
-                            reportes con n8n, GoHighLevel e IA.”
-                          </p>
-                        )}
-                        {project.id === "laboratorios-soc-infra" && (
-                          <p>
-                            “@placefsociety (Top 30% · 0x4 Seeker · Liga Silver):
-                            13 salas Blue Team, 9 insignias SOC, escenarios SIEM
-                            y métricas MTTD/MTTA/MTTR.”
-                          </p>
-                        )}
+                        {project.demoUrl ? (
+                          <div className="mb-4 flex items-center gap-2 rounded-lg border border-[#9DBEBB]/20 bg-[#031926]/45 px-3 py-2 font-mono text-xs text-[#F4E9CD]">
+                            <Globe
+                              className="h-3.5 w-3.5 shrink-0 text-[#77ACA2]"
+                              aria-hidden="true"
+                            />
+                            <span className="truncate">
+                              {project.demoUrl.replace(/^https?:\/\//, "")}
+                            </span>
+                          </div>
+                        ) : null}
+
+                        <div className="space-y-2 border-t border-[#9DBEBB]/20 pt-4 font-hand text-xl leading-snug text-[#F4E9CD]">
+                          {project.id === "taller-lupita-pwa" && (
+                            <p>
+                              “Control completo de órdenes, tiempos por maquinaria y
+                              roles en producción real.”
+                            </p>
+                          )}
+                          {project.id === "plataforma-mls" && (
+                            <p>
+                              “Más de 700 inmuebles sincronizados en tiempo real con
+                              EasyBroker y citas por WhatsApp.”
+                            </p>
+                          )}
+                          {project.id === "automatizacion-ia-crm" && (
+                            <p>
+                              “-40% en tiempos operativos y +30% de agilidad en
+                              reportes con n8n, GoHighLevel e IA.”
+                            </p>
+                          )}
+                        </div>
                       </div>
-                    </div>
+                    )}
                   </div>
                 </div>
               </article>
