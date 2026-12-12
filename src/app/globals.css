@@ -289,6 +289,94 @@ body {
   animation: scroll-chevron-drop 1.5s ease-in-out 0.35s infinite;
 }
 
+/* 3D metallic institutional badge shimmer & specular flash on hover */
+.metal-badge-3d {
+  transform-style: preserve-3d;
+  transform: perspective(520px) rotateX(0deg) rotateY(0deg);
+}
+
+.group\/row:hover .metal-badge-3d,
+.metal-badge-3d:hover {
+  transform: perspective(520px) rotateX(7deg) rotateY(-8deg) translateY(-3px)
+    scale(1.06);
+}
+
+.metal-shimmer {
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(244, 233, 205, 0.25) 38%,
+    rgba(255, 255, 255, 0.85) 50%,
+    rgba(119, 172, 162, 0.32) 62%,
+    transparent 80%
+  );
+  transform: translate3d(-150%, 0, 0) skewX(-20deg);
+  opacity: 0;
+}
+
+@keyframes metal-flash-sweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-150%, 0, 0) skewX(-20deg);
+  }
+  18% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(160%, 0, 0) skewX(-20deg);
+  }
+}
+
+.group\/row:hover .metal-shimmer,
+.metal-badge-3d:hover .metal-shimmer {
+  animation: metal-flash-sweep 0.82s var(--ease-expo) forwards;
+}
+
+.metal-glint {
+  background: radial-gradient(
+    circle,
+    #ffffff 0%,
+    rgba(244, 233, 205, 0.85) 35%,
+    transparent 70%
+  );
+  clip-path: polygon(
+    50% 0%,
+    62% 38%,
+    100% 50%,
+    62% 62%,
+    50% 100%,
+    38% 62%,
+    0% 50%,
+    38% 38%
+  );
+  opacity: 0;
+  transform: scale(0.3) rotate(0deg);
+}
+
+@keyframes metal-star-glint {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.35) rotate(45deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(90deg);
+  }
+}
+
+.group\/row:hover .metal-glint,
+.metal-badge-3d:hover .metal-glint {
+  animation: metal-star-glint 0.72s var(--ease-expo) 0.14s forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -298,6 +386,12 @@ body {
   .companion-float,
   .scroll-chevron-1,
   .scroll-chevron-2 {
+    animation: none;
+  }
+  .group\/row:hover .metal-shimmer,
+  .metal-badge-3d:hover .metal-shimmer,
+  .group\/row:hover .metal-glint,
+  .metal-badge-3d:hover .metal-glint {
     animation: none;
   }
   .spotlight-card::before,

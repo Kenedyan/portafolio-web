@@ -3,8 +3,9 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Briefcase, GraduationCap, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { TIMELINE_ITEMS } from "@/data/portfolio";
+import { InstitutionBadge3D } from "./InstitutionBadge3D";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -81,20 +82,23 @@ export function ExperienceSection() {
         <div className="exp-board mt-12 divide-y divide-[var(--border-subtle)] rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)]">
           {TIMELINE_ITEMS.map((item) => {
             const isEducation = item.type === "education";
-            const Icon = isEducation ? GraduationCap : Briefcase;
 
             return (
               <article
                 key={item.id}
-                className="exp-row grid gap-4 p-6 transition-colors duration-200 hover:bg-[var(--bg-card-muted)]/70 sm:p-8 lg:grid-cols-12 lg:gap-8"
+                className="exp-row group/row grid gap-5 p-6 transition-colors duration-200 hover:bg-[var(--bg-card-muted)]/70 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-8"
               >
                 <div className="flex flex-col justify-between gap-2 lg:col-span-4">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-muted)] text-[var(--text-primary)]">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <p className="text-sm font-bold text-[var(--text-primary)]">
+                  <div className="flex items-center gap-4">
+                    <InstitutionBadge3D
+                      id={item.id}
+                      organization={item.organization}
+                    />
+                    <div className="min-w-0">
+                      <span className="mb-1 inline-block rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card-muted)] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                        {isEducation ? "Formación" : "Experiencia"}
+                      </span>
+                      <p className="text-sm font-bold text-[var(--text-primary)] sm:text-base">
                         {item.organization}
                       </p>
                       <p className="font-mono text-xs text-[var(--text-muted)]">
