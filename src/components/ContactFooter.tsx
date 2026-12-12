@@ -12,7 +12,7 @@ import {
   Shield,
 } from "lucide-react";
 import { NAV_LINKS, PROFILE, SOC_LOGBOOK } from "@/data/portfolio";
-import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
+import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from "./BrandIcons";
 import { ScrollReveal } from "./ScrollReveal";
 
 export function ContactFooter() {
@@ -105,11 +105,30 @@ export function ContactFooter() {
                   </button>
                 </div>
 
-                {/* Phone & Socials */}
+                {/* WhatsApp, Phone & Socials */}
                 <div className="grid gap-3 sm:grid-cols-2">
                   <a
+                    href={PROFILE.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-contact-btn="whatsapp"
+                    className="group inline-flex items-center justify-center gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-muted)] px-4 py-3 text-sm font-medium text-[var(--text-primary)] transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:border-[#22c55e] hover:bg-[#22c55e]/10 hover:text-[#4ade80] hover:shadow-[0_0_24px_rgba(34,197,94,0.45),inset_0_0_12px_rgba(34,197,94,0.16)] sm:col-span-2"
+                  >
+                    <WhatsAppIcon className="h-4 w-4 text-[var(--text-secondary)] transition-colors duration-300 group-hover:text-[#22c55e]" />
+                    <span>WhatsApp</span>
+                    <span className="font-mono text-xs text-[var(--text-secondary)] transition-colors duration-300 group-hover:text-[#86efac]">
+                      {PROFILE.phoneDisplay}
+                    </span>
+                    <ExternalLink
+                      className="h-3.5 w-3.5 opacity-60 transition-opacity duration-300 group-hover:opacity-100"
+                      aria-hidden="true"
+                    />
+                  </a>
+
+                  <a
                     href={PROFILE.phoneHref}
-                    className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-muted)] px-4 py-3 text-xs font-medium text-[var(--text-primary)] transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:border-[var(--accent-warm)] sm:text-sm"
+                    data-contact-btn="phone"
+                    className="group inline-flex items-center justify-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-muted)] px-4 py-3 text-xs font-medium text-[var(--text-primary)] transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:border-[var(--accent-warm)] sm:text-sm"
                   >
                     <Phone
                       className="h-4 w-4 text-[#77ACA2]"
@@ -122,6 +141,7 @@ export function ContactFooter() {
                     href={PROFILE.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-contact-btn="github"
                     className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-muted)] px-4 py-3 text-sm font-medium text-[var(--text-primary)] transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:border-[var(--accent-warm)]"
                   >
                     <GitHubIcon className="h-4 w-4" />
@@ -136,12 +156,13 @@ export function ContactFooter() {
                     href={PROFILE.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-muted)] px-4 py-3 text-sm font-medium text-[var(--text-primary)] transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:border-[var(--accent-warm)]"
+                    data-contact-btn="linkedin"
+                    className="group inline-flex items-center justify-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-muted)] px-4 py-3 text-sm font-medium text-[var(--text-primary)] transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:border-[#38bdf8] hover:bg-[#38bdf8]/10 hover:text-[#7dd3fc] hover:shadow-[0_0_24px_rgba(56,189,248,0.45),inset_0_0_12px_rgba(56,189,248,0.16)]"
                   >
-                    <LinkedInIcon className="h-4 w-4" />
+                    <LinkedInIcon className="h-4 w-4 text-[var(--text-secondary)] transition-colors duration-300 group-hover:text-[#38bdf8]" />
                     <span>LinkedIn</span>
                     <ExternalLink
-                      className="h-3 w-3 opacity-60"
+                      className="h-3 w-3 opacity-60 transition-opacity duration-300 group-hover:opacity-100"
                       aria-hidden="true"
                     />
                   </a>
@@ -150,15 +171,16 @@ export function ContactFooter() {
                     href={SOC_LOGBOOK.tryhackmeProfileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-muted)] px-4 py-3 text-sm font-medium text-[var(--text-primary)] transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:border-[var(--accent-warm)]"
+                    data-contact-btn="tryhackme"
+                    className="group inline-flex items-center justify-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-muted)] px-4 py-3 text-sm font-medium text-[var(--text-primary)] transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:border-[#ef4444] hover:bg-[#ef4444]/10 hover:text-[#fca5a5] hover:shadow-[0_0_24px_rgba(239,68,68,0.45),inset_0_0_12px_rgba(239,68,68,0.16)]"
                   >
                     <Shield
-                      className="h-4 w-4 text-[#77ACA2]"
+                      className="h-4 w-4 text-[var(--text-secondary)] transition-colors duration-300 group-hover:text-[#ef4444]"
                       aria-hidden="true"
                     />
                     <span>TryHackMe</span>
                     <ExternalLink
-                      className="h-3 w-3 opacity-60"
+                      className="h-3 w-3 opacity-60 transition-opacity duration-300 group-hover:opacity-100"
                       aria-hidden="true"
                     />
                   </a>

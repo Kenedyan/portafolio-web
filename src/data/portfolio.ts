@@ -98,6 +98,7 @@ export const PROFILE = {
   email: "bau.morales0695@gmail.com",
   phoneDisplay: "(967) 155 6722",
   phoneHref: "tel:+529671556722",
+  whatsappHref: "https://wa.me/529671556722",
   githubUrl: "https://github.com/Kenedyan",
   linkedinUrl: "https://www.linkedin.com/in/david-bautista-01b8b7345",
   cvUrl: "/cv.pdf",
