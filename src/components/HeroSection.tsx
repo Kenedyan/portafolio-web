@@ -8,9 +8,6 @@ export function HeroSection() {
   const hasProfilePhoto = fs.existsSync(
     path.join(process.cwd(), "public", "perfil.jpg")
   );
-  const hasCompanion = fs.existsSync(
-    path.join(process.cwd(), "public", "companion-3d.png")
-  );
 
   return (
     <section id="inicio">
@@ -32,18 +29,6 @@ export function HeroSection() {
               </span>
             </div>
           )
-        }
-        companion={
-          hasCompanion ? (
-            <Image
-              src="/companion-3d.png"
-              alt="Personaje 3D de IA y ciberseguridad indicando deslizar hacia abajo"
-              width={320}
-              height={320}
-              priority
-              className="h-full w-full object-contain drop-shadow-[0_12px_28px_rgba(119,172,162,0.3)]"
-            />
-          ) : null
         }
       />
     </section>

@@ -10,8 +10,9 @@ import {
 } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDown, ArrowUpRight, ChevronDown, Shield } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Shield } from "lucide-react";
 import { HERO_KPIS, PROFILE } from "@/data/portfolio";
+import { RoboDog3D } from "./RoboDog3D";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -129,10 +130,9 @@ function buildHandLoop(
 
 interface HeroCinematicProps {
   portrait: ReactNode;
-  companion?: ReactNode;
 }
 
-export function HeroCinematic({ portrait, companion }: HeroCinematicProps) {
+export function HeroCinematic({ portrait }: HeroCinematicProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [openNoteId, setOpenNoteId] = useState<string | null>(null);
@@ -595,66 +595,13 @@ export function HeroCinematic({ portrait, companion }: HeroCinematicProps) {
             </div>
 
             <div className="hero-fade flex flex-col items-start gap-2.5 lg:items-end">
-              {/* 3D Sentinel & downward scroll guide (desktop) */}
-              <a
-                href="#sobre-mi"
-                aria-label="Bajar para explorar más del portafolio"
-                className="group hidden flex-col items-center focus:outline-none lg:flex"
-              >
-                {companion ? (
-                  <div className="companion-float relative -mb-3 h-36 w-36 transition-transform duration-500 ease-expo group-hover:scale-105 xl:h-40 xl:w-40">
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-3 rounded-full bg-[radial-gradient(circle,rgba(119,172,162,0.28),rgba(70,129,137,0.12)_52%,transparent_74%)] blur-md"
-                    />
-                    <div className="relative h-full w-full">{companion}</div>
-                  </div>
-                ) : null}
-
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#77ACA2]/45 bg-[#031926]/85 px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider text-[#F4E9CD] shadow-[0_0_24px_rgba(119,172,162,0.2)] backdrop-blur-md transition-all duration-300 ease-expo group-hover:border-[#F4E9CD] group-hover:text-[#9DBEBB]">
-                  <span>Baja para ver más</span>
-                  <span className="flex flex-col -space-y-2 text-[#77ACA2]">
-                    <ChevronDown
-                      className="scroll-chevron-1 h-3.5 w-3.5"
-                      aria-hidden="true"
-                    />
-                    <ChevronDown
-                      className="scroll-chevron-2 h-3.5 w-3.5"
-                      aria-hidden="true"
-                    />
-                  </span>
-                </span>
-              </a>
+              {/* Interactive 3D Robo-Dog with crackling brain-dome rays & pop-up dialogue */}
+              <RoboDog3D />
 
               <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#9DBEBB]">
                 <span className="exposure-dot inline-block h-2 w-2 rounded-full bg-[#77ACA2]" />
                 <span>EXP 1/125s · MAESTRÍA BD · HONORES</span>
               </div>
-
-              <a
-                href="#sobre-mi"
-                aria-label="Bajar para explorar más del portafolio"
-                className="group mt-1 inline-flex items-center gap-2.5 rounded-full border border-[#77ACA2]/45 bg-[#031926]/80 py-1 pl-2 pr-3.5 backdrop-blur-md transition-colors hover:border-[#F4E9CD] lg:hidden"
-              >
-                {companion ? (
-                  <span className="companion-float h-10 w-10 shrink-0">
-                    {companion}
-                  </span>
-                ) : null}
-                <span className="font-mono text-[11px] font-semibold text-[#F4E9CD]">
-                  Baja para ver más
-                </span>
-                <span className="flex flex-col -space-y-2 text-[#77ACA2]">
-                  <ChevronDown
-                    className="scroll-chevron-1 h-3.5 w-3.5"
-                    aria-hidden="true"
-                  />
-                  <ChevronDown
-                    className="scroll-chevron-2 h-3.5 w-3.5"
-                    aria-hidden="true"
-                  />
-                </span>
-              </a>
 
               <div className="mt-2 grid w-full grid-cols-2 gap-2 lg:hidden">
                 {HERO_NOTES.map((n) => (
