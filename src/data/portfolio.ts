@@ -99,7 +99,7 @@ export const PROFILE = {
   phoneDisplay: "(967) 155 6722",
   phoneHref: "tel:+529671556722",
   githubUrl: "https://github.com/Kenedyan",
-  linkedinUrl: "https://www.linkedin.com/in/carlos-david-morales-bautista",
+  linkedinUrl: "https://www.linkedin.com/in/david-bautista-01b8b7345",
   cvUrl: "/cv.pdf",
   avatarUrl: "/perfil.jpg",
 } as const;
