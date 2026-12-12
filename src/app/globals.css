@@ -252,12 +252,52 @@ body {
   }
 }
 
+@keyframes companion-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.companion-float {
+  animation: companion-float 3.8s ease-in-out infinite;
+}
+
+@keyframes scroll-chevron-drop {
+  0% {
+    opacity: 0.25;
+    transform: translate3d(0, -2px, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, 2px, 0);
+  }
+  100% {
+    opacity: 0.25;
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+.scroll-chevron-1 {
+  animation: scroll-chevron-drop 1.5s ease-in-out infinite;
+}
+
+.scroll-chevron-2 {
+  animation: scroll-chevron-drop 1.5s ease-in-out 0.35s infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .exposure-dot,
-  .animate-modal-pop {
+  .animate-modal-pop,
+  .companion-float,
+  .scroll-chevron-1,
+  .scroll-chevron-2 {
     animation: none;
   }
   .spotlight-card::before,
