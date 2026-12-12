@@ -326,8 +326,9 @@ export function ProjectsSection() {
                         )}
                         {project.id === "laboratorios-soc-infra" && (
                           <p>
-                            “Abre la bitácora interactiva para ver escenarios
-                            SIEM, plataformas y métricas MTTD/MTTA/MTTR.”
+                            “@placefsociety (Top 30% · 0x4 Seeker · Liga Silver):
+                            13 salas Blue Team, 9 insignias SOC, escenarios SIEM
+                            y métricas MTTD/MTTA/MTTR.”
                           </p>
                         )}
                       </div>

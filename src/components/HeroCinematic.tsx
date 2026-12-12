@@ -72,7 +72,7 @@ const HERO_NOTES: HeroNote[] = [
     part: "04 / Blue Team",
     title: "SOC Level 1 en curso",
     detail:
-      "TryHackMe (@bau.morales0695), análisis SIEM, redes VPN/AD, DRP y Cisco CCNA.",
+      "TryHackMe (@placefsociety · Top 30%), análisis SIEM, EDR/SOAR, redes VPN/AD y Cisco CCNA.",
     side: "right",
     pin: [0.56, 0.43],
     loopRx: 30,

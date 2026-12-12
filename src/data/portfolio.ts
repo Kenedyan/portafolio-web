@@ -51,9 +51,13 @@ export interface SocLogbookData {
   tryhackmeLevel: string;
   tryhackmeRanking: string;
   tryhackmeLeague: string;
+  tryhackmeScore: number;
+  tryhackmeStreak: number;
+  tryhackmeQuestions: number;
+  tryhackmeEvents: number;
   tryhackmeBadgeName: string;
+  badges: string[];
   completedRooms: string[];
-  tryhackmePublicId: string;
   tryhackmeProfileUrl: string;
   repoUrl: string;
   scenarios: SocLabScenario[];
@@ -207,22 +211,44 @@ export const PROJECTS: ProjectItem[] = [
 ];
 
 export const SOC_LOGBOOK: SocLogbookData = {
-  pathLabel: "SOC Level 1 (TryHackMe - En curso)",
-  // Actualiza este porcentaje conforme avances en la ruta SOC Level 1
+  pathLabel: "SOC Level 1 · Salas Blue Team en TryHackMe (En curso)",
   progressPercent: 65,
-  tryhackmeUsername: "bau.morales0695",
-  tryhackmeLevel: "0x2 Apprentice",
-  tryhackmeRanking: "Top 65%",
-  tryhackmeLeague: "Bronze",
-  tryhackmeBadgeName: "First Four",
-  completedRooms: [
-    "Security Analyst Intro",
-    "SOC Role in Blue Team",
-    "Humans as Attack Vectors",
+  tryhackmeUsername: "placefsociety",
+  tryhackmeLevel: "0x4 Seeker",
+  tryhackmeRanking: "Top 30%",
+  tryhackmeLeague: "Silver",
+  tryhackmeScore: 34,
+  tryhackmeStreak: 7,
+  tryhackmeQuestions: 103,
+  tryhackmeEvents: 243,
+  tryhackmeBadgeName: "Defensive Toolsmith",
+  badges: [
+    "Defensive Toolsmith",
+    "100% true positive rate",
+    "First scenario completed",
+    "SOC Apprentice",
+    "First Step into SOC",
+    "First alert closed",
+    "7 Day Streak",
+    "3 Day Streak",
+    "First Four",
   ],
-  // Reemplaza "TU_ID" por el userPublicId de tu sección "Public Badge" en TryHackMe
-  tryhackmePublicId: "TU_ID",
-  tryhackmeProfileUrl: "https://tryhackme.com/p/bau.morales0695",
+  completedRooms: [
+    "Elastic Stack: The Basics",
+    "Introduction to SIEM",
+    "Introduction to SOAR",
+    "Splunk: The Basics",
+    "SOC L1 Alert Triage",
+    "SOC L1 Alert Reporting",
+    "SOC Workbooks and Lookups",
+    "SOC Metrics and Objectives",
+    "Humans as Attack Vectors",
+    "Systems as Attack Vectors",
+    "SOC Role in Blue Team",
+    "Introduction to EDR",
+    "Security Analyst Intro",
+  ],
+  tryhackmeProfileUrl: "https://tryhackme.com/p/placefsociety",
   repoUrl: "https://github.com/Kenedyan/soc-l1-infra-labs",
   scenarios: [
     {

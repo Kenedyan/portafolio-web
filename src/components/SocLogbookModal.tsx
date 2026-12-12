@@ -37,11 +37,6 @@ export function SocLogbookModal() {
     };
   }, [isOpen]);
 
-  const badgeUrl = `https://tryhackme.com/api/v2/badges/public-profile?userPublicId=${SOC_LOGBOOK.tryhackmePublicId}`;
-  const hasCustomPublicId =
-    Boolean(SOC_LOGBOOK.tryhackmePublicId) &&
-    SOC_LOGBOOK.tryhackmePublicId !== "TU_ID";
-
   const modalContent =
     isOpen && typeof document !== "undefined"
       ? createPortal(
@@ -247,79 +242,91 @@ export function SocLogbookModal() {
                   </div>
                 </div>
 
-                {/* TryHackMe Public Badge Container */}
+                {/* TryHackMe Verified Live Progress & Badges Card */}
                 <div className="rounded-xl border border-[#9DBEBB]/15 bg-[#062436]/75 p-4">
-                  <div className="mb-3 flex items-center justify-between gap-2">
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <Award
                         className="h-4 w-4 text-[#77ACA2]"
                         aria-hidden="true"
                       />
                       <span className="text-xs font-semibold uppercase tracking-wider text-[#F4E9CD]">
-                        Badge Público TryHackMe
+                        Perfil y Avance Verificado en TryHackMe
                       </span>
                     </div>
-                    <span className="font-mono text-[11px] text-[#77ACA2]">
-                      tryhackme.com
-                    </span>
+                    <a
+                      href={SOC_LOGBOOK.tryhackmeProfileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-mono text-[11px] text-[#77ACA2] underline decoration-[#77ACA2]/40 underline-offset-4 hover:text-[#F4E9CD]"
+                    >
+                      tryhackme.com/p/{SOC_LOGBOOK.tryhackmeUsername}
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
                   </div>
 
-                  {hasCustomPublicId ? (
-                    <div className="flex justify-center overflow-hidden rounded-lg border border-[#9DBEBB]/15 bg-[#031926] p-2">
-                      <iframe
-                        src={badgeUrl}
-                        title="Badge público de TryHackMe de Carlos David Morales Bautista"
-                        className="h-[88px] w-full max-w-[340px] border-0"
-                        loading="lazy"
-                      />
-                    </div>
-                  ) : (
-                    <div className="space-y-3 rounded-lg border border-[#9DBEBB]/20 bg-[#031926]/90 p-4">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                          <p className="font-mono text-sm font-semibold text-[#F4E9CD]">
-                            @{SOC_LOGBOOK.tryhackmeUsername}
-                          </p>
-                          <p className="text-xs text-[#77ACA2]">
-                            Nivel {SOC_LOGBOOK.tryhackmeLevel}
-                          </p>
-                        </div>
-
-                        <div className="flex flex-wrap gap-1.5">
-                          <span className="rounded-md border border-[#77ACA2]/35 bg-[#468189]/25 px-2 py-0.5 font-mono text-[11px] text-[#F4E9CD]">
-                            {SOC_LOGBOOK.tryhackmeRanking}
-                          </span>
-                          <span className="rounded-md border border-[#9DBEBB]/25 bg-[#062436] px-2 py-0.5 font-mono text-[11px] text-[#9DBEBB]">
-                            Liga {SOC_LOGBOOK.tryhackmeLeague}
-                          </span>
-                          <span className="rounded-md border border-[#77ACA2]/35 bg-[#468189]/20 px-2 py-0.5 font-mono text-[11px] text-[#9DBEBB]">
-                            Badge: {SOC_LOGBOOK.tryhackmeBadgeName}
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="border-t border-[#9DBEBB]/15 pt-2.5">
-                        <p className="mb-1.5 font-mono text-[11px] text-[#77ACA2]">
-                          Salas completadas ({SOC_LOGBOOK.completedRooms.length}):
+                  <div className="space-y-4 rounded-lg border border-[#9DBEBB]/20 bg-[#031926]/90 p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div>
+                        <p className="font-mono text-sm font-semibold text-[#F4E9CD]">
+                          @{SOC_LOGBOOK.tryhackmeUsername}
                         </p>
-                        <div className="flex flex-wrap gap-1.5">
-                          {SOC_LOGBOOK.completedRooms.map((room) => (
-                            <span
-                              key={room}
-                              className="rounded border border-[#9DBEBB]/20 bg-[#062436] px-2 py-0.5 text-[11px] text-[#9DBEBB]"
-                            >
-                              {room}
-                            </span>
-                          ))}
-                        </div>
+                        <p className="text-xs text-[#77ACA2]">
+                          Nivel {SOC_LOGBOOK.tryhackmeLevel} · Score{" "}
+                          {SOC_LOGBOOK.tryhackmeScore}
+                        </p>
                       </div>
 
-                      <p className="border-t border-[#9DBEBB]/15 pt-2 font-mono text-[10px] text-[#77ACA2]">
-                        Embed iframe listo:{" "}
-                        <span className="text-[#9DBEBB]">{badgeUrl}</span>
-                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        <span className="rounded-md border border-[#77ACA2]/45 bg-[#468189]/30 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#F4E9CD]">
+                          {SOC_LOGBOOK.tryhackmeRanking}
+                        </span>
+                        <span className="rounded-md border border-[#9DBEBB]/25 bg-[#062436] px-2.5 py-0.5 font-mono text-[11px] text-[#9DBEBB]">
+                          Liga {SOC_LOGBOOK.tryhackmeLeague}
+                        </span>
+                        <span className="rounded-md border border-[#77ACA2]/35 bg-[#468189]/20 px-2.5 py-0.5 font-mono text-[11px] text-[#9DBEBB]">
+                          Racha {SOC_LOGBOOK.tryhackmeStreak} días
+                        </span>
+                        <span className="rounded-md border border-[#9DBEBB]/20 bg-[#062436] px-2.5 py-0.5 font-mono text-[11px] text-[#9DBEBB]">
+                          {SOC_LOGBOOK.tryhackmeQuestions} preguntas ·{" "}
+                          {SOC_LOGBOOK.tryhackmeEvents} eventos
+                        </span>
+                      </div>
                     </div>
-                  )}
+
+                    <div className="border-t border-[#9DBEBB]/15 pt-3">
+                      <p className="mb-2 font-mono text-[11px] text-[#77ACA2]">
+                        Insignias desbloqueadas ({SOC_LOGBOOK.badges.length}):
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {SOC_LOGBOOK.badges.map((badge) => (
+                          <span
+                            key={badge}
+                            className="rounded-md border border-[#77ACA2]/30 bg-[#468189]/20 px-2 py-0.5 font-mono text-[11px] text-[#F4E9CD]"
+                          >
+                            {badge}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="border-t border-[#9DBEBB]/15 pt-3">
+                      <p className="mb-2 font-mono text-[11px] text-[#77ACA2]">
+                        Salas Blue Team completadas (
+                        {SOC_LOGBOOK.completedRooms.length}):
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {SOC_LOGBOOK.completedRooms.map((room) => (
+                          <span
+                            key={room}
+                            className="rounded border border-[#9DBEBB]/20 bg-[#062436] px-2 py-0.5 text-[11px] text-[#9DBEBB]"
+                          >
+                            {room}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
