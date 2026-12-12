@@ -161,9 +161,9 @@ export function RoboDog3D() {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 40);
-    // Straight front-facing camera with slight top angle to keep torso & tail visible behind head
-    camera.position.set(0, 0.95, 5.1);
-    camera.lookAt(0, 0.08, 0.25);
+    // Straight front-facing camera with slight top angle so torso & dome stay visible
+    camera.position.set(0, 0.78, 4.55);
+    camera.lookAt(0, 0.06, 0.12);
 
     const ambient = new THREE.AmbientLight(0xb8ccd2, 1.2);
     scene.add(ambient);
@@ -431,139 +431,156 @@ export function RoboDog3D() {
       headGroup.add(hex);
     }
 
-    // Back skull + Long Tapered Upper Snout (-X direction)
-    const skullGeo = track(new THREE.SphereGeometry(0.36, 20, 16));
-    skullGeo.scale(1.18, 0.88, 0.96);
+    // Back skull + Short, Broad, Blunt-Fronted Beveled Muzzle (-X forward)
+    const skullGeo = track(new THREE.BoxGeometry(0.46, 0.42, 0.68));
     const skullMesh = new THREE.Mesh(skullGeo, steelMat);
-    skullMesh.position.set(-0.26, 0.18, 0);
+    skullMesh.position.set(-0.22, 0.18, 0);
     headGroup.add(skullMesh);
 
-    // Upper snout barrel tapering toward nose tip (-X), dome facing +Y
-    const upperSnoutGeo = track(
-      new THREE.CylinderGeometry(0.2, 0.32, 0.92, 20, 1, false, 0, Math.PI)
-    );
-    upperSnoutGeo.rotateZ(Math.PI / 2);
+    // Helper: broad U-shaped beveled chassis plate extruded vertically for boxy-dog snout (not a round tube)
+    const makeBroadJawGeo = (
+      startX: number,
+      flatEndX: number,
+      tipEndX: number,
+      backHalfZ: number,
+      frontHalfZ: number,
+      depthY: number,
+      bevel = 0.045
+    ) => {
+      const shape = new THREE.Shape();
+      shape.moveTo(startX, -backHalfZ);
+      shape.lineTo(flatEndX, -frontHalfZ);
+      shape.quadraticCurveTo(tipEndX, 0, flatEndX, frontHalfZ);
+      shape.lineTo(startX, backHalfZ);
+      shape.closePath();
+
+      const geo = new THREE.ExtrudeGeometry(shape, {
+        depth: depthY,
+        bevelEnabled: true,
+        bevelThickness: bevel,
+        bevelSize: bevel * 0.78,
+        bevelSegments: 2,
+      });
+      // Rotate from XY plane onto XZ plane (+Z extrusion -> -Y/+Y height)
+      geo.rotateX(Math.PI / 2);
+      return geo;
+    };
+
+    // Upper snout plate: broad, relatively short, flattened sides & arched beveled top
+    const upperSnoutGeo = track(makeBroadJawGeo(-0.22, -0.78, -0.92, 0.33, 0.26, 0.2, 0.05));
     const upperSnout = new THREE.Mesh(upperSnoutGeo, steelMat);
-    upperSnout.scale.set(1, 0.9, 1.02);
-    upperSnout.position.set(-0.78, 0.1, 0);
+    upperSnout.position.set(0, 0.33, 0);
     headGroup.add(upperSnout);
 
     // Dark mouth ceiling plate inside upper snout
-    const roofGeo = track(new THREE.PlaneGeometry(0.95, 0.56));
+    const roofGeo = track(new THREE.PlaneGeometry(0.68, 0.5));
     const mouthRoof = new THREE.Mesh(roofGeo, darkInteriorMat);
     mouthRoof.rotation.x = Math.PI / 2;
-    mouthRoof.position.set(-0.78, 0.095, 0);
+    mouthRoof.position.set(-0.56, 0.082, 0);
     headGroup.add(mouthRoof);
 
-    // Mustard-Yellow / Golden Textured Front Nose Tip Cap + Two Dark Oval Nostrils
-    const noseCapGeo = track(
-      new THREE.SphereGeometry(0.215, 20, 16, 0, Math.PI * 2, 0, Math.PI * 0.52)
-    );
-    noseCapGeo.rotateZ(Math.PI / 2);
-    noseCapGeo.scale(1.15, 0.88, 0.98);
-    const noseCap = new THREE.Mesh(noseCapGeo, noseGoldMat);
-    noseCap.position.set(-1.22, 0.13, 0);
+    // Mustard-Yellow / Golden Textured Broad Blunt Nose Cap + Two Dark Oval Nostrils
+    const nosePlateGeo = track(makeBroadJawGeo(-0.71, -0.82, -0.96, 0.275, 0.245, 0.19, 0.052));
+    const noseCap = new THREE.Mesh(nosePlateGeo, noseGoldMat);
+    noseCap.position.set(0, 0.325, 0);
     headGroup.add(noseCap);
 
-    const nostrilGeo = track(new THREE.SphereGeometry(0.035, 10, 10));
-    for (const nz of [-0.072, 0.072]) {
+    const nostrilGeo = track(new THREE.SphereGeometry(0.036, 10, 10));
+    for (const nz of [-0.09, 0.09]) {
       const nostril = new THREE.Mesh(nostrilGeo, holeMat);
-      nostril.scale.set(0.75, 0.85, 0.9);
-      nostril.position.set(-1.43, 0.18, nz);
+      nostril.scale.set(0.6, 0.85, 1.0);
+      nostril.position.set(-0.925, 0.22, nz);
       headGroup.add(nostril);
     }
 
-    // Serrated Triangular Sawtooth Teeth along Upper Snout Bottom Edges (both sides + front yellow)
-    const upperToothGeo = track(new THREE.ConeGeometry(0.046, 0.09, 3));
-    for (let i = 0; i < 6; i++) {
-      const tx = -0.44 - i * 0.165;
-      const tz = 0.27 - i * 0.018;
-      const isFrontTip = i >= 5;
+    // Serrated Triangular Sawtooth Teeth along Upper Snout Broad Sides & Front
+    const upperToothGeo = track(new THREE.ConeGeometry(0.044, 0.082, 3));
+    for (let i = 0; i < 4; i++) {
+      const tx = -0.34 - i * 0.155;
+      const tz = 0.31 - i * 0.018;
+      const isFrontTip = i >= 3;
       for (const sideZ of [-1, 1]) {
         const tooth = new THREE.Mesh(upperToothGeo, isFrontTip ? noseGoldMat : steelMat);
-        tooth.position.set(tx, 0.068, sideZ * tz);
+        tooth.position.set(tx, 0.06, sideZ * tz);
         tooth.rotation.z = Math.PI;
         tooth.rotation.y = sideZ > 0 ? Math.PI / 2 : -Math.PI / 2;
         headGroup.add(tooth);
       }
     }
-    const frontCenterTooth = new THREE.Mesh(upperToothGeo, noseGoldMat);
-    frontCenterTooth.position.set(-1.42, 0.068, 0);
-    frontCenterTooth.rotation.z = Math.PI;
-    headGroup.add(frontCenterTooth);
+    for (const fz of [-0.12, 0, 0.12]) {
+      const frontTooth = new THREE.Mesh(upperToothGeo, noseGoldMat);
+      frontTooth.position.set(fz === 0 ? -0.925 : -0.9, 0.06, fz);
+      frontTooth.rotation.z = Math.PI;
+      headGroup.add(frontTooth);
+    }
 
-    // Hinged Lower Jaw (mostly closed neatly, opens occasionally to bark/pant)
+    // Hinged Lower Jaw (same broad U-profile, stays closed ~80% of the time)
     const jawPivot = new THREE.Group();
-    jawPivot.position.set(-0.22, 0.08, 0);
-    jawPivot.rotation.z = 0.02;
+    jawPivot.position.set(-0.2, 0.075, 0);
+    jawPivot.rotation.z = 0.015;
     headGroup.add(jawPivot);
 
-    // Lower jaw half-cylinder dome facing -Y (radiusTop=front -X, radiusBottom=back +X)
-    const lowerJawGeo = track(
-      new THREE.CylinderGeometry(0.17, 0.28, 0.96, 20, 1, false, Math.PI, Math.PI)
-    );
-    lowerJawGeo.rotateZ(Math.PI / 2);
+    const lowerJawGeo = track(makeBroadJawGeo(0, -0.56, -0.68, 0.3, 0.23, 0.13, 0.04));
     const lowerJaw = new THREE.Mesh(lowerJawGeo, steelMat);
-    lowerJaw.scale.set(1, 0.86, 0.96);
-    lowerJaw.position.set(-0.56, 0, 0);
+    lowerJaw.position.set(0, -0.02, 0);
     jawPivot.add(lowerJaw);
 
-    const jawFloorGeo = track(new THREE.PlaneGeometry(0.92, 0.48));
+    const jawFloorGeo = track(new THREE.PlaneGeometry(0.62, 0.44));
     const jawFloor = new THREE.Mesh(jawFloorGeo, darkInteriorMat);
     jawFloor.rotation.x = -Math.PI / 2;
-    jawFloor.position.set(-0.56, -0.005, 0);
+    jawFloor.position.set(-0.34, 0.02, 0);
     jawPivot.add(jawFloor);
 
-    // Lower jaw upward triangular sawteeth (offset between upper teeth to interlock neatly when closed)
-    const lowerToothGeo = track(new THREE.ConeGeometry(0.044, 0.085, 3));
-    for (let i = 0; i < 6; i++) {
-      const tx = -0.36 - i * 0.16;
-      const tz = 0.255 - i * 0.017;
+    // Lower jaw upward triangular sawteeth (offset between upper teeth)
+    const lowerToothGeo = track(new THREE.ConeGeometry(0.042, 0.078, 3));
+    for (let i = 0; i < 4; i++) {
+      const tx = -0.22 - i * 0.15;
+      const tz = 0.285 - i * 0.016;
       for (const sideZ of [-1, 1]) {
         const tooth = new THREE.Mesh(lowerToothGeo, steelMat);
-        tooth.position.set(tx, 0.028, sideZ * tz);
+        tooth.position.set(tx, 0.032, sideZ * tz);
         tooth.rotation.y = sideZ > 0 ? Math.PI / 2 : -Math.PI / 2;
         jawPivot.add(tooth);
       }
     }
 
-    // Flat curved Coral-Red Mechanical Tongue (tucked inside while jaw is closed, extends when open)
+    // Flat curved Coral-Red Mechanical Tongue (tucked inside while jaw is closed, extends briefly when open)
     const tongueShape = new THREE.Shape();
     tongueShape.moveTo(0, 0);
-    tongueShape.quadraticCurveTo(-0.32, 0.045, -0.52, -0.045);
-    tongueShape.quadraticCurveTo(-0.56, -0.08, -0.47, -0.08);
-    tongueShape.quadraticCurveTo(-0.24, 0.0, 0, -0.03);
+    tongueShape.quadraticCurveTo(-0.24, 0.04, -0.4, -0.04);
+    tongueShape.quadraticCurveTo(-0.44, -0.075, -0.36, -0.075);
+    tongueShape.quadraticCurveTo(-0.18, 0.0, 0, -0.028);
     tongueShape.closePath();
 
     const tongueGeo = track(
       new THREE.ExtrudeGeometry(tongueShape, {
-        depth: 0.18,
+        depth: 0.2,
         bevelEnabled: true,
         bevelThickness: 0.01,
         bevelSize: 0.01,
         bevelSegments: 2,
       })
     );
-    tongueGeo.translate(0, 0, -0.09);
+    tongueGeo.translate(0, 0, -0.1);
     const tongueGroup = new THREE.Group();
-    tongueGroup.position.set(-0.56, 0.01, 0);
-    tongueGroup.scale.set(0.01, 0.01, 0.9);
+    tongueGroup.position.set(-0.36, 0.02, 0);
+    tongueGroup.scale.set(0.01, 0.01, 0.95);
     const tongueMesh = new THREE.Mesh(tongueGeo, tongueMat);
     tongueGroup.add(tongueMesh);
     jawPivot.add(tongueGroup);
 
-    // 6. Forward-Tilted Honeycomb Cylinder Eyes with Red Front Bezels & Brass Cups
+    // 6. Forward-Tilted Honeycomb Cylinder Eyes with Red Front Bezels & Brass Cups (set closer over mid-bridge)
     const eyeBarrelGeo = track(new THREE.CylinderGeometry(0.115, 0.115, 0.16, 18));
     const eyeFrontBezelGeo = track(new THREE.TorusGeometry(0.105, 0.022, 10, 20));
     const eyeLensGeo = track(new THREE.CircleGeometry(0.096, 18));
     const eyeBackCupGeo = track(new THREE.SphereGeometry(0.115, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.5));
     const eyeGroups: THREE.Group[] = [];
 
-    for (const ez of [-0.135, 0.135]) {
+    for (const ez of [-0.155, 0.155]) {
       const eyeGroup = new THREE.Group();
-      eyeGroup.position.set(-0.68, 0.35, ez);
-      eyeGroup.rotation.z = 0.12;
-      eyeGroup.rotation.y = ez < 0 ? 0.12 : -0.12;
+      eyeGroup.position.set(-0.54, 0.42, ez);
+      eyeGroup.rotation.z = 0.08;
+      eyeGroup.rotation.y = ez < 0 ? 0.08 : -0.08;
 
       const barrel = new THREE.Mesh(eyeBarrelGeo, brassMat);
       barrel.rotation.z = Math.PI / 2;
@@ -589,8 +606,8 @@ export function RoboDog3D() {
     }
 
     // 7. 4-Quadrant Brass-Strapped Glass Brain Dome + Purple Core + Animated Electric Rays!
-    const domeCenterX = -0.34;
-    const domeCenterY = 0.35;
+    const domeCenterX = -0.24;
+    const domeCenterY = 0.39;
 
     const domeRingGeo = track(new THREE.TorusGeometry(0.285, 0.028, 10, 28));
     const domeRing = new THREE.Mesh(domeRingGeo, brassMat);
@@ -749,16 +766,24 @@ export function RoboDog3D() {
 
     // Track mouse anywhere on the page relative to Goddard's canvas position so his gaze follows cursor
     const smoothPointer = { x: 0, y: 0 };
-    const handleGlobalPointerMove = (e: PointerEvent) => {
+    const updatePointerFromClient = (clientX: number, clientY: number) => {
       if (!container) return;
       const rect = container.getBoundingClientRect();
       const cx = rect.left + rect.width * 0.5;
       const cy = rect.top + rect.height * 0.42;
-      const nx = Math.max(-1, Math.min(1, (e.clientX - cx) / 360));
-      const ny = Math.max(-1, Math.min(1, (e.clientY - cy) / 280));
+      const nx = Math.max(-1, Math.min(1, (clientX - cx) / 300));
+      const ny = Math.max(-1, Math.min(1, (clientY - cy) / 220));
       pointerTarget.current = { x: nx, y: ny };
     };
+    const handleGlobalPointerMove = (e: PointerEvent) =>
+      updatePointerFromClient(e.clientX, e.clientY);
+    const handleGlobalMouseMove = (e: MouseEvent) =>
+      updatePointerFromClient(e.clientX, e.clientY);
+
     window.addEventListener("pointermove", handleGlobalPointerMove, {
+      passive: true,
+    });
+    window.addEventListener("mousemove", handleGlobalMouseMove, {
       passive: true,
     });
 
@@ -783,9 +808,9 @@ export function RoboDog3D() {
       const spring = 1 - Math.pow(1 - entrance, 3);
       dogRoot.scale.setScalar(0.35 + 0.65 * spring);
 
-      // Smooth damped gaze tracking toward mouse anywhere in viewport
-      smoothPointer.x += (pointerTarget.current.x - smoothPointer.x) * 0.1;
-      smoothPointer.y += (pointerTarget.current.y - smoothPointer.y) * 0.1;
+      // Responsive damped gaze tracking toward mouse anywhere in viewport
+      smoothPointer.x += (pointerTarget.current.x - smoothPointer.x) * 0.18;
+      smoothPointer.y += (pointerTarget.current.y - smoothPointer.y) * 0.18;
 
       const cycle = t % 7.5;
       const inHop = cycle >= 4.4 && cycle < 5.9;
@@ -798,34 +823,34 @@ export function RoboDog3D() {
       shadowMesh.scale.setScalar(1 - hopY * 0.85);
       shadowMat.opacity = 0.46 - hopY * 0.65;
 
-      // Cheeky body sway while always facing front + subtle turn toward cursor
+      // Cheeky body sway while facing front + natural turn toward cursor
       const inWiggle = cycle >= 6.0 && cycle < 7.2;
       const wiggleOsc = inWiggle
-        ? Math.sin(((cycle - 6.0) / 1.2) * Math.PI * 4) * 0.1
+        ? Math.sin(((cycle - 6.0) / 1.2) * Math.PI * 4) * 0.09
         : 0;
       dogRoot.rotation.y =
         FRONT_YAW +
         wiggleOsc +
-        smoothPointer.x * 0.24 +
-        Math.sin(t * 1.1) * 0.03;
-      bodyGroup.rotation.x = Math.sin(t * 3.1) * 0.04 + wiggleOsc * 0.18;
+        smoothPointer.x * 0.22 +
+        Math.sin(t * 1.1) * 0.025;
+      bodyGroup.rotation.x = Math.sin(t * 3.1) * 0.04 + wiggleOsc * 0.16;
 
-      // Curious puppy head tilt + strong gaze tracking (yaw & pitch) toward mouse cursor
+      // Curious puppy head tilt + accurate 2D gaze tracking (+rot.y = right, +rot.z = pitch down)
       const inTilt = cycle >= 2.2 && cycle < 3.8;
       const tiltRoll = inTilt
-        ? Math.sin(((cycle - 2.2) / 1.6) * Math.PI) * 0.24
-        : Math.sin(t * 1.7) * 0.04;
+        ? Math.sin(((cycle - 2.2) / 1.6) * Math.PI) * 0.2
+        : Math.sin(t * 1.7) * 0.035;
       headGroup.rotation.x = tiltRoll;
-      headGroup.rotation.y = smoothPointer.x * 0.36;
+      headGroup.rotation.y = smoothPointer.x * 0.44;
       headGroup.rotation.z =
-        -smoothPointer.y * 0.28 +
-        (inHop ? Math.sin(hopPhase * Math.PI * 2) * 0.1 : 0);
+        smoothPointer.y * 0.34 +
+        (inHop ? Math.sin(hopPhase * Math.PI * 2) * 0.09 : 0);
 
-      // Eyes subtly track the cursor too inside their red bezels
+      // Eyes track cursor smoothly inside their red bezels
       for (const eye of eyeGroups) {
-        const baseY = eye.position.z < 0 ? 0.12 : -0.12;
-        eye.rotation.y = baseY + smoothPointer.x * 0.16;
-        eye.rotation.z = 0.12 - smoothPointer.y * 0.16;
+        const baseY = eye.position.z < 0 ? 0.08 : -0.08;
+        eye.rotation.y = baseY + smoothPointer.x * 0.2;
+        eye.rotation.z = 0.08 + smoothPointer.y * 0.18;
       }
 
       // Mouth stays neatly CLOSED most of the time (~80%), opening only occasionally during happy hop/bark
@@ -893,6 +918,7 @@ export function RoboDog3D() {
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("pointermove", handleGlobalPointerMove);
+      window.removeEventListener("mousemove", handleGlobalMouseMove);
       window.removeEventListener("resize", handleResize);
       for (const item of disposables) item.dispose();
       renderer.dispose();
