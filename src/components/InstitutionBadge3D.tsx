@@ -1,4 +1,3 @@
-import { useId } from "react";
 import Image from "next/image";
 
 interface InstitutionBadge3DProps {
@@ -9,6 +8,7 @@ interface InstitutionBadge3DProps {
 const INSTITUTION_LOGO_PATHS: Record<string, string> = {
   "iad-2025-2026": "/logos/iad.png",
   "alsol-cafi-2024-2025": "/logos/cafi.png",
+  "orged-movil-2022-2023": "/logos/orged.png",
   "maestria-uach-2020-2022": "/logos/uach.png",
   "licenciatura-mesoamericana-2015-2020": "/logos/unimeso.png",
 };
@@ -17,12 +17,7 @@ export function InstitutionBadge3D({
   id,
   organization,
 }: InstitutionBadge3DProps) {
-  const uid = useId().replace(/:/g, "");
   const logoSrc = INSTITUTION_LOGO_PATHS[id];
-
-  const chromeGradId = `orged-chrome-${uid}`;
-  const bevelGradId = `orged-bevel-${uid}`;
-  const shadowId = `orged-3d-${uid}`;
 
   return (
     <div
@@ -74,85 +69,9 @@ export function InstitutionBadge3D({
           />
         </div>
       ) : (
-        /* Orged Móvil custom 3D metallic monogram badge (no public image available online) */
-        <svg
-          viewBox="0 0 80 80"
-          className="relative z-10 h-full w-full"
-          aria-hidden="true"
-        >
-          <defs>
-            <linearGradient
-              id={chromeGradId}
-              x1="0%"
-              y1="0%"
-              x2="100%"
-              y2="100%"
-            >
-              <stop offset="0%" stopColor="#031926" />
-              <stop offset="45%" stopColor="#2c5963" />
-              <stop offset="100%" stopColor="#031926" />
-            </linearGradient>
-            <linearGradient id={bevelGradId} x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="rgba(255,255,255,0.85)" />
-              <stop offset="100%" stopColor="rgba(3,25,38,0.45)" />
-            </linearGradient>
-            <filter id={shadowId} x="-15%" y="-15%" width="135%" height="145%">
-              <feDropShadow
-                dx="0"
-                dy="1.8"
-                stdDeviation="0.8"
-                floodColor="#01090f"
-                floodOpacity="0.45"
-              />
-            </filter>
-          </defs>
-
-          <g filter={`url(#${shadowId})`}>
-            <rect
-              x="26"
-              y="10"
-              width="28"
-              height="44"
-              rx="6"
-              fill={`url(#${chromeGradId})`}
-              stroke={`url(#${bevelGradId})`}
-              strokeWidth="1.2"
-            />
-            <rect
-              x="29.5"
-              y="14.5"
-              width="21"
-              height="32"
-              rx="3"
-              fill="#0b2c39"
-            />
-            <text
-              x="40"
-              y="34.5"
-              textAnchor="middle"
-              fontFamily="var(--font-geist-sans), system-ui, sans-serif"
-              fontWeight="900"
-              fontSize="11.5"
-              letterSpacing="-0.4"
-              fill="#F4E9CD"
-            >
-              OM
-            </text>
-            <circle cx="40" cy="49.5" r="1.5" fill="#77ACA2" />
-          </g>
-          <text
-            x="40"
-            y="68"
-            textAnchor="middle"
-            fontFamily="var(--font-mono), monospace"
-            fontWeight="800"
-            fontSize="7.4"
-            letterSpacing="0.8"
-            fill="#031926"
-          >
-            ORGED MÓVIL
-          </text>
-        </svg>
+        <span className="relative z-10 font-mono text-sm font-black text-[#031926]">
+          {organization.slice(0, 4).toUpperCase()}
+        </span>
       )}
     </div>
   );
