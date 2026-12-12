@@ -196,7 +196,7 @@ export function ContactFooter() {
             © {new Date().getFullYear()} {PROFILE.name} · {PROFILE.location}
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-5">
+          <div className="flex flex-wrap items-center justify-center gap-4">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -206,6 +206,59 @@ export function ContactFooter() {
                 {link.label}
               </a>
             ))}
+            <span
+              className="hidden h-3 w-px bg-[var(--border-subtle)] sm:inline-block"
+              aria-hidden="true"
+            />
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <a
+                href={PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-footer-social="linkedin"
+                className="group inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1 text-[var(--text-secondary)] transition-all duration-300 ease-expo hover:border-[#38bdf8] hover:bg-[#38bdf8]/10 hover:text-[#7dd3fc] hover:shadow-[0_0_16px_rgba(56,189,248,0.4)]"
+              >
+                <LinkedInIcon className="h-3.5 w-3.5 transition-colors duration-300 group-hover:text-[#38bdf8]" />
+                <span>LinkedIn</span>
+                <ExternalLink
+                  className="h-2.5 w-2.5 opacity-60 transition-opacity duration-300 group-hover:opacity-100"
+                  aria-hidden="true"
+                />
+              </a>
+
+              <a
+                href={PROFILE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-footer-social="github"
+                className="group inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1 text-[var(--text-secondary)] transition-all duration-300 ease-expo hover:border-[#f8fafc] hover:bg-[#000000] hover:text-white hover:shadow-[0_0_16px_rgba(255,255,255,0.35)]"
+              >
+                <GitHubIcon className="h-3.5 w-3.5 transition-colors duration-300 group-hover:text-white" />
+                <span>GitHub</span>
+                <ExternalLink
+                  className="h-2.5 w-2.5 opacity-60 transition-opacity duration-300 group-hover:opacity-100"
+                  aria-hidden="true"
+                />
+              </a>
+
+              <a
+                href={SOC_LOGBOOK.tryhackmeProfileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-footer-social="tryhackme"
+                className="group inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1 text-[var(--text-secondary)] transition-all duration-300 ease-expo hover:border-[#ef4444] hover:bg-[#ef4444]/10 hover:text-[#fca5a5] hover:shadow-[0_0_16px_rgba(239,68,68,0.4)]"
+              >
+                <Shield
+                  className="h-3.5 w-3.5 transition-colors duration-300 group-hover:text-[#ef4444]"
+                  aria-hidden="true"
+                />
+                <span>TryHackMe</span>
+                <ExternalLink
+                  className="h-2.5 w-2.5 opacity-60 transition-opacity duration-300 group-hover:opacity-100"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
             <a
               href="#inicio"
               aria-label="Volver arriba"

@@ -10,8 +10,9 @@ import {
 } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDown, ArrowUpRight, Shield } from "lucide-react";
-import { HERO_KPIS, PROFILE } from "@/data/portfolio";
+import { ArrowDown, ArrowUpRight, ExternalLink, Shield } from "lucide-react";
+import { HERO_KPIS, PROFILE, SOC_LOGBOOK } from "@/data/portfolio";
+import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import { RoboDog3D } from "./RoboDog3D";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -590,6 +591,56 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
                 >
                   <Shield className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>SOC Level 1 (En curso)</span>
+                </a>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                <a
+                  href={PROFILE.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-hero-social="linkedin"
+                  className="group inline-flex items-center gap-1.5 rounded-full border border-[#77ACA2]/35 bg-[#031926]/70 px-3.5 py-1.5 text-xs font-medium text-[#F4E9CD] backdrop-blur-sm transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:border-[#38bdf8] hover:bg-[#38bdf8]/10 hover:text-[#7dd3fc] hover:shadow-[0_0_20px_rgba(56,189,248,0.45),inset_0_0_10px_rgba(56,189,248,0.16)]"
+                >
+                  <LinkedInIcon className="h-3.5 w-3.5 text-[#9DBEBB] transition-colors duration-300 group-hover:text-[#38bdf8]" />
+                  <span>LinkedIn</span>
+                  <ExternalLink
+                    className="h-3 w-3 opacity-60 transition-opacity duration-300 group-hover:opacity-100"
+                    aria-hidden="true"
+                  />
+                </a>
+
+                <a
+                  href={PROFILE.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-hero-social="github"
+                  className="group inline-flex items-center gap-1.5 rounded-full border border-[#77ACA2]/35 bg-[#031926]/70 px-3.5 py-1.5 text-xs font-medium text-[#F4E9CD] backdrop-blur-sm transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:border-[#f8fafc] hover:bg-[#000000] hover:text-white hover:shadow-[0_0_20px_rgba(255,255,255,0.38),0_0_8px_rgba(255,255,255,0.55),inset_0_0_12px_rgba(0,0,0,0.95)]"
+                >
+                  <GitHubIcon className="h-3.5 w-3.5 text-[#9DBEBB] transition-colors duration-300 group-hover:text-white" />
+                  <span>GitHub</span>
+                  <ExternalLink
+                    className="h-3 w-3 opacity-60 transition-opacity duration-300 group-hover:opacity-100"
+                    aria-hidden="true"
+                  />
+                </a>
+
+                <a
+                  href={SOC_LOGBOOK.tryhackmeProfileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-hero-social="tryhackme"
+                  className="group inline-flex items-center gap-1.5 rounded-full border border-[#77ACA2]/35 bg-[#031926]/70 px-3.5 py-1.5 text-xs font-medium text-[#F4E9CD] backdrop-blur-sm transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:border-[#ef4444] hover:bg-[#ef4444]/10 hover:text-[#fca5a5] hover:shadow-[0_0_20px_rgba(239,68,68,0.45),inset_0_0_10px_rgba(239,68,68,0.16)]"
+                >
+                  <Shield
+                    className="h-3.5 w-3.5 text-[#9DBEBB] transition-colors duration-300 group-hover:text-[#ef4444]"
+                    aria-hidden="true"
+                  />
+                  <span>TryHackMe</span>
+                  <ExternalLink
+                    className="h-3 w-3 opacity-60 transition-opacity duration-300 group-hover:opacity-100"
+                    aria-hidden="true"
+                  />
                 </a>
               </div>
             </div>

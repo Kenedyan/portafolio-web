@@ -100,7 +100,7 @@ export const PROFILE = {
   phoneHref: "tel:+529671556722",
   whatsappHref: "https://wa.me/529671556722",
   githubUrl: "https://github.com/Kenedyan",
-  linkedinUrl: "https://www.linkedin.com/in/david-bautista-01b8b7345",
+  linkedinUrl: "https://www.linkedin.com/in/david-bautista-ti",
   cvUrl: "/cv.pdf",
   avatarUrl: "/perfil.jpg",
 } as const;
