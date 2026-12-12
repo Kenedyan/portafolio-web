@@ -600,7 +600,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
 
               <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#9DBEBB]">
                 <span className="exposure-dot inline-block h-2 w-2 rounded-full bg-[#77ACA2]" />
-                <span>EXP 1/125s · MAESTRÍA BD · HONORES</span>
+                <span>SOC-L1 // ACTIVE · MAESTRÍA BD · HONORES</span>
               </div>
 
               <div className="mt-2 grid w-full grid-cols-2 gap-2 lg:hidden">

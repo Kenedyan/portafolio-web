@@ -142,12 +142,12 @@ export function ContactFooter() {
                     target="_blank"
                     rel="noopener noreferrer"
                     data-contact-btn="github"
-                    className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-muted)] px-4 py-3 text-sm font-medium text-[var(--text-primary)] transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:border-[var(--accent-warm)]"
+                    className="group inline-flex items-center justify-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-muted)] px-4 py-3 text-sm font-medium text-[var(--text-primary)] transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:border-[#f8fafc] hover:bg-[#000000] hover:text-white hover:shadow-[0_0_24px_rgba(255,255,255,0.38),0_0_8px_rgba(255,255,255,0.55),inset_0_0_16px_rgba(0,0,0,0.95)]"
                   >
-                    <GitHubIcon className="h-4 w-4" />
+                    <GitHubIcon className="h-4 w-4 text-[var(--text-secondary)] transition-colors duration-300 group-hover:text-white" />
                     <span>GitHub</span>
                     <ExternalLink
-                      className="h-3 w-3 opacity-60"
+                      className="h-3 w-3 opacity-60 transition-opacity duration-300 group-hover:opacity-100"
                       aria-hidden="true"
                     />
                   </a>
