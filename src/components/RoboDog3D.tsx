@@ -161,23 +161,23 @@ export function RoboDog3D() {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 40);
-    // Framed to capture Goddard's full snout-to-tail 3/4 left silhouette cleanly
-    camera.position.set(-0.25, 1.15, 5.65);
-    camera.lookAt(-0.28, 0.14, 0);
+    // Straight front-facing camera with slight top angle to keep torso & tail visible behind head
+    camera.position.set(0, 0.95, 5.1);
+    camera.lookAt(0, 0.08, 0.25);
 
-    const ambient = new THREE.AmbientLight(0xb8ccd2, 1.15);
+    const ambient = new THREE.AmbientLight(0xb8ccd2, 1.2);
     scene.add(ambient);
 
-    const keyLight = new THREE.DirectionalLight(0xf4e9cd, 2.15);
-    keyLight.position.set(-2.5, 4.8, 4.5);
+    const keyLight = new THREE.DirectionalLight(0xf4e9cd, 2.2);
+    keyLight.position.set(1.6, 4.4, 4.8);
     scene.add(keyLight);
 
     const rimLight = new THREE.DirectionalLight(0x77aca2, 1.65);
-    rimLight.position.set(3.8, 2.4, -2.2);
+    rimLight.position.set(-2.5, 2.4, -2.5);
     scene.add(rimLight);
 
     const brainGlow = new THREE.PointLight(0x9b7cff, 2.2, 4.0);
-    brainGlow.position.set(-0.92, 0.95, 0.1);
+    brainGlow.position.set(0, 0.95, 0.95);
     scene.add(brainGlow);
 
     const disposables: Array<{ dispose: () => void }> = [];
@@ -269,14 +269,15 @@ export function RoboDog3D() {
     );
     const holeMat = track(new THREE.MeshBasicMaterial({ color: 0x050b10 }));
 
-    // Goddard facing 3/4 left toward viewer (-X forward, +X rear)
+    // Goddard always facing straight forward toward viewer (-X rotated +90deg -> +Z)
+    const FRONT_YAW = Math.PI / 2;
     const dogRoot = new THREE.Group();
-    dogRoot.rotation.y = 0.46;
+    dogRoot.rotation.y = FRONT_YAW;
     scene.add(dogRoot);
 
-    // Ground shadow
-    const shadowGeo = track(new THREE.CircleGeometry(1.18, 28));
-    shadowGeo.scale(1.4, 0.85, 1);
+    // Ground shadow aligned along forward +Z axis
+    const shadowGeo = track(new THREE.CircleGeometry(1.05, 28));
+    shadowGeo.scale(0.88, 1.45, 1);
     const shadowMat = track(
       new THREE.MeshBasicMaterial({
         color: 0x010a10,
@@ -286,7 +287,7 @@ export function RoboDog3D() {
     );
     const shadowMesh = new THREE.Mesh(shadowGeo, shadowMat);
     shadowMesh.rotation.x = -Math.PI / 2;
-    shadowMesh.position.set(-0.22, -0.82, 0);
+    shadowMesh.position.set(0, -0.82, 0.15);
     scene.add(shadowMesh);
 
     const bodyGroup = new THREE.Group();
@@ -778,25 +779,25 @@ export function RoboDog3D() {
       shadowMesh.scale.setScalar(1 - hopY * 0.85);
       shadowMat.opacity = 0.46 - hopY * 0.65;
 
-      // Cheeky body sway & play-turn wiggle
+      // Cheeky body sway while always staying front-facing
       const inWiggle = cycle >= 5.4 && cycle < 6.7;
       const wiggleOsc = inWiggle
-        ? Math.sin(((cycle - 5.4) / 1.3) * Math.PI * 4) * 0.22
+        ? Math.sin(((cycle - 5.4) / 1.3) * Math.PI * 4) * 0.12
         : 0;
       dogRoot.rotation.y =
-        0.46 +
+        FRONT_YAW +
         wiggleOsc +
-        pointerTarget.current.x * 0.24 +
-        Math.sin(t * 1.1) * 0.06;
-      bodyGroup.rotation.x = Math.sin(t * 3.1) * 0.04 + wiggleOsc * 0.2;
+        pointerTarget.current.x * 0.16 +
+        Math.sin(t * 1.1) * 0.035;
+      bodyGroup.rotation.x = Math.sin(t * 3.1) * 0.045 + wiggleOsc * 0.2;
 
       // Curious puppy head tilt + interactive pointer follow
       const inTilt = cycle >= 2.1 && cycle < 3.9;
       const tiltRoll = inTilt
-        ? Math.sin(((cycle - 2.1) / 1.8) * Math.PI) * 0.3
-        : Math.sin(t * 1.8) * 0.06;
+        ? Math.sin(((cycle - 2.1) / 1.8) * Math.PI) * 0.28
+        : Math.sin(t * 1.8) * 0.055;
       headGroup.rotation.x = tiltRoll;
-      headGroup.rotation.y = pointerTarget.current.x * 0.28 + Math.sin(t * 1.3) * 0.06;
+      headGroup.rotation.y = pointerTarget.current.x * 0.2 + Math.sin(t * 1.3) * 0.04;
       headGroup.rotation.z =
         -pointerTarget.current.y * 0.14 +
         (inHop ? Math.sin(hopPhase * Math.PI * 2) * 0.14 : 0);
