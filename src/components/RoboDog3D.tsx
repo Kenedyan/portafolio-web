@@ -438,18 +438,15 @@ export function RoboDog3D() {
     skullMesh.position.set(-0.26, 0.18, 0);
     headGroup.add(skullMesh);
 
-    // Upper snout barrel tapering toward nose tip
-    const snoutGeo = track(new THREE.CylinderGeometry(0.18, 0.31, 0.92, 18, 1, false, 0, Math.PI));
-    // Half-cylinder lying along -X for flat underside jaw
+    // Upper snout barrel tapering toward nose tip (-X), dome facing +Y
     const upperSnoutGeo = track(
-      new THREE.CylinderGeometry(0.2, 0.32, 0.92, 18, 1, false, -Math.PI / 2, Math.PI)
+      new THREE.CylinderGeometry(0.2, 0.32, 0.92, 20, 1, false, 0, Math.PI)
     );
     upperSnoutGeo.rotateZ(Math.PI / 2);
     const upperSnout = new THREE.Mesh(upperSnoutGeo, steelMat);
     upperSnout.scale.set(1, 0.9, 1.02);
     upperSnout.position.set(-0.78, 0.1, 0);
     headGroup.add(upperSnout);
-    void snoutGeo;
 
     // Dark mouth ceiling plate inside upper snout
     const roofGeo = track(new THREE.PlaneGeometry(0.95, 0.56));
@@ -460,48 +457,50 @@ export function RoboDog3D() {
 
     // Mustard-Yellow / Golden Textured Front Nose Tip Cap + Two Dark Oval Nostrils
     const noseCapGeo = track(
-      new THREE.SphereGeometry(0.215, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.55)
+      new THREE.SphereGeometry(0.215, 20, 16, 0, Math.PI * 2, 0, Math.PI * 0.52)
     );
-    noseCapGeo.scale(1.22, 0.85, 0.96);
+    noseCapGeo.rotateZ(Math.PI / 2);
+    noseCapGeo.scale(1.15, 0.88, 0.98);
     const noseCap = new THREE.Mesh(noseCapGeo, noseGoldMat);
-    noseCap.position.set(-1.26, 0.1, 0);
+    noseCap.position.set(-1.22, 0.13, 0);
     headGroup.add(noseCap);
 
-    const nostrilGeo = track(new THREE.SphereGeometry(0.036, 10, 10));
-    for (const nz of [-0.075, 0.075]) {
+    const nostrilGeo = track(new THREE.SphereGeometry(0.035, 10, 10));
+    for (const nz of [-0.072, 0.072]) {
       const nostril = new THREE.Mesh(nostrilGeo, holeMat);
-      nostril.scale.set(1.2, 0.65, 0.85);
-      nostril.position.set(-1.39, 0.21, nz);
+      nostril.scale.set(0.75, 0.85, 0.9);
+      nostril.position.set(-1.43, 0.18, nz);
       headGroup.add(nostril);
     }
 
     // Serrated Triangular Sawtooth Teeth along Upper Snout Bottom Edges (both sides + front yellow)
-    const upperToothGeo = track(new THREE.ConeGeometry(0.048, 0.095, 3));
+    const upperToothGeo = track(new THREE.ConeGeometry(0.046, 0.09, 3));
     for (let i = 0; i < 6; i++) {
       const tx = -0.44 - i * 0.165;
-      const tz = 0.28 - i * 0.018;
+      const tz = 0.27 - i * 0.018;
       const isFrontTip = i >= 5;
       for (const sideZ of [-1, 1]) {
         const tooth = new THREE.Mesh(upperToothGeo, isFrontTip ? noseGoldMat : steelMat);
-        tooth.position.set(tx, 0.065, sideZ * tz);
+        tooth.position.set(tx, 0.068, sideZ * tz);
         tooth.rotation.z = Math.PI;
         tooth.rotation.y = sideZ > 0 ? Math.PI / 2 : -Math.PI / 2;
         headGroup.add(tooth);
       }
     }
     const frontCenterTooth = new THREE.Mesh(upperToothGeo, noseGoldMat);
-    frontCenterTooth.position.set(-1.44, 0.065, 0);
+    frontCenterTooth.position.set(-1.42, 0.068, 0);
     frontCenterTooth.rotation.z = Math.PI;
     headGroup.add(frontCenterTooth);
 
-    // Hinged Lower Jaw with Serrated Teeth + Coral-Red Mechanical Tongue
+    // Hinged Lower Jaw (mostly closed neatly, opens occasionally to bark/pant)
     const jawPivot = new THREE.Group();
-    jawPivot.position.set(-0.22, 0.04, 0);
-    jawPivot.rotation.z = 0.34; // Open cheerful panting/smiling angle by default!
+    jawPivot.position.set(-0.22, 0.08, 0);
+    jawPivot.rotation.z = 0.02;
     headGroup.add(jawPivot);
 
+    // Lower jaw half-cylinder dome facing -Y (radiusTop=front -X, radiusBottom=back +X)
     const lowerJawGeo = track(
-      new THREE.CylinderGeometry(0.28, 0.17, 0.96, 18, 1, false, Math.PI / 2, Math.PI)
+      new THREE.CylinderGeometry(0.17, 0.28, 0.96, 20, 1, false, Math.PI, Math.PI)
     );
     lowerJawGeo.rotateZ(Math.PI / 2);
     const lowerJaw = new THREE.Mesh(lowerJawGeo, steelMat);
@@ -512,42 +511,43 @@ export function RoboDog3D() {
     const jawFloorGeo = track(new THREE.PlaneGeometry(0.92, 0.48));
     const jawFloor = new THREE.Mesh(jawFloorGeo, darkInteriorMat);
     jawFloor.rotation.x = -Math.PI / 2;
-    jawFloor.position.set(-0.56, 0.005, 0);
+    jawFloor.position.set(-0.56, -0.005, 0);
     jawPivot.add(jawFloor);
 
-    // Lower jaw upward triangular sawteeth
-    const lowerToothGeo = track(new THREE.ConeGeometry(0.046, 0.09, 3));
+    // Lower jaw upward triangular sawteeth (offset between upper teeth to interlock neatly when closed)
+    const lowerToothGeo = track(new THREE.ConeGeometry(0.044, 0.085, 3));
     for (let i = 0; i < 6; i++) {
-      const tx = -0.24 - i * 0.15;
-      const tz = 0.25 - i * 0.015;
+      const tx = -0.36 - i * 0.16;
+      const tz = 0.255 - i * 0.017;
       for (const sideZ of [-1, 1]) {
         const tooth = new THREE.Mesh(lowerToothGeo, steelMat);
-        tooth.position.set(tx, 0.035, sideZ * tz);
+        tooth.position.set(tx, 0.028, sideZ * tz);
         tooth.rotation.y = sideZ > 0 ? Math.PI / 2 : -Math.PI / 2;
         jawPivot.add(tooth);
       }
     }
 
-    // Flat curved Coral-Red / Salmon Mechanical Tongue protruding past lower teeth
+    // Flat curved Coral-Red Mechanical Tongue (tucked inside while jaw is closed, extends when open)
     const tongueShape = new THREE.Shape();
     tongueShape.moveTo(0, 0);
-    tongueShape.quadraticCurveTo(-0.34, 0.05, -0.58, -0.05);
-    tongueShape.quadraticCurveTo(-0.62, -0.09, -0.52, -0.09);
-    tongueShape.quadraticCurveTo(-0.26, 0.0, 0, -0.035);
+    tongueShape.quadraticCurveTo(-0.32, 0.045, -0.52, -0.045);
+    tongueShape.quadraticCurveTo(-0.56, -0.08, -0.47, -0.08);
+    tongueShape.quadraticCurveTo(-0.24, 0.0, 0, -0.03);
     tongueShape.closePath();
 
     const tongueGeo = track(
       new THREE.ExtrudeGeometry(tongueShape, {
-        depth: 0.2,
+        depth: 0.18,
         bevelEnabled: true,
-        bevelThickness: 0.012,
-        bevelSize: 0.012,
+        bevelThickness: 0.01,
+        bevelSize: 0.01,
         bevelSegments: 2,
       })
     );
-    tongueGeo.translate(0, 0, -0.1);
+    tongueGeo.translate(0, 0, -0.09);
     const tongueGroup = new THREE.Group();
-    tongueGroup.position.set(-0.64, 0.025, 0);
+    tongueGroup.position.set(-0.56, 0.01, 0);
+    tongueGroup.scale.set(0.01, 0.01, 0.9);
     const tongueMesh = new THREE.Mesh(tongueGeo, tongueMat);
     tongueGroup.add(tongueMesh);
     jawPivot.add(tongueGroup);
@@ -747,7 +747,22 @@ export function RoboDog3D() {
       earSockets.push(earPivot);
     }
 
-    // Playful animation choreography: trot, head tilts, jaw barks, tongue bounce, tail fin wag, lightning bursts
+    // Track mouse anywhere on the page relative to Goddard's canvas position so his gaze follows cursor
+    const smoothPointer = { x: 0, y: 0 };
+    const handleGlobalPointerMove = (e: PointerEvent) => {
+      if (!container) return;
+      const rect = container.getBoundingClientRect();
+      const cx = rect.left + rect.width * 0.5;
+      const cy = rect.top + rect.height * 0.42;
+      const nx = Math.max(-1, Math.min(1, (e.clientX - cx) / 360));
+      const ny = Math.max(-1, Math.min(1, (e.clientY - cy) / 280));
+      pointerTarget.current = { x: nx, y: ny };
+    };
+    window.addEventListener("pointermove", handleGlobalPointerMove, {
+      passive: true,
+    });
+
+    // Playful animation choreography: mostly closed mouth (opens briefly to bark/pant), global gaze tracking, lightning dome
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
@@ -768,64 +783,83 @@ export function RoboDog3D() {
       const spring = 1 - Math.pow(1 - entrance, 3);
       dogRoot.scale.setScalar(0.35 + 0.65 * spring);
 
-      const cycle = t % 7.0;
-      const inHop = cycle >= 4.0 && cycle < 5.3;
-      const hopPhase = inHop ? (cycle - 4.0) / 1.3 : 0;
-      const hopY = inHop ? Math.abs(Math.sin(hopPhase * Math.PI * 2)) * 0.22 : 0;
-      const trotBob = Math.abs(Math.sin(t * 4.2)) * 0.04;
-      const excitement = inHop ? 1 : isHoveredRef.current ? 0.65 : 0.18;
+      // Smooth damped gaze tracking toward mouse anywhere in viewport
+      smoothPointer.x += (pointerTarget.current.x - smoothPointer.x) * 0.1;
+      smoothPointer.y += (pointerTarget.current.y - smoothPointer.y) * 0.1;
+
+      const cycle = t % 7.5;
+      const inHop = cycle >= 4.4 && cycle < 5.9;
+      const hopPhase = inHop ? (cycle - 4.4) / 1.5 : 0;
+      const hopY = inHop ? Math.abs(Math.sin(hopPhase * Math.PI * 2)) * 0.2 : 0;
+      const trotBob = Math.abs(Math.sin(t * 4.0)) * 0.035;
+      const excitement = inHop ? 1 : isHoveredRef.current ? 0.7 : 0.18;
 
       bodyGroup.position.y = hopY + trotBob;
       shadowMesh.scale.setScalar(1 - hopY * 0.85);
       shadowMat.opacity = 0.46 - hopY * 0.65;
 
-      // Cheeky body sway while always staying front-facing
-      const inWiggle = cycle >= 5.4 && cycle < 6.7;
+      // Cheeky body sway while always facing front + subtle turn toward cursor
+      const inWiggle = cycle >= 6.0 && cycle < 7.2;
       const wiggleOsc = inWiggle
-        ? Math.sin(((cycle - 5.4) / 1.3) * Math.PI * 4) * 0.12
+        ? Math.sin(((cycle - 6.0) / 1.2) * Math.PI * 4) * 0.1
         : 0;
       dogRoot.rotation.y =
         FRONT_YAW +
         wiggleOsc +
-        pointerTarget.current.x * 0.16 +
-        Math.sin(t * 1.1) * 0.035;
-      bodyGroup.rotation.x = Math.sin(t * 3.1) * 0.045 + wiggleOsc * 0.2;
+        smoothPointer.x * 0.24 +
+        Math.sin(t * 1.1) * 0.03;
+      bodyGroup.rotation.x = Math.sin(t * 3.1) * 0.04 + wiggleOsc * 0.18;
 
-      // Curious puppy head tilt + interactive pointer follow
-      const inTilt = cycle >= 2.1 && cycle < 3.9;
+      // Curious puppy head tilt + strong gaze tracking (yaw & pitch) toward mouse cursor
+      const inTilt = cycle >= 2.2 && cycle < 3.8;
       const tiltRoll = inTilt
-        ? Math.sin(((cycle - 2.1) / 1.8) * Math.PI) * 0.28
-        : Math.sin(t * 1.8) * 0.055;
+        ? Math.sin(((cycle - 2.2) / 1.6) * Math.PI) * 0.24
+        : Math.sin(t * 1.7) * 0.04;
       headGroup.rotation.x = tiltRoll;
-      headGroup.rotation.y = pointerTarget.current.x * 0.2 + Math.sin(t * 1.3) * 0.04;
+      headGroup.rotation.y = smoothPointer.x * 0.36;
       headGroup.rotation.z =
-        -pointerTarget.current.y * 0.14 +
-        (inHop ? Math.sin(hopPhase * Math.PI * 2) * 0.14 : 0);
+        -smoothPointer.y * 0.28 +
+        (inHop ? Math.sin(hopPhase * Math.PI * 2) * 0.1 : 0);
 
-      // Cheerful open jaw + playful bark chomp + panting tongue!
-      const barkJaw = inHop
-        ? 0.22 + Math.abs(Math.sin(hopPhase * Math.PI * 4)) * 0.28
-        : 0.34 + Math.sin(t * 4.2) * 0.07;
-      jawPivot.rotation.z = barkJaw;
-      tongueGroup.rotation.z = Math.sin(t * 8.4) * 0.09;
+      // Eyes subtly track the cursor too inside their red bezels
+      for (const eye of eyeGroups) {
+        const baseY = eye.position.z < 0 ? 0.12 : -0.12;
+        eye.rotation.y = baseY + smoothPointer.x * 0.16;
+        eye.rotation.z = 0.12 - smoothPointer.y * 0.16;
+      }
+
+      // Mouth stays neatly CLOSED most of the time (~80%), opening only occasionally during happy hop/bark
+      const jawOpen = inHop
+        ? Math.abs(Math.sin(hopPhase * Math.PI * 3)) * 0.38
+        : 0.015;
+      jawPivot.rotation.z = jawOpen;
+
+      // Tongue extends briefly only when mouth opens clearly, otherwise tucked safely inside
+      const tongueOut = Math.max(0, (jawOpen - 0.1) / 0.28);
+      tongueGroup.scale.set(
+        Math.max(0.01, tongueOut),
+        Math.max(0.01, tongueOut),
+        0.95
+      );
+      tongueGroup.rotation.z = tongueOut > 0.1 ? Math.sin(t * 9) * 0.08 : 0;
 
       // Flapping curved steel ears
-      earSockets[0].rotation.z = Math.sin(t * 7.0) * 0.16 + (inHop ? 0.22 : 0);
-      earSockets[1].rotation.z = Math.cos(t * 7.0) * 0.16 + (inHop ? -0.18 : 0);
+      earSockets[0].rotation.z = Math.sin(t * 6.8) * 0.15 + (inHop ? 0.2 : 0);
+      earSockets[1].rotation.z = Math.cos(t * 6.8) * 0.15 + (inHop ? -0.16 : 0);
 
       // Shark-fin tail wagging side-to-side
       const wagSpeed = isHoveredRef.current || inHop ? 15 : 9;
       tailPivot.rotation.x = Math.sin(t * wagSpeed) * 0.38;
 
       // Antenna bobbing slightly
-      antennaGroup.rotation.z = Math.sin(t * 10) * 0.06;
+      antennaGroup.rotation.z = Math.sin(t * 10) * 0.055;
 
       // Stepping purple accordion legs
       for (let i = 0; i < legPivots.length; i++) {
-        const phase = i === 0 || i === 3 ? t * 4.2 : t * 4.2 + Math.PI;
+        const phase = i === 0 || i === 3 ? t * 4.0 : t * 4.0 + Math.PI;
         legPivots[i].rotation.z = inHop
-          ? 0.32 * Math.sin(hopPhase * Math.PI * 2)
-          : Math.sin(phase) * 0.14;
+          ? 0.3 * Math.sin(hopPhase * Math.PI * 2)
+          : Math.sin(phase) * 0.13;
       }
 
       // Playful blink
@@ -858,6 +892,7 @@ export function RoboDog3D() {
 
     return () => {
       cancelAnimationFrame(rafId);
+      window.removeEventListener("pointermove", handleGlobalPointerMove);
       window.removeEventListener("resize", handleResize);
       for (const item of disposables) item.dispose();
       renderer.dispose();
@@ -874,16 +909,8 @@ export function RoboDog3D() {
         isHoveredRef.current = true;
         setShowBubble(true);
       }}
-      onMouseMove={(e) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        pointerTarget.current = {
-          x: ((e.clientX - rect.left) / rect.width) * 2 - 1,
-          y: ((e.clientY - rect.top) / rect.height) * 2 - 1,
-        };
-      }}
       onMouseLeave={() => {
         isHoveredRef.current = false;
-        pointerTarget.current = { x: 0, y: 0 };
       }}
     >
       {/* Sudden pop-up comic dialogue bubble */}
@@ -891,7 +918,7 @@ export function RoboDog3D() {
         href="#sobre-mi"
         aria-live="polite"
         aria-label="Sigue bajando para explorar más del portafolio"
-        className={`absolute left-[84%] top-1 z-40 flex items-center gap-1.5 whitespace-nowrap rounded-2xl border border-[#77ACA2] bg-[#F4E9CD] px-3.5 py-2 font-mono text-xs font-extrabold tracking-tight text-[#031926] shadow-[0_10px_28px_rgba(3,25,38,0.65)] transition-all duration-300 ease-expo lg:left-auto lg:right-[84%] ${
+        className={`absolute left-[84%] top-2 z-40 flex items-center gap-1.5 whitespace-nowrap rounded-2xl border border-[#77ACA2] bg-[#F4E9CD] px-3.5 py-2 font-mono text-xs font-extrabold tracking-tight text-[#031926] shadow-[0_10px_28px_rgba(3,25,38,0.65)] transition-all duration-300 ease-expo lg:left-auto lg:right-[84%] ${
           showBubble
             ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
             : "pointer-events-none translate-y-2 scale-75 opacity-0"
@@ -908,13 +935,13 @@ export function RoboDog3D() {
         />
       </a>
 
-      {/* Interactive 3D Goddard Robo-Dog Canvas + Scroll Pill */}
+      {/* Interactive 3D Goddard Robo-Dog Canvas (no bottom scroll pill) */}
       <a
         href="#sobre-mi"
-        aria-label="Bajar para explorar más del portafolio"
+        aria-label="Goddard 3D - Haz clic para bajar a explorar más del portafolio"
         className="group flex flex-col items-center focus:outline-none"
       >
-        <div className="relative h-28 w-44 transition-transform duration-300 ease-expo group-hover:scale-105 lg:h-36 lg:w-56 xl:h-40 xl:w-60">
+        <div className="relative h-32 w-40 transition-transform duration-300 ease-expo group-hover:scale-105 lg:h-40 lg:w-48 xl:h-44 xl:w-52">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-4 rounded-full bg-[radial-gradient(circle,rgba(119,172,162,0.2),rgba(70,129,137,0.08)_55%,transparent_75%)] blur-md"
@@ -927,20 +954,6 @@ export function RoboDog3D() {
             </div>
           )}
         </div>
-
-        <span className="-mt-2 inline-flex items-center gap-2 rounded-full border border-[#77ACA2]/45 bg-[#031926]/85 px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider text-[#F4E9CD] shadow-[0_0_24px_rgba(119,172,162,0.2)] backdrop-blur-md transition-all duration-300 ease-expo group-hover:border-[#F4E9CD] group-hover:text-[#9DBEBB]">
-          <span>Baja para ver más</span>
-          <span className="flex flex-col -space-y-2 text-[#77ACA2]">
-            <ChevronDown
-              className="scroll-chevron-1 h-3.5 w-3.5"
-              aria-hidden="true"
-            />
-            <ChevronDown
-              className="scroll-chevron-2 h-3.5 w-3.5"
-              aria-hidden="true"
-            />
-          </span>
-        </span>
       </a>
     </div>
   );
