@@ -472,7 +472,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
                   ? "Notas destacadas del perfil (izquierda)"
                   : "Notas destacadas del perfil (derecha)"
               }
-              className={`pointer-events-none absolute top-[clamp(9.25rem,17vh,11.5rem)] flex w-[16.25rem] flex-col gap-2 ${
+              className={`pointer-events-none absolute top-[clamp(10.5rem,19vh,12.25rem)] flex w-[16.25rem] flex-col gap-2 ${
                 side === "left"
                   ? "left-[max(2rem,3.5vw)]"
                   : "right-[max(2rem,3.5vw)]"
