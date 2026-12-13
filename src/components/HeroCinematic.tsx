@@ -544,7 +544,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
         </div>
 
         {/* Bottom hero lead + CTAs + exposure bar */}
-        <div className="hero-lead relative z-30 mx-auto w-full max-w-7xl px-5 pb-8 sm:px-8 sm:pb-10">
+        <div className="hero-lead relative z-30 mx-auto w-full max-w-7xl px-5 pb-12 sm:px-8 sm:pb-14">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="hero-fade max-w-xl space-y-2.5">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#77ACA2]/45 bg-[#031926]/75 px-3 py-1 font-mono text-[11px] text-[#F4E9CD] backdrop-blur-sm">
