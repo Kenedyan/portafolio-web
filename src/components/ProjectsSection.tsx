@@ -33,6 +33,12 @@ const CHAPTER_THEMES: Record<
     accent: "#F4E9CD",
     icon: Wrench,
   },
+  "pixel-and-print": {
+    bg: "#0e3a4b",
+    panelBg: "rgba(119, 172, 162, 0.12)",
+    accent: "#F4E9CD",
+    icon: Palette,
+  },
   "plataforma-mls": {
     bg: "#154652",
     panelBg: "rgba(157, 190, 187, 0.10)",
@@ -57,14 +63,13 @@ const PROTOTYPE_ICONS: Record<string, typeof Box> = {
   "erp-universitario": GraduationCap,
   "catalogo-italika-3d": Box,
   "blockchain-activos": Coins,
-  "pixel-and-print": Palette,
 };
 
 export function ProjectsSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
 
-  const flagshipChapters = PROJECTS.slice(0, 4);
-  const prototypeProjects = PROJECTS.slice(4);
+  const flagshipChapters = PROJECTS.slice(0, 5);
+  const prototypeProjects = PROJECTS.slice(5);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -320,6 +325,12 @@ export function ProjectsSection() {
                               roles en producción real.”
                             </p>
                           )}
+                          {project.id === "pixel-and-print" && (
+                            <p>
+                              “Tu marca encuentra presencia: diseño web, branding,
+                              impresión y soporte TI con identidad neón interactiva.”
+                            </p>
+                          )}
                           {project.id === "plataforma-mls" && (
                             <p>
                               “Más de 700 inmuebles sincronizados en tiempo real con
@@ -350,15 +361,15 @@ export function ProjectsSection() {
                 En desarrollo &amp; experimentación
               </span>
               <h3 className="mt-1 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-                Proyectos Propios, Prototipos y Arquitectura
+                Prototipos y Arquitectura en Curso
               </h3>
             </div>
             <p className="font-mono text-xs text-[var(--text-muted)]">
-              Desarrollos propios e innovación en curso
+              Sin presentar como sistemas finalizados en producción
             </p>
           </div>
 
-          <SpotlightGrid className="grid gap-5 md:grid-cols-2">
+          <SpotlightGrid className="grid gap-5 md:grid-cols-3">
             {prototypeProjects.map((project, idx) => {
               const Icon = PROTOTYPE_ICONS[project.id] ?? Box;
               const num = String(flagshipChapters.length + idx + 1).padStart(

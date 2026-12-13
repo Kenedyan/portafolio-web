@@ -141,6 +141,17 @@ export const PROJECTS: ProjectItem[] = [
     codeUrl: "https://github.com/Kenedyan/taller-lupita-pwa",
   },
   {
+    id: "pixel-and-print",
+    title: "Pixel & Print (Agencia Web, Branding & Impresión)",
+    category: "Desarrollo Web · Proyecto Propio",
+    liveBadge: "[PROYECTO PROPIO · NEXT.JS]",
+    statusVariant: "production",
+    description:
+      "Sitio web propio de agencia creativa y soporte TI construido con Next.js, GSAP y Supabase. Integra hero interactivo con video, mascota neón reactiva, catálogo de 8 líneas de servicio (web, branding, DTF, sublimación e impresión) y portafolio dinámico con comentarios por proyecto.",
+    stack: ["Next.js", "React", "GSAP", "Supabase", "CSS Modules"],
+    codeUrl: "https://github.com/Kenedyan",
+  },
+  {
     id: "plataforma-mls",
     title: "Plataforma Inmobiliaria (Gabriel González)",
     category: "PropTech & APIs",
@@ -207,17 +218,6 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Desarrollo experimental propio de una criptomoneda (token / Smart Contract) junto con un esquema de registro y verificación documental en blockchain orientado a garantizar la integridad e inmutabilidad criptográfica de archivos.",
     stack: ["Blockchain", "Smart Contracts", "Criptomoneda propia", "Integridad Documental"],
-    codeUrl: "https://github.com/Kenedyan",
-  },
-  {
-    id: "pixel-and-print",
-    title: "Pixel & Print (Agencia Web, Branding & Impresión)",
-    category: "Desarrollo Web · Proyecto Propio",
-    liveBadge: "[PROYECTO PROPIO · NEXT.JS]",
-    statusVariant: "prototype",
-    description:
-      "Sitio web propio de agencia creativa y soporte TI construido con Next.js, GSAP y Supabase. Integra hero interactivo con video, mascota neón reactiva, catálogo de 8 líneas de servicio (web, branding, DTF, sublimación e impresión) y portafolio dinámico con comentarios por proyecto.",
-    stack: ["Next.js", "React", "GSAP", "Supabase", "CSS Modules"],
     codeUrl: "https://github.com/Kenedyan",
   },
 ];
