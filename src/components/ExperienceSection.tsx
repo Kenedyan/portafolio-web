@@ -26,15 +26,16 @@ export function ExperienceSection() {
       const marks = section.querySelectorAll(".word-mark");
 
       gsap.from(rows, {
-        y: 36,
+        y: 28,
         opacity: 0,
-        duration: 0.9,
+        duration: 0.8,
         ease: "expo.out",
         stagger: 0.08,
         scrollTrigger: {
           trigger: ".exp-board",
-          start: "top 80%",
-          toggleActions: "play none none reverse",
+          start: "top 95%",
+          toggleActions: "play none none none",
+          invalidateOnRefresh: true,
         },
       });
 
@@ -48,11 +49,14 @@ export function ExperienceSection() {
           stagger: 0.12,
           scrollTrigger: {
             trigger: ".exp-board",
-            start: "top 72%",
-            toggleActions: "play none none reverse",
+            start: "top 90%",
+            toggleActions: "play none none none",
+            invalidateOnRefresh: true,
           },
         }
       );
+
+      requestAnimationFrame(() => ScrollTrigger.refresh());
     }, section);
 
     return () => ctx.revert();
