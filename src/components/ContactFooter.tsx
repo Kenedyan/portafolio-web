@@ -44,13 +44,19 @@ export function ContactFooter() {
           <div className="relative overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-8 shadow-xl sm:p-12">
             <div className="relative grid items-center gap-10 lg:grid-cols-12">
               <div className="space-y-4 lg:col-span-6">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-card-muted)] px-3 py-1 font-mono text-xs font-semibold text-[var(--text-secondary)]">
-                  <MapPin
-                    className="h-3.5 w-3.5 text-[#77ACA2]"
-                    aria-hidden="true"
-                  />
-                  San Cristóbal de las Casas o Remoto
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-card-muted)] px-3 py-1 font-mono text-xs font-semibold text-[var(--text-secondary)]">
+                    <MapPin
+                      className="h-3.5 w-3.5 text-[#77ACA2]"
+                      aria-hidden="true"
+                    />
+                    San Cristóbal de las Casas o Remoto
+                  </span>
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[#77ACA2]/40 bg-[var(--bg-card-muted)] px-3 py-1 font-mono text-[11px] font-medium text-[var(--text-primary)]">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#77ACA2]" />
+                    {PROFILE.availability}
+                  </span>
+                </div>
 
                 <h2 className="text-4xl font-black tracking-tight text-[var(--text-primary)] sm:text-6xl">
                   Hablemos

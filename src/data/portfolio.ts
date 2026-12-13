@@ -94,7 +94,7 @@ export const PROFILE = {
     "Licenciado en Informática Administrativa y Maestro en Bases de Datos, titulado con Honores en ambos grados. Combino administración de bases de datos, automatización con IA generativa y desarrollo web para lograr -40% en tiempos operativos, +30% en agilidad de reportes y 99% de cumplimiento SLA en los sectores financiero, inmobiliario y retail, mientras me formo activamente en ciberseguridad SOC Level 1 en TryHackMe.",
   location: "San Cristóbal de las Casas, Chiapas",
   availability:
-    "Disponible para Bases de Datos, IA, Soporte TI o SOC Jr",
+    "Disponible para proyectos de Datos, IA y TI",
   email: "bau.morales0695@gmail.com",
   phoneDisplay: "(967) 155 6722",
   phoneHref: "tel:+529671556722",

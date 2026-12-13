@@ -472,7 +472,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
                   ? "Notas destacadas del perfil (izquierda)"
                   : "Notas destacadas del perfil (derecha)"
               }
-              className={`pointer-events-none absolute top-[clamp(11.5rem,21.5vh,13.5rem)] flex w-[16.5rem] flex-col gap-3 ${
+              className={`pointer-events-none absolute top-[clamp(9.25rem,17vh,11.5rem)] flex w-[16.25rem] flex-col gap-2 ${
                 side === "left"
                   ? "left-[max(2rem,3.5vw)]"
                   : "right-[max(2rem,3.5vw)]"
@@ -495,21 +495,21 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
                       onClick={() => toggleNote(note.id)}
                       onMouseEnter={() => setOpenNoteId(note.id)}
                       onMouseLeave={() => setOpenNoteId(null)}
-                      className={`block w-full cursor-pointer rounded-xl border border-[#77ACA2]/40 bg-[#031926]/80 px-3 py-2 text-[#F4E9CD] shadow-lg shadow-[#468189]/20 backdrop-blur-sm transition-colors duration-200 hover:border-[#9DBEBB] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#77ACA2] ${
+                      className={`block w-full cursor-pointer rounded-xl border border-[#77ACA2]/40 bg-[#031926]/80 px-3 py-1.5 text-[#F4E9CD] shadow-lg shadow-[#468189]/20 backdrop-blur-sm transition-colors duration-200 hover:border-[#9DBEBB] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#77ACA2] ${
                         side === "left" ? "text-right" : "text-left"
                       }`}
                     >
-                      <span className="font-hand block text-[18px] font-semibold leading-none text-[#77ACA2]">
+                      <span className="font-hand block text-[16px] font-semibold leading-none text-[#77ACA2]">
                         {note.part}
                       </span>
-                      <span className="font-hand mt-1 block text-[24px] font-bold leading-[1.02] text-[#F4E9CD]">
+                      <span className="font-hand mt-0.5 block text-[21px] font-bold leading-[1.04] text-[#F4E9CD]">
                         {note.title}
                       </span>
                       <span
                         className="note-detail"
                         data-open={isOpen ? "true" : "false"}
                       >
-                        <span className="font-hand block pt-1 text-[18px] font-medium leading-[1.1] text-[#9DBEBB]">
+                        <span className="font-hand block pt-1 text-[16px] font-medium leading-[1.12] text-[#9DBEBB]">
                           {note.detail}
                         </span>
                       </span>
@@ -546,26 +546,15 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
         </div>
 
         {/* Bottom hero lead + CTAs + exposure bar */}
-        <div className="hero-lead relative z-30 mx-auto w-full max-w-7xl px-5 pb-12 sm:px-8 sm:pb-14">
+        <div className="hero-lead relative z-30 mx-auto w-full max-w-7xl px-5 pb-10 sm:px-8 sm:pb-12">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div className="hero-fade max-w-xl space-y-2.5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#77ACA2]/45 bg-[#031926]/75 px-3 py-1 font-mono text-[11px] text-[#F4E9CD] backdrop-blur-sm">
-                <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#77ACA2] opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#77ACA2]" />
-                </span>
-                <span className="font-semibold text-[#9DBEBB]">
-                  SYS_STATUS:
-                </span>
-                <span>{PROFILE.availability}</span>
-              </div>
-
+            <div className="hero-fade max-w-[39rem] space-y-2">
               <p className="text-sm font-semibold text-[#F4E9CD] sm:text-base">
                 {PROFILE.title} ·{" "}
                 <span className="text-[#77ACA2]">{PROFILE.location}</span>
               </p>
 
-              <p className="text-justify text-sm leading-relaxed text-[#9DBEBB] sm:text-base">
+              <p className="text-justify text-sm leading-relaxed text-[#9DBEBB]">
                 {PROFILE.summary}
               </p>
 
@@ -653,7 +642,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
 
               <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#9DBEBB]">
                 <span className="exposure-dot inline-block h-2 w-2 rounded-full bg-[#77ACA2]" />
-                <span>SOC-L1 // EN CURSO · MAESTRÍA &amp; LIC. CON HONORES</span>
+                <span>SOC-L1 // EN CURSO</span>
               </div>
 
               <div className="mt-2 grid w-full grid-cols-2 gap-2 lg:hidden">
