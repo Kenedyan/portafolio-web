@@ -92,7 +92,7 @@ function buildCurvedArrow(
   const dx = x2 - x1;
   const dy = y2 - y1;
   const dist = Math.hypot(dx, dy) || 1;
-  const bend = dist * 0.16 * (side === "left" ? -1 : 1);
+  const bend = dist * 0.08 * (side === "left" ? 1 : -1);
   const cx = (x1 + x2) / 2 + (-dy / dist) * bend;
   const cy = (y1 + y2) / 2 + (dx / dist) * bend;
   const angle = Math.atan2(y2 - cy, x2 - cx);
@@ -148,6 +148,23 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
     const h = stageRect.height;
     if (w < 1024 || h === 0) return;
 
+    // Position note stacks dynamically below CARLOS / MORALES across all desktop widths
+    let maxCoverBottom = 0;
+    stage.querySelectorAll<HTMLElement>(".hero-first, .hero-last").forEach((box) => {
+      const rect = box.getBoundingClientRect();
+      if (rect.height > 0) {
+        maxCoverBottom = Math.max(maxCoverBottom, rect.bottom - stageRect.top);
+      }
+    });
+    if (maxCoverBottom > 0) {
+      const targetNotesTop = Math.max(166, Math.round(maxCoverBottom + 18));
+      stage
+        .querySelectorAll<HTMLElement>("[data-note-list]")
+        .forEach((list) => {
+          list.style.top = `${targetNotesTop}px`;
+        });
+    }
+
     const nextArrows: Record<string, ArrowGeometry> = {};
 
     HERO_NOTES.forEach((note, idx) => {
@@ -193,8 +210,8 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
     const ro = new ResizeObserver(() => computeArrows());
     ro.observe(stage);
     stage
-      .querySelectorAll<HTMLElement>("[data-note-card]")
-      .forEach((card) => ro.observe(card));
+      .querySelectorAll<HTMLElement>("[data-note-card], .hero-first, .hero-last")
+      .forEach((el) => ro.observe(el));
     document.fonts?.ready?.then(() => computeArrows());
     window.addEventListener("resize", computeArrows);
 
@@ -404,21 +421,21 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
         </div>
 
         {/* Giant editorial cover typography (CARLOS left / MORALES right) */}
-        <div className="cover-type pointer-events-none relative z-20 mx-auto flex w-full max-w-7xl items-start justify-between px-5 pt-20 sm:px-8 sm:pt-24">
+        <div className="cover-type pointer-events-none relative z-20 mx-auto flex w-full max-w-7xl items-start justify-between px-5 pt-20 sm:px-8 sm:pt-[4.75rem]">
           <h1 className="sr-only">
             {PROFILE.name} — {PROFILE.title}
           </h1>
 
           <div
             aria-hidden="true"
-            className="hero-first overflow-hidden text-[clamp(2.5rem,6.8vw,6.2rem)] font-black uppercase leading-[0.86] tracking-[-0.04em] text-[#F4E9CD]"
+            className="hero-first overflow-hidden text-[clamp(2.3rem,5.5vw,5rem)] font-black uppercase leading-[0.88] tracking-[-0.04em] text-[#F4E9CD]"
           >
             <span className="cover-word block">Carlos</span>
           </div>
 
           <div
             aria-hidden="true"
-            className="hero-last overflow-hidden text-right text-[clamp(2.5rem,6.8vw,6.2rem)] font-black uppercase leading-[0.86] tracking-[-0.04em] text-[#F4E9CD]/95"
+            className="hero-last overflow-hidden text-right text-[clamp(2.3rem,5.5vw,5rem)] font-black uppercase leading-[0.88] tracking-[-0.04em] text-[#F4E9CD]/95"
           >
             <span className="cover-word block">Morales</span>
           </div>
@@ -467,12 +484,13 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
           {(["left", "right"] as const).map((side) => (
             <ul
               key={side}
+              data-note-list={side}
               aria-label={
                 side === "left"
                   ? "Notas destacadas del perfil (izquierda)"
                   : "Notas destacadas del perfil (derecha)"
               }
-              className={`pointer-events-none absolute top-[clamp(10.5rem,19vh,12.25rem)] flex w-[16.25rem] flex-col gap-2 ${
+              className={`pointer-events-none absolute top-[11rem] flex w-[16.25rem] flex-col gap-2 ${
                 side === "left"
                   ? "left-[max(2rem,3.5vw)]"
                   : "right-[max(2rem,3.5vw)]"
