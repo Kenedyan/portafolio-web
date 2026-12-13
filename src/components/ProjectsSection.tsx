@@ -327,8 +327,8 @@ export function ProjectsSection() {
                           )}
                           {project.id === "pixel-and-print" && (
                             <p>
-                              “Tu marca encuentra presencia: diseño web, branding,
-                              impresión y soporte TI con identidad neón interactiva.”
+                              “Visor 3D interactivo, generador neón, cotizaciones
+                              y panel administrativo conectado a Supabase.”
                             </p>
                           )}
                           {project.id === "plataforma-mls" && (

@@ -142,14 +142,15 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "pixel-and-print",
-    title: "Pixel & Print (Agencia Web, Branding & Impresión)",
-    category: "Desarrollo Web · Proyecto Propio",
-    liveBadge: "[PROYECTO PROPIO · NEXT.JS]",
+    title: "Pixel & Print (Portal Web, Visor 3D & Servicios)",
+    category: "Desarrollo Web · 3D & Full-Stack",
+    liveBadge: "[DEPLOYED]",
     statusVariant: "production",
     description:
-      "Sitio web propio de agencia creativa y soporte TI construido con Next.js, GSAP y Supabase. Integra hero interactivo con video, mascota neón reactiva, catálogo de 8 líneas de servicio (web, branding, DTF, sublimación e impresión) y portafolio dinámico con comentarios por proyecto.",
-    stack: ["Next.js", "React", "GSAP", "Supabase", "CSS Modules"],
-    codeUrl: "https://github.com/Kenedyan",
+      "Portal web de desarrollo digital, soporte técnico e impresión/DTF desplegado en Vercel con Next.js, Three.js (React Three Fiber), Framer Motion y Supabase. Integra visor de productos 3D, generador de texto neón, cotizaciones, comentarios en vivo y panel administrativo.",
+    stack: ["Next.js", "Three.js / R3F", "Tailwind CSS", "Supabase", "Vercel"],
+    demoUrl: "https://pixel-and-print-sigma.vercel.app/",
+    codeUrl: "https://github.com/Kenedyan/pixel-and-print",
   },
   {
     id: "plataforma-mls",
