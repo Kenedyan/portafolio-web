@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Download, Menu, X } from "lucide-react";
+import { Disc3, Download, Menu, X } from "lucide-react";
 import { NAV_LINKS, PROFILE } from "@/data/portfolio";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -58,12 +58,17 @@ export function Navbar() {
         {/* Left signature */}
         <a
           href="#inicio"
-          className={`group flex items-baseline gap-2.5 transition-colors ${
+          className={`group flex items-center gap-2.5 transition-colors ${
             scrolled ? "text-[var(--text-primary)]" : "text-[#F4E9CD]"
           }`}
         >
+          <Disc3
+            className="h-4 w-4 text-[#77ACA2] transition-transform duration-700 ease-expo group-hover:rotate-180"
+            aria-hidden="true"
+          />
           <span className="text-xl font-black tracking-tighter">
-            cm<span className="text-[#77ACA2]">.</span>
+            {PROFILE.initials}
+            <span className="text-[#77ACA2]">.</span>
           </span>
           <span className="text-sm font-medium opacity-85 transition-opacity group-hover:opacity-100">
             {PROFILE.shortName}

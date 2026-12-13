@@ -84,8 +84,8 @@ export interface TimelineItem {
 
 export const PROFILE = {
   name: "Carlos David Morales Bautista",
-  shortName: "Carlos Morales",
-  initials: "CM",
+  shortName: "Carlos David",
+  initials: "CD",
   degree:
     "Licenciado en Informática Administrativa y Maestro en Bases de Datos (Ambos con Honores)",
   title:
