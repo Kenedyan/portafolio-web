@@ -209,6 +209,17 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["Blockchain", "Smart Contracts", "Criptomoneda propia", "Integridad Documental"],
     codeUrl: "https://github.com/Kenedyan",
   },
+  {
+    id: "pixel-and-print",
+    title: "Pixel & Print (Agencia Web, Branding & Impresión)",
+    category: "Desarrollo Web · Proyecto Propio",
+    liveBadge: "[PROYECTO PROPIO · NEXT.JS]",
+    statusVariant: "prototype",
+    description:
+      "Sitio web propio de agencia creativa y soporte TI construido con Next.js, GSAP y Supabase. Integra hero interactivo con video, mascota neón reactiva, catálogo de 8 líneas de servicio (web, branding, DTF, sublimación e impresión) y portafolio dinámico con comentarios por proyecto.",
+    stack: ["Next.js", "React", "GSAP", "Supabase", "CSS Modules"],
+    codeUrl: "https://github.com/Kenedyan",
+  },
 ];
 
 export const SOC_LOGBOOK: SocLogbookData = {

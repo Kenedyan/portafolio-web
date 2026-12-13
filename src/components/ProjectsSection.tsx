@@ -11,6 +11,7 @@ import {
   Coins,
   Globe,
   GraduationCap,
+  Palette,
   ShieldAlert,
   Wrench,
 } from "lucide-react";
@@ -56,6 +57,7 @@ const PROTOTYPE_ICONS: Record<string, typeof Box> = {
   "erp-universitario": GraduationCap,
   "catalogo-italika-3d": Box,
   "blockchain-activos": Coins,
+  "pixel-and-print": Palette,
 };
 
 export function ProjectsSection() {
@@ -348,15 +350,15 @@ export function ProjectsSection() {
                 En desarrollo &amp; experimentación
               </span>
               <h3 className="mt-1 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-                Prototipos y Arquitectura en Curso
+                Proyectos Propios, Prototipos y Arquitectura
               </h3>
             </div>
             <p className="font-mono text-xs text-[var(--text-muted)]">
-              Sin presentar como sistemas finalizados en producción
+              Desarrollos propios e innovación en curso
             </p>
           </div>
 
-          <SpotlightGrid className="grid gap-5 md:grid-cols-3">
+          <SpotlightGrid className="grid gap-5 md:grid-cols-2">
             {prototypeProjects.map((project, idx) => {
               const Icon = PROTOTYPE_ICONS[project.id] ?? Box;
               const num = String(flagshipChapters.length + idx + 1).padStart(
