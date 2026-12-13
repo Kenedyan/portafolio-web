@@ -48,10 +48,10 @@ const HERO_NOTES: HeroNote[] = [
   },
   {
     id: "ia-crm",
-    part: "02 / Impacto IA & SOC",
-    title: "-40% tiempos · Top 30%",
+    part: "02 / Impacto IA",
+    title: "-40% tiempos operativos",
     detail:
-      "Orquestación en n8n, GoHighLevel e IA generativa (-40% operación, +30% reportes) y Blue Team SOC L1.",
+      "Orquestación en n8n, GoHighLevel e IA generativa (-40% operación y +30% agilidad en reportes).",
     side: "left",
     pin: [0.42, 0.42],
     loopRx: 32,
@@ -59,10 +59,10 @@ const HERO_NOTES: HeroNote[] = [
   },
   {
     id: "produccion",
-    part: "03 / Sistemas en Vivo",
+    part: "03 / Producción",
     title: "SaaS, MLS y Visor 3D",
     detail:
-      "Apps reales en Vercel y Netlify: Pixel & Print 3D, Cartera EasyBroker (+700 inmuebles) y PWA vendida.",
+      "Apps reales en Vercel y Netlify: Pixel & Print 3D, Cartera EasyBroker (+700 inmuebles) y PWA vendido.",
     side: "right",
     pin: [0.57, 0.28],
     loopRx: 28,
@@ -70,10 +70,10 @@ const HERO_NOTES: HeroNote[] = [
   },
   {
     id: "soc-l1",
-    part: "04 / Infraestructura & SLA",
-    title: "99% SLA · Redes & DRP",
+    part: "04 / Formación SOC L1",
+    title: "SOC L1 en curso (TryHackMe)",
     detail:
-      "Soporte financiero (+50 usuarios), Active Directory, VPN, -25% fallos TI, SIEM/EDR/SOAR y Cisco CCNA.",
+      "Estudiando SOC Level 1 en TryHackMe (@placefsociety · Top 30%), prácticas SIEM, redes VPN/AD y Cisco CCNA.",
     side: "right",
     pin: [0.56, 0.43],
     loopRx: 30,
@@ -527,9 +527,9 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
             <p className="statement-reveal text-3xl font-bold leading-tight tracking-tight text-[#F4E9CD] drop-shadow-[0_4px_24px_rgba(3,25,38,0.95)] xl:text-4xl">
               Maestro en Bases de Datos e Informática (Honores):{" "}
               <span className="text-[#9DBEBB] underline decoration-[#77ACA2]/70 decoration-2 underline-offset-4">
-                ingeniería de datos, IA y defensa SOC L1
+                bases de datos, automatización con IA y desarrollo web
               </span>{" "}
-              con impacto medible.
+              con formación en SOC Level 1.
             </p>
             <div className="statement-reveal flex flex-wrap justify-center gap-2.5 font-mono text-xs text-[#9DBEBB]">
               {HERO_KPIS.map((k) => (
@@ -653,7 +653,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
 
               <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#9DBEBB]">
                 <span className="exposure-dot inline-block h-2 w-2 rounded-full bg-[#77ACA2]" />
-                <span>SOC-L1 // ACTIVE · MAESTRÍA &amp; LIC. CON HONORES</span>
+                <span>SOC-L1 // EN CURSO · MAESTRÍA &amp; LIC. CON HONORES</span>
               </div>
 
               <div className="mt-2 grid w-full grid-cols-2 gap-2 lg:hidden">

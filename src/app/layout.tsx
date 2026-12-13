@@ -19,9 +19,9 @@ const caveat = Caveat({
 });
 
 const siteTitle =
-  "Carlos David Morales Bautista | Maestro en Bases de Datos, Ciberseguridad SOC L1 & IA";
+  "Carlos David Morales Bautista | Maestro en Bases de Datos, IA & Desarrollo Web";
 const siteDescription =
-  "Portafolio profesional de Carlos David Morales Bautista, Licenciado en Informática Administrativa y Maestro en Bases de Datos (ambos con Honores). Ingeniería de datos, ciberseguridad defensiva SOC L1, automatización con IA e ingeniería web Full-Stack/3D en Chiapas y remoto.";
+  "Portafolio profesional de Carlos David Morales Bautista, Licenciado en Informática Administrativa y Maestro en Bases de Datos (ambos con Honores). Administración de bases de datos, automatización con IA, desarrollo web Next.js/3D, soporte TI y estudiante de SOC Level 1 en TryHackMe.";
 
 export const metadata: Metadata = {
   title: siteTitle,

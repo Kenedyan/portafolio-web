@@ -89,12 +89,12 @@ export const PROFILE = {
   degree:
     "Licenciado en Informática Administrativa y Maestro en Bases de Datos (Ambos con Honores)",
   title:
-    "Maestro en Bases de Datos (Honores) · Ciberseguridad SOC L1 & IA · Ingeniería Full-Stack",
+    "Maestro en Bases de Datos (Honores) · Automatización con IA & Desarrollo Web · Estudiante SOC L1",
   summary:
-    "Licenciado en Informática Administrativa y Maestro en Bases de Datos, titulado con Honores en ambos grados. Combino ingeniería de datos, ciberseguridad defensiva (SOC Level 1) y automatización con IA para lograr -40% en tiempos operativos, +30% en agilidad de reportes y 99% de cumplimiento SLA en los sectores financiero, inmobiliario y retail, además de plataformas SaaS y 3D en producción.",
+    "Licenciado en Informática Administrativa y Maestro en Bases de Datos, titulado con Honores en ambos grados. Combino administración de bases de datos, automatización con IA generativa y desarrollo web para lograr -40% en tiempos operativos, +30% en agilidad de reportes y 99% de cumplimiento SLA en los sectores financiero, inmobiliario y retail, mientras me formo activamente en ciberseguridad SOC Level 1 en TryHackMe.",
   location: "San Cristóbal de las Casas, Chiapas",
   availability:
-    "Disponible para roles de Datos, Ciberseguridad SOC L1, IA & TI",
+    "Disponible para Bases de Datos, Automatización IA, Soporte TI o SOC Jr",
   email: "bau.morales0695@gmail.com",
   phoneDisplay: "(967) 155 6722",
   phoneHref: "tel:+529671556722",
@@ -347,9 +347,9 @@ export const SOC_LOGBOOK: SocLogbookData = {
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: "ai-data-automation",
-    title: "Ingeniería de Datos, IA & Automatización",
+    title: "Bases de Datos, IA & Automatización",
     subtitle:
-      "Arquitectura relacional de alto desempeño, pipelines inteligentes con LLMs y orquestación CRM sin fricción.",
+      "Modelado y administración relacional, flujos inteligentes con LLMs y orquestación CRM sin fricción.",
     skills: [
       "PostgreSQL",
       "SQL Avanzado",
@@ -365,24 +365,8 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     ],
   },
   {
-    id: "security-management",
-    title: "Ciberseguridad Defensiva (SOC L1) & Gobierno TI",
-    subtitle:
-      "Detección, triaje de incidentes bajo métricas SLA y control estricto de activos empresariales.",
-    skills: [
-      "TryHackMe (SOC L1 · Top 30%)",
-      "SIEM (Splunk ES / Elastic)",
-      "EDR / NDR (MS Defender / CrowdStrike)",
-      "SOAR (Splunk / Cortex)",
-      "ITSM (Jira / TheHive)",
-      "Métricas SOC (MTTD / MTTA / MTTR)",
-      "Cisco CCNA (en curso)",
-      "Control documental y SLAs",
-    ],
-  },
-  {
     id: "web-dev",
-    title: "Ingeniería Web Full-Stack, 3D & Blockchain",
+    title: "Desarrollo Web, 3D & Blockchain",
     subtitle:
       "Sistemas web en producción, visores 3D en tiempo real, PWAs vendidas y contratos inteligentes.",
     skills: [
@@ -400,8 +384,24 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     ],
   },
   {
+    id: "security-management",
+    title: "Formación SOC Level 1 & Gestión TI",
+    subtitle:
+      "Estudio práctico en curso en TryHackMe (SOC L1), operación bajo SLAs y control documental empresarial.",
+    skills: [
+      "TryHackMe · SOC L1 (En curso · Top 30%)",
+      "SIEM (Splunk ES / Elastic)",
+      "EDR / NDR (MS Defender / CrowdStrike)",
+      "SOAR (Splunk / Cortex)",
+      "ITSM (Jira / TheHive)",
+      "Métricas SOC (MTTD / MTTA / MTTR)",
+      "Cisco CCNA (en curso)",
+      "Control documental y SLAs",
+    ],
+  },
+  {
     id: "support-networks",
-    title: "Infraestructura, Redes & Continuidad Operativa",
+    title: "Soporte TI, Redes & Continuidad Operativa",
     subtitle:
       "Operación crítica multiusuario en entorno financiero, Active Directory, VPNs y planes DRP.",
     skills: [
@@ -409,7 +409,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       "VPN & Redes Corporativas",
       "Windows / Linux (Kali & Ubuntu)",
       "Respaldos y Planes DRP",
-      "Hardening & Diagnóstico TI",
+      "Diagnóstico y Soporte TI",
       "Mantenimiento Preventivo/Correctivo",
     ],
   },

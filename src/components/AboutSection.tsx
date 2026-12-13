@@ -10,7 +10,7 @@ import { SpotlightGrid } from "./SpotlightGrid";
 gsap.registerPlugin(ScrollTrigger);
 
 const STATEMENT_WORDS =
-  "Soy Licenciado en Informática Administrativa y Maestro en Bases de Datos, ambos con Honores. Uno ingeniería de datos, automatización con IA y ciberseguridad defensiva para generar resultados medibles.".split(
+  "Soy Licenciado en Informática Administrativa y Maestro en Bases de Datos, ambos con Honores. Uno gestión de bases de datos, automatización con IA, desarrollo web y formación activa en SOC Level 1 para generar resultados medibles.".split(
     " "
   );
 
@@ -18,23 +18,23 @@ const PILLARS = [
   {
     icon: Database,
     index: "01",
-    title: "Ingeniería de Datos & SLAs",
+    title: "Bases de Datos & SLAs",
     description:
-      "Maestría en Bases de Datos con Honores enfocada en arquitectura relacional (PostgreSQL, Prisma, Supabase), integridad de datos y planes críticos de respaldo (DRP).",
-  },
-  {
-    icon: ShieldCheck,
-    index: "02",
-    title: "Ciberseguridad Defensiva SOC L1",
-    description:
-      "Análisis SIEM, triaje de incidentes, métricas MTTD/MTTA/MTTR, redes VPN/Active Directory y defensa continua con Cisco CCNA y TryHackMe (Top 30%).",
+      "Maestría en Bases de Datos con Honores enfocada en modelado relacional (PostgreSQL, Prisma, Supabase), integridad de la información y planes de respaldo (DRP).",
   },
   {
     icon: Bot,
-    index: "03",
-    title: "Automatización con IA & Full-Stack 3D",
+    index: "02",
+    title: "Automatización con IA & Web 3D",
     description:
-      "Orquestación en n8n y GoHighLevel (-40% tiempos operativos), además de plataformas web Next.js, TypeScript y Three.js desplegadas en producción.",
+      "Orquestación en n8n y GoHighLevel (-40% tiempos operativos), junto con sistemas web Next.js, TypeScript y Three.js desplegados en producción.",
+  },
+  {
+    icon: ShieldCheck,
+    index: "03",
+    title: "Estudio en Ciberseguridad SOC L1",
+    description:
+      "Formación práctica en curso en TryHackMe (ruta SOC Level 1 · Top 30%) y Cisco CCNA: monitoreo SIEM, triaje de alertas y redes VPN/Active Directory.",
   },
 ];
 

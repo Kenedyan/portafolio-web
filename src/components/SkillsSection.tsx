@@ -16,22 +16,22 @@ const BENTO_LAYOUT: Record<
 > = {
   "ai-data-automation": {
     spanClass: "md:col-span-7",
-    codeLabel: "01 // DATOS, IA & AUTOMATIZACIÓN",
+    codeLabel: "01 // BASES DE DATOS & IA",
     orderClass: "md:order-1",
   },
-  "security-management": {
+  "web-dev": {
     spanClass: "md:col-span-5",
-    codeLabel: "02 // SOC L1 & DEFENSA",
+    codeLabel: "02 // WEB, 3D & BLOCKCHAIN",
     orderClass: "md:order-2",
   },
-  "web-dev": {
+  "security-management": {
     spanClass: "md:col-span-7",
-    codeLabel: "03 // FULL-STACK, 3D & BLOCKCHAIN",
+    codeLabel: "03 // SOC L1 (TRYHACKME) & SLA",
     orderClass: "md:order-3",
   },
   "support-networks": {
     spanClass: "md:col-span-5",
-    codeLabel: "04 // INFRA, REDES & DRP",
+    codeLabel: "04 // SOPORTE, REDES & DRP",
     orderClass: "md:order-4",
   },
 };

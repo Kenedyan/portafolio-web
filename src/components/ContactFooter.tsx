@@ -60,8 +60,8 @@ export function ContactFooter() {
                 <p className="max-w-xl text-base leading-relaxed text-[var(--text-secondary)]">
                   Disponible para vacantes y colaboraciones en{" "}
                   <span className="font-semibold text-[var(--text-primary)]">
-                    Ingeniería de Datos, Ciberseguridad SOC L1, Automatización
-                    con IA e Ingeniería Full-Stack / Soporte TI
+                    Bases de Datos, Automatización con IA, Desarrollo Web,
+                    Administración / Soporte TI y Ciberseguridad SOC Jr
                   </span>{" "}
                   en San Cristóbal de las Casas, Chiapas o remoto.
                 </p>
