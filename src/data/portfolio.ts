@@ -87,14 +87,14 @@ export const PROFILE = {
   shortName: "Carlos Morales",
   initials: "CM",
   degree:
-    "Licenciado en Informática Administrativa · Maestría en Bases de Datos",
+    "Licenciado en Informática Administrativa y Maestro en Bases de Datos (Ambos con Honores)",
   title:
-    "Desarrollador Web, Automatización con IA & Soporte TI / Ciberseguridad SOC L1",
+    "Maestro en Bases de Datos (Honores) · Ciberseguridad SOC L1 & IA · Ingeniería Full-Stack",
   summary:
-    "Especialista en Tecnologías de la Información y Bases de Datos con experiencia en sectores inmobiliario, financiero y retail. Enfocado en optimizar operaciones mediante desarrollo web, automatización con IA generativa, administración de infraestructura/redes y seguridad informática.",
+    "Licenciado en Informática Administrativa y Maestro en Bases de Datos, titulado con Honores en ambos grados. Combino ingeniería de datos, ciberseguridad defensiva (SOC Level 1) y automatización con IA para lograr -40% en tiempos operativos, +30% en agilidad de reportes y 99% de cumplimiento SLA en los sectores financiero, inmobiliario y retail, además de plataformas SaaS y 3D en producción.",
   location: "San Cristóbal de las Casas, Chiapas",
   availability:
-    "Disponible para roles de Administración IT / Soporte / SOC Jr",
+    "Disponible para roles de Datos, Ciberseguridad SOC L1, IA & TI",
   email: "bau.morales0695@gmail.com",
   phoneDisplay: "(967) 155 6722",
   phoneHref: "tel:+529671556722",
@@ -346,67 +346,71 @@ export const SOC_LOGBOOK: SocLogbookData = {
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    id: "web-dev",
-    title: "Desarrollo Web",
-    subtitle:
-      "Aplicaciones web modernas, rápidas y mantenibles orientadas a resultados.",
-    skills: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "APIs REST",
-      "Blockchain / Smart Contracts",
-    ],
-  },
-  {
     id: "ai-data-automation",
-    title: "IA, Datos & Automatización",
+    title: "Ingeniería de Datos, IA & Automatización",
     subtitle:
-      "Flujos inteligentes, modelado relacional, CRM automatizado e integración de datos.",
+      "Arquitectura relacional de alto desempeño, pipelines inteligentes con LLMs y orquestación CRM sin fricción.",
     skills: [
-      "IA Generativa",
-      "n8n",
-      "GoHighLevel (flujos)",
-      "Kerys (uso inicial)",
-      "SQL",
       "PostgreSQL",
+      "SQL Avanzado",
+      "Modelado Relacional",
+      "Prisma ORM",
       "Supabase",
-      "Prisma",
       "Neon",
+      "n8n",
+      "IA Generativa (LLMs)",
+      "GoHighLevel (flujos)",
+      "Kerys",
       "Power BI",
     ],
   },
   {
-    id: "support-networks",
-    title: "Soporte TI & Redes",
-    subtitle:
-      "Continuidad operativa, administración de infraestructura y respaldos críticos.",
-    skills: [
-      "Mantenimiento PC",
-      "Windows / Linux",
-      "Redes",
-      "VPN",
-      "Active Directory",
-      "Respaldos (DRP)",
-    ],
-  },
-  {
     id: "security-management",
-    title: "Ciberseguridad & Gestión",
+    title: "Ciberseguridad Defensiva (SOC L1) & Gobierno TI",
     subtitle:
-      "Monitoreo defensivo de alertas, operación bajo SLAs y gestión empresarial.",
+      "Detección, triaje de incidentes bajo métricas SLA y control estricto de activos empresariales.",
     skills: [
-      "SOC Level 1 (TryHackMe)",
-      "Cisco CCNA (en curso)",
+      "TryHackMe (SOC L1 · Top 30%)",
       "SIEM (Splunk ES / Elastic)",
       "EDR / NDR (MS Defender / CrowdStrike)",
       "SOAR (Splunk / Cortex)",
       "ITSM (Jira / TheHive)",
       "Métricas SOC (MTTD / MTTA / MTTR)",
-      "Control documental y expedientes",
-      "Gestión de CRM",
-      "Reportes y SLAs",
+      "Cisco CCNA (en curso)",
+      "Control documental y SLAs",
+    ],
+  },
+  {
+    id: "web-dev",
+    title: "Ingeniería Web Full-Stack, 3D & Blockchain",
+    subtitle:
+      "Sistemas web en producción, visores 3D en tiempo real, PWAs vendidas y contratos inteligentes.",
+    skills: [
+      "Next.js",
+      "React 19",
+      "TypeScript",
+      "Three.js / React Three Fiber",
+      "Tailwind CSS",
+      "GSAP",
+      "Framer Motion",
+      "APIs REST (EasyBroker)",
+      "PWA",
+      "Vercel / Netlify",
+      "Blockchain / Smart Contracts",
+    ],
+  },
+  {
+    id: "support-networks",
+    title: "Infraestructura, Redes & Continuidad Operativa",
+    subtitle:
+      "Operación crítica multiusuario en entorno financiero, Active Directory, VPNs y planes DRP.",
+    skills: [
+      "Active Directory",
+      "VPN & Redes Corporativas",
+      "Windows / Linux (Kali & Ubuntu)",
+      "Respaldos y Planes DRP",
+      "Hardening & Diagnóstico TI",
+      "Mantenimiento Preventivo/Correctivo",
     ],
   },
 ];
@@ -448,9 +452,9 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     organization: "Universidad de los Altos de Chiapas",
     period: "2020 – 2022",
     type: "education",
-    impactBadge: "Posgrado en Arquitectura & Datos",
+    impactBadge: "Graduado con Honores · Posgrado en Datos",
     description:
-      "Especialización en arquitectura, modelado y administración de bases de datos relacionales (SQL, PostgreSQL) e integridad de la información.",
+      "Graduado con Honores. Especialización en arquitectura, modelado y administración de bases de datos relacionales (SQL, PostgreSQL) e integridad crítica de la información.",
   },
   {
     id: "licenciatura-mesoamericana-2015-2020",

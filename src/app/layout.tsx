@@ -19,24 +19,24 @@ const caveat = Caveat({
 });
 
 const siteTitle =
-  "Carlos David Morales Bautista | Desarrollador Web, IA & Ciberseguridad SOC L1";
+  "Carlos David Morales Bautista | Maestro en Bases de Datos, Ciberseguridad SOC L1 & IA";
 const siteDescription =
-  "Portafolio profesional de Carlos David Morales Bautista, Licenciado en Informática Administrativa con Maestría en Bases de Datos. Desarrollo web, automatización con IA generativa, soporte TI y ciberseguridad SOC L1 en San Cristóbal de las Casas, Chiapas.";
+  "Portafolio profesional de Carlos David Morales Bautista, Licenciado en Informática Administrativa y Maestro en Bases de Datos (ambos con Honores). Ingeniería de datos, ciberseguridad defensiva SOC L1, automatización con IA e ingeniería web Full-Stack/3D en Chiapas y remoto.";
 
 export const metadata: Metadata = {
   title: siteTitle,
   description: siteDescription,
   keywords: [
     "Carlos David Morales Bautista",
-    "Desarrollador Web",
-    "Automatización con IA",
-    "Soporte TI",
+    "Maestro en Bases de Datos",
     "Ciberseguridad SOC L1",
-    "Bases de Datos",
-    "Next.js",
-    "TypeScript",
+    "Automatización con IA",
     "PostgreSQL",
     "n8n",
+    "Next.js",
+    "TypeScript",
+    "Three.js",
+    "Soporte TI",
     "San Cristóbal de las Casas",
     "Chiapas",
   ],

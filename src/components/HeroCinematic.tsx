@@ -37,10 +37,10 @@ interface ArrowGeometry {
 const HERO_NOTES: HeroNote[] = [
   {
     id: "formacion",
-    part: "01 / Formación",
-    title: "Maestría en Bases de Datos",
+    part: "01 / Doble Honores",
+    title: "Maestría BD & Lic. TI",
     detail:
-      "Univ. de los Altos de Chiapas + Lic. en Informática (Graduado con Honores).",
+      "Maestría en Bases de Datos y Lic. en Informática — ambos grados titulados con Honores.",
     side: "left",
     pin: [0.43, 0.27],
     loopRx: 26,
@@ -48,10 +48,10 @@ const HERO_NOTES: HeroNote[] = [
   },
   {
     id: "ia-crm",
-    part: "02 / Impacto IA",
-    title: "-40% tiempos operativos",
+    part: "02 / Impacto IA & SOC",
+    title: "-40% tiempos · Top 30%",
     detail:
-      "Flujos automatizados con n8n, GoHighLevel e IA generativa (+30% reportes).",
+      "Orquestación en n8n, GoHighLevel e IA generativa (-40% operación, +30% reportes) y Blue Team SOC L1.",
     side: "left",
     pin: [0.42, 0.42],
     loopRx: 32,
@@ -59,10 +59,10 @@ const HERO_NOTES: HeroNote[] = [
   },
   {
     id: "produccion",
-    part: "03 / Producción",
-    title: "Sistemas reales en vivo",
+    part: "03 / Sistemas en Vivo",
+    title: "SaaS, MLS y Visor 3D",
     detail:
-      "Taller Lupita PWA (vendida en Netlify) & Cartera EasyBroker (+700 inmuebles).",
+      "Apps reales en Vercel y Netlify: Pixel & Print 3D, Cartera EasyBroker (+700 inmuebles) y PWA vendida.",
     side: "right",
     pin: [0.57, 0.28],
     loopRx: 28,
@@ -70,10 +70,10 @@ const HERO_NOTES: HeroNote[] = [
   },
   {
     id: "soc-l1",
-    part: "04 / Blue Team",
-    title: "SOC Level 1 en curso",
+    part: "04 / Infraestructura & SLA",
+    title: "99% SLA · Redes & DRP",
     detail:
-      "TryHackMe (@placefsociety · Top 30%), análisis SIEM, EDR/SOAR, redes VPN/AD y Cisco CCNA.",
+      "Soporte financiero (+50 usuarios), Active Directory, VPN, -25% fallos TI, SIEM/EDR/SOAR y Cisco CCNA.",
     side: "right",
     pin: [0.56, 0.43],
     loopRx: 30,
@@ -524,10 +524,12 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
         {/* Scroll-pinned Statement Reveal */}
         <div className="pointer-events-none absolute inset-0 z-25 hidden items-center justify-center px-6 text-center lg:flex">
           <div className="max-w-3xl space-y-5">
-            <p className="statement-reveal text-3xl font-bold leading-tight tracking-tight text-[#F4E9CD] xl:text-4xl">
-              Diseño y construyo{" "}
-              <span className="text-[#77ACA2]">software en producción</span>,
-              automatizo procesos con IA y protejo datos e infraestructura.
+            <p className="statement-reveal text-3xl font-bold leading-tight tracking-tight text-[#F4E9CD] drop-shadow-[0_4px_24px_rgba(3,25,38,0.95)] xl:text-4xl">
+              Maestro en Bases de Datos e Informática (Honores):{" "}
+              <span className="text-[#9DBEBB] underline decoration-[#77ACA2]/70 decoration-2 underline-offset-4">
+                ingeniería de datos, IA y defensa SOC L1
+              </span>{" "}
+              con impacto medible.
             </p>
             <div className="statement-reveal flex flex-wrap justify-center gap-2.5 font-mono text-xs text-[#9DBEBB]">
               {HERO_KPIS.map((k) => (
@@ -563,7 +565,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
                 <span className="text-[#77ACA2]">{PROFILE.location}</span>
               </p>
 
-              <p className="text-sm leading-relaxed text-[#9DBEBB] sm:text-base">
+              <p className="text-justify text-sm leading-relaxed text-[#9DBEBB] sm:text-base">
                 {PROFILE.summary}
               </p>
 
@@ -651,7 +653,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
 
               <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#9DBEBB]">
                 <span className="exposure-dot inline-block h-2 w-2 rounded-full bg-[#77ACA2]" />
-                <span>SOC-L1 // ACTIVE · MAESTRÍA BD · HONORES</span>
+                <span>SOC-L1 // ACTIVE · MAESTRÍA &amp; LIC. CON HONORES</span>
               </div>
 
               <div className="mt-2 grid w-full grid-cols-2 gap-2 lg:hidden">

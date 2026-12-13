@@ -10,31 +10,31 @@ import { SpotlightGrid } from "./SpotlightGrid";
 gsap.registerPlugin(ScrollTrigger);
 
 const STATEMENT_WORDS =
-  "Soy Licenciado en Informática Administrativa con Honores y Maestro en Bases de Datos. Uno ingeniería de datos, automatización con IA y ciberseguridad defensiva para generar resultados medibles.".split(
+  "Soy Licenciado en Informática Administrativa y Maestro en Bases de Datos, ambos con Honores. Uno ingeniería de datos, automatización con IA y ciberseguridad defensiva para generar resultados medibles.".split(
     " "
   );
 
 const PILLARS = [
   {
-    icon: Bot,
-    index: "01",
-    title: "Desarrollo Web & IA",
-    description:
-      "Aplicaciones web con Next.js y TypeScript integradas con flujos en n8n, GoHighLevel e IA generativa para eliminar tareas repetitivas y acelerar reportes.",
-  },
-  {
     icon: Database,
-    index: "02",
-    title: "Datos, Infraestructura & SLAs",
+    index: "01",
+    title: "Ingeniería de Datos & SLAs",
     description:
-      "Maestría en Bases de Datos enfocada en integridad relacional, administración de redes (VPN, Active Directory) y planes de respaldo (DRP).",
+      "Maestría en Bases de Datos con Honores enfocada en arquitectura relacional (PostgreSQL, Prisma, Supabase), integridad de datos y planes críticos de respaldo (DRP).",
   },
   {
     icon: ShieldCheck,
-    index: "03",
-    title: "Ciberseguridad SOC Level 1",
+    index: "02",
+    title: "Ciberseguridad Defensiva SOC L1",
     description:
-      "Preparación continua en monitoreo de alertas SIEM, análisis de tráfico, enumeración y buenas prácticas de defensa con Cisco CCNA y TryHackMe.",
+      "Análisis SIEM, triaje de incidentes, métricas MTTD/MTTA/MTTR, redes VPN/Active Directory y defensa continua con Cisco CCNA y TryHackMe (Top 30%).",
+  },
+  {
+    icon: Bot,
+    index: "03",
+    title: "Automatización con IA & Full-Stack 3D",
+    description:
+      "Orquestación en n8n y GoHighLevel (-40% tiempos operativos), además de plataformas web Next.js, TypeScript y Three.js desplegadas en producción.",
   },
 ];
 
