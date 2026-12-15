@@ -475,7 +475,8 @@ export function RoboDog3D() {
     for (const [tx, sideSign] of thrusterCoords) {
       const tGroup = new THREE.Group();
       tGroup.position.set(tx, -0.2, sideSign * 0.34);
-      tGroup.rotation.z = -0.68;
+      // Positive Z rotation swings -Y flame tips toward +X (behind Goddard's tail)
+      tGroup.rotation.z = 0.92;
       tGroup.rotation.x = sideSign * 0.12;
       tGroup.scale.setScalar(0.001);
 
@@ -901,7 +902,7 @@ export function RoboDog3D() {
     let lastLightningTick = -1;
     const startTime = performance.now();
 
-    const FLIGHT_DURATION = 6.0;
+    const FLIGHT_DURATION = 6.3;
     const smoothstep = (edge0: number, edge1: number, x: number) => {
       const clamped = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
       return clamped * clamped * (3 - 2 * clamped);
@@ -917,7 +918,12 @@ export function RoboDog3D() {
         return;
       }
 
-      // 5-stage rocket flight: tuck legs -> fly left & vanish -> pause away -> return from left -> land & drop legs
+      // 5-stage rocket flight:
+      // 0.00-0.55: Tuck legs, turn left, swivel thrusters backward (+Z rot)
+      // 0.55-1.80: Blast off left & fade out (thrusters angled behind tail)
+      // 1.80-3.55: Hidden away pause (~1.75s)
+      // 3.55-5.25: Fly back high from left -> stylish nose-up retro-brake hover over landing pad
+      // 5.25-6.30: Thrusters point straight down, descend vertically, drop legs & bounce land
       let flightElapsed = -1;
       if (flightStartRef.current !== null) {
         flightElapsed = (now - flightStartRef.current) / 1000;
@@ -937,71 +943,101 @@ export function RoboDog3D() {
       const retract = flyingNow
         ? flightElapsed < 0.55
           ? smoothstep(0.0, 0.45, flightElapsed)
-          : flightElapsed < 5.25
+          : flightElapsed < 5.55
             ? 1
-            : 1 - smoothstep(5.25, 5.75, flightElapsed)
+            : 1 - smoothstep(5.55, 6.02, flightElapsed)
         : 0;
 
       const thrusterDeploy = flyingNow
-        ? flightElapsed < 0.65
-          ? smoothstep(0.15, 0.52, flightElapsed)
-          : flightElapsed < 5.2
+        ? flightElapsed < 0.6
+          ? smoothstep(0.14, 0.5, flightElapsed)
+          : flightElapsed < 5.75
             ? 1
-            : 1 - smoothstep(5.2, 5.65, flightElapsed)
+            : 1 - smoothstep(5.75, 6.15, flightElapsed)
         : 0;
 
-      const flameBurn = flyingNow
-        ? flightElapsed < 0.55
-          ? smoothstep(0.32, 0.55, flightElapsed) * 0.75
-          : flightElapsed < 1.85
-            ? 1
-            : flightElapsed < 3.75
-              ? 0
-              : flightElapsed < 5.15
-                ? 1
-                : Math.max(0, 1 - smoothstep(5.15, 5.45, flightElapsed))
-        : 0;
+      let flameBurn = 0;
+      if (flyingNow) {
+        if (flightElapsed < 0.55) {
+          flameBurn = smoothstep(0.3, 0.55, flightElapsed) * 0.78;
+        } else if (flightElapsed < 1.8) {
+          flameBurn = 1;
+        } else if (flightElapsed < 3.55) {
+          flameBurn = 0;
+        } else if (flightElapsed < 5.25) {
+          // Retro-brake flare boosts flame slightly around 4.6-5.1s
+          const brakeBoost =
+            flightElapsed >= 4.55 && flightElapsed <= 5.15
+              ? Math.sin(((flightElapsed - 4.55) / 0.6) * Math.PI) * 0.25
+              : 0;
+          flameBurn = 0.95 + brakeBoost;
+        } else {
+          flameBurn = Math.max(0, 1 - smoothstep(5.55, 5.95, flightElapsed)) * 0.82;
+        }
+      }
 
-      const inDeparture = flyingNow && flightElapsed >= 0.55 && flightElapsed < 1.85;
-      const inWait = flyingNow && flightElapsed >= 1.85 && flightElapsed < 3.75;
-      const inReturn = flyingNow && flightElapsed >= 3.75 && flightElapsed < 5.25;
-      const isAirborne = inDeparture || inWait || inReturn;
+      const inDeparture = flyingNow && flightElapsed >= 0.55 && flightElapsed < 1.8;
+      const inWait = flyingNow && flightElapsed >= 1.8 && flightElapsed < 3.55;
+      const inReturn = flyingNow && flightElapsed >= 3.55 && flightElapsed < 5.25;
+      const inDescent = flyingNow && flightElapsed >= 5.25;
+      const isAirborne = inDeparture || inWait || inReturn || (inDescent && flightElapsed < 5.85);
 
       let flyOpacity = 1;
       if (inDeparture) {
-        flyOpacity = 1 - smoothstep(1.35, 1.8, flightElapsed);
+        flyOpacity = 1 - smoothstep(1.32, 1.76, flightElapsed);
       } else if (inWait) {
         flyOpacity = 0;
       } else if (inReturn) {
-        flyOpacity = smoothstep(3.75, 4.2, flightElapsed);
+        flyOpacity = smoothstep(3.55, 4.0, flightElapsed);
       }
 
       let flightYawTarget = FRONT_YAW;
       let flightPitchTarget = 0;
+      let thrusterTilt = 0.92; // +0.92 aims flames behind tail (+X)
+
       if (flyingNow) {
         if (flightElapsed < 0.55) {
-          // Turn toward left (-X world => yaw = 0.08) before take-off
-          const turnP = smoothstep(0.12, 0.52, flightElapsed);
+          // Turn left + tilt thrusters cleanly behind tail (+0.95)
+          const turnP = smoothstep(0.1, 0.52, flightElapsed);
           flightYawTarget = lerp(FRONT_YAW, 0.08, turnP);
-          flightPitchTarget = -0.14 * turnP;
+          flightPitchTarget = 0.14 * turnP;
+          thrusterTilt = 0.95;
         } else if (inDeparture) {
           flightYawTarget = 0.06;
-          flightPitchTarget = -0.22;
+          flightPitchTarget = 0.18; // Nose pitched forward-left as rear thrusters push
+          thrusterTilt = 0.98;
         } else if (inWait) {
           flightYawTarget = Math.PI - 0.06;
-          flightPitchTarget = -0.18;
+          flightPitchTarget = 0.14;
+          thrusterTilt = 0.95;
         } else if (inReturn) {
-          // Fly back in facing right (Math.PI), then turn forward toward viewer while braking
-          const brakeTurn = smoothstep(4.65, 5.25, flightElapsed);
-          flightYawTarget = lerp(Math.PI - 0.06, FRONT_YAW, brakeTurn);
-          flightPitchTarget = lerp(-0.18, 0.05, brakeTurn);
+          if (flightElapsed < 4.55) {
+            // Cruise back high from left facing right with thrusters behind tail
+            flightYawTarget = Math.PI - 0.06;
+            flightPitchTarget = 0.15;
+            thrusterTilt = 0.92;
+          } else {
+            // Stylish airborne retro-brake: flare nose UP (-pitch), swivel thrusters forward-down, turn forward
+            const brakeP = smoothstep(4.55, 5.15, flightElapsed);
+            const settleP = smoothstep(4.95, 5.25, flightElapsed);
+            flightYawTarget = lerp(Math.PI - 0.06, FRONT_YAW, brakeP);
+            flightPitchTarget = lerp(-0.34, -0.08, settleP) * Math.sin(brakeP * Math.PI * 0.85 + 0.25);
+            thrusterTilt = lerp(0.92, -0.52, smoothstep(4.55, 4.9, flightElapsed));
+            thrusterTilt = lerp(thrusterTilt, 0.0, settleP);
+          }
+        } else if (inDescent) {
+          // Vertical jet-hover descent: thrusters straight down (0.0) while lowering & deploying legs
+          const levelP = smoothstep(5.25, 5.75, flightElapsed);
+          flightYawTarget = FRONT_YAW;
+          flightPitchTarget = lerp(-0.08, 0, levelP);
+          thrusterTilt = 0.0;
         }
       }
 
       if (flyContainerRef.current && flyingNow) {
         const isWide = window.innerWidth >= 1024;
         const leftExitDist = isWide ? -860 : -360;
-        const liftY = isWide ? -105 : -75;
+        const cruiseHighY = isWide ? -128 : -88;
 
         let fx = 0;
         let fy = 0;
@@ -1010,21 +1046,28 @@ export function RoboDog3D() {
         if (flightElapsed < 0.55) {
           fy = smoothstep(0, 0.42, flightElapsed) * 8;
         } else if (inDeparture) {
-          const p = (flightElapsed - 0.55) / 1.3;
+          const p = (flightElapsed - 0.55) / 1.25;
           const accel = p * p;
           fx = leftExitDist * accel;
-          fy = liftY * smoothstep(0, 1, p);
+          fy = cruiseHighY * smoothstep(0, 1, p);
           fScale = 1 - accel * 0.14;
         } else if (inWait) {
           fx = leftExitDist;
-          fy = liftY;
+          fy = cruiseHighY;
           fScale = 0.86;
         } else if (inReturn) {
-          const u = (flightElapsed - 3.75) / 1.5;
-          const decel = 1 - Math.pow(1 - u, 3);
+          // Return horizontally & brake smoothly right ABOVE original spot at cruiseHighY
+          const u = (flightElapsed - 3.55) / 1.65;
+          const decel = 1 - Math.pow(1 - Math.min(1, u), 3);
           fx = leftExitDist * (1 - decel);
-          fy = liftY * (1 - decel);
+          fy = cruiseHighY;
           fScale = 0.86 + decel * 0.14;
+        } else if (inDescent) {
+          // Descend vertically from cruiseHighY down to 0
+          const d = smoothstep(5.25, 5.9, flightElapsed);
+          fx = 0;
+          fy = cruiseHighY * (1 - d);
+          fScale = 1;
         }
 
         flyContainerRef.current.style.transform = `translate3d(${fx.toFixed(1)}px, ${fy.toFixed(1)}px, 0) scale(${fScale.toFixed(3)})`;
@@ -1033,7 +1076,7 @@ export function RoboDog3D() {
       }
 
       // Slightly pull camera back during thruster burn so full flames stay framed cleanly
-      camera.position.z = 4.55 + thrusterDeploy * 0.65;
+      camera.position.z = 4.55 + thrusterDeploy * 0.72;
       camera.updateProjectionMatrix();
 
       const entrance = Math.min(1, t / 0.7);
@@ -1049,8 +1092,8 @@ export function RoboDog3D() {
       const hopPhase = inHop ? (cycle - 4.4) / 1.5 : 0;
       const hopY = inHop ? Math.abs(Math.sin(hopPhase * Math.PI * 2)) * 0.2 : 0;
       const landingBounce =
-        flyingNow && flightElapsed > 5.5
-          ? Math.sin(((flightElapsed - 5.5) / 0.5) * Math.PI) * 0.14
+        flyingNow && flightElapsed > 5.85
+          ? Math.sin(((flightElapsed - 5.85) / 0.45) * Math.PI) * 0.14
           : 0;
       const trotBob = flyingNow
         ? Math.sin(t * 24) * 0.03 * flameBurn
@@ -1149,6 +1192,7 @@ export function RoboDog3D() {
         const s = 0.001 + thrusterDeploy * 0.999;
         thr.group.scale.setScalar(s);
         thr.group.position.z = thr.sideSign * (0.32 + thrusterDeploy * 0.2);
+        thr.group.rotation.z = thrusterTilt;
         thr.flameOuter.scale.set(
           0.9 + flicker * 0.15,
           Math.max(0.01, flameBurn * (0.95 + flicker * 0.45)),
