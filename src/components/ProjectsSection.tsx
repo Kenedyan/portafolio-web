@@ -203,19 +203,19 @@ export function ProjectsSection() {
                   className="chapter-shade pointer-events-none absolute inset-0 z-20 bg-black opacity-0"
                 />
 
-                <div className="relative z-10 grid w-full gap-8 p-7 sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-12">
+                <div className="relative z-10 grid w-full grid-cols-1 gap-6 p-5 sm:gap-8 sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-12">
                   {/* Left narrative column */}
-                  <div className="space-y-5 lg:col-span-7">
-                    <div className="flex flex-wrap items-center gap-3">
+                  <div className="min-w-0 space-y-4 sm:space-y-5 lg:col-span-7">
+                    <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
                       <span
-                        className="font-mono text-xs font-bold tracking-widest"
+                        className="break-words font-mono text-[11px] font-bold tracking-wider sm:text-xs sm:tracking-widest"
                         style={{ color: theme.accent }}
                       >
                         /{num} · {project.category.toUpperCase()}
                       </span>
 
                       {project.liveBadge && (
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#9DBEBB]/30 bg-[#031926]/45 px-3 py-0.5 font-mono text-[11px] font-semibold text-[#F4E9CD]">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#9DBEBB]/30 bg-[#031926]/45 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#F4E9CD] sm:px-3 sm:text-[11px]">
                           <span
                             className={`h-1.5 w-1.5 rounded-full ${
                               project.statusVariant === "in-progress"
@@ -228,7 +228,7 @@ export function ProjectsSection() {
                       )}
                     </div>
 
-                    <h3 className="text-2xl font-black tracking-tight text-[#F4E9CD] sm:text-4xl">
+                    <h3 className="break-words text-xl font-black leading-tight tracking-tight text-[#F4E9CD] sm:text-4xl">
                       {project.title}
                     </h3>
 
@@ -287,19 +287,19 @@ export function ProjectsSection() {
                   </div>
 
                   {/* Right visual art panel (animated tilt on scroll) */}
-                  <div className="lg:col-span-5">
+                  <div className="min-w-0 lg:col-span-5">
                     {project.id === "laboratorios-soc-infra" ? (
-                      <div className="chapter-art">
+                      <div className="chapter-art min-w-0">
                         <TryHackMeCard compact />
                       </div>
                     ) : (
                       <div
                         style={{ backgroundColor: theme.panelBg }}
-                        className="chapter-art rounded-2xl border border-white/15 p-6 backdrop-blur-sm"
+                        className="chapter-art min-w-0 rounded-2xl border border-white/15 p-4 backdrop-blur-sm sm:p-6"
                       >
-                        <div className="mb-4 flex items-center justify-between">
-                          <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/20 bg-black/25 text-white">
-                            <Icon className="h-6 w-6" aria-hidden="true" />
+                        <div className="mb-4 flex items-center justify-between gap-2">
+                          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-black/25 text-white sm:h-12 sm:w-12">
+                            <Icon className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
                           </span>
                           <span className="font-mono text-xs text-white/60">
                             CAPÍTULO {num}
@@ -307,12 +307,12 @@ export function ProjectsSection() {
                         </div>
 
                         {project.demoUrl ? (
-                          <div className="mb-4 flex items-center gap-2 rounded-lg border border-[#9DBEBB]/20 bg-[#031926]/45 px-3 py-2 font-mono text-xs text-[#F4E9CD]">
+                          <div className="mb-4 flex min-w-0 items-center gap-2 rounded-lg border border-[#9DBEBB]/20 bg-[#031926]/45 px-3 py-2 font-mono text-xs text-[#F4E9CD]">
                             <Globe
                               className="h-3.5 w-3.5 shrink-0 text-[#77ACA2]"
                               aria-hidden="true"
                             />
-                            <span className="truncate">
+                            <span className="min-w-0 truncate">
                               {project.demoUrl.replace(/^https?:\/\//, "")}
                             </span>
                           </div>
@@ -369,7 +369,7 @@ export function ProjectsSection() {
             </p>
           </div>
 
-          <SpotlightGrid className="grid gap-5 md:grid-cols-3">
+          <SpotlightGrid className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {prototypeProjects.map((project, idx) => {
               const Icon = PROTOTYPE_ICONS[project.id] ?? Box;
               const num = String(flagshipChapters.length + idx + 1).padStart(
@@ -380,7 +380,9 @@ export function ProjectsSection() {
               return (
                 <article
                   key={project.id}
-                  className="spotlight-card group flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 hover:-translate-y-1 hover:shadow-xl"
+                  className={`spotlight-card group flex min-w-0 flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 hover:-translate-y-1 hover:shadow-xl ${
+                    idx === 2 ? "md:col-span-2 lg:col-span-1" : ""
+                  }`}
                 >
                   <div className="relative z-10 space-y-4">
                     <div className="flex items-center justify-between gap-2">

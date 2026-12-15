@@ -393,8 +393,8 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(70,129,137,0.34),rgba(3,25,38,0.94)_68%)]"
           />
 
-          <div className="cover-photo hero-image pointer-events-none absolute inset-0 flex items-center justify-center">
-            <div className="relative h-[78svh] w-full max-w-[540px] overflow-hidden opacity-90 sm:h-[84svh]">
+          <div className="cover-photo hero-image pointer-events-none absolute inset-0 flex items-start justify-center pt-16 lg:items-center lg:pt-0">
+            <div className="relative h-[50svh] w-full max-w-[540px] overflow-hidden opacity-90 sm:h-[58svh] lg:h-[84svh]">
               {portrait}
               <div
                 aria-hidden="true"
@@ -405,14 +405,14 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
 
           <div
             aria-hidden="true"
-            className="hero-scrim pointer-events-none absolute inset-0 bg-gradient-to-b from-[#031926]/55 via-transparent to-[#031926]/95"
+            className="hero-scrim pointer-events-none absolute inset-0 bg-gradient-to-b from-[#031926]/65 via-[#031926]/60 to-[#031926] lg:from-[#031926]/55 lg:via-transparent lg:to-[#031926]/95"
           />
         </div>
 
         {/* Viewfinder corner reticles */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-[5%] z-10 hidden border border-[#9DBEBB]/15 md:block"
+          className="pointer-events-none absolute inset-[3%] z-10 hidden border border-[#9DBEBB]/15 md:block xl:inset-[4.5%]"
         >
           <span className="absolute -left-1 -top-1 h-4 w-4 border-l-2 border-t-2 border-[#77ACA2]/60" />
           <span className="absolute -right-1 -top-1 h-4 w-4 border-r-2 border-t-2 border-[#77ACA2]/60" />
@@ -421,21 +421,21 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
         </div>
 
         {/* Giant editorial cover typography (CARLOS left / MORALES right) */}
-        <div className="cover-type pointer-events-none relative z-20 mx-auto flex w-full max-w-7xl items-start justify-between px-5 pt-20 sm:px-8 sm:pt-[4.75rem]">
+        <div className="cover-type pointer-events-none relative z-20 mx-auto flex w-full max-w-7xl items-start justify-between gap-3 px-4 pt-20 sm:px-8 sm:pt-[4.75rem]">
           <h1 className="sr-only">
             {PROFILE.name} — {PROFILE.title}
           </h1>
 
           <div
             aria-hidden="true"
-            className="hero-first overflow-hidden text-[clamp(2.3rem,5.5vw,5rem)] font-black uppercase leading-[0.88] tracking-[-0.04em] text-[#F4E9CD]"
+            className="hero-first overflow-hidden text-[clamp(1.85rem,6.4vw,3.4rem)] font-black uppercase leading-[0.88] tracking-[-0.04em] text-[#F4E9CD] sm:text-[clamp(2.3rem,5.5vw,5rem)]"
           >
             <span className="cover-word block">Carlos</span>
           </div>
 
           <div
             aria-hidden="true"
-            className="hero-last overflow-hidden text-right text-[clamp(2.3rem,5.5vw,5rem)] font-black uppercase leading-[0.88] tracking-[-0.04em] text-[#F4E9CD]/95"
+            className="hero-last overflow-hidden text-right text-[clamp(1.85rem,6.4vw,3.4rem)] font-black uppercase leading-[0.88] tracking-[-0.04em] text-[#F4E9CD]/95 sm:text-[clamp(2.3rem,5.5vw,5rem)]"
           >
             <span className="cover-word block">Morales</span>
           </div>
@@ -564,22 +564,22 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
         </div>
 
         {/* Bottom hero lead + CTAs + exposure bar */}
-        <div className="hero-lead relative z-30 mx-auto w-full max-w-7xl px-5 pb-10 sm:px-8 sm:pb-12">
+        <div className="hero-lead relative z-30 mx-auto w-full max-w-7xl px-4 pb-8 sm:px-8 sm:pb-10 lg:px-10 lg:pb-12">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div className="hero-fade max-w-[39rem] space-y-2">
+            <div className="hero-fade w-full max-w-2xl space-y-2.5 rounded-2xl border border-[#77ACA2]/25 bg-[#031926]/85 p-4 shadow-xl backdrop-blur-md lg:max-w-[33rem] lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none xl:max-w-[39rem]">
               <p className="text-sm font-semibold text-[#F4E9CD] sm:text-base">
                 {PROFILE.title} ·{" "}
                 <span className="text-[#77ACA2]">{PROFILE.location}</span>
               </p>
 
-              <p className="text-justify text-sm leading-relaxed text-[#9DBEBB]">
+              <p className="text-left text-sm leading-relaxed text-[#9DBEBB] sm:text-justify">
                 {PROFILE.summary}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1.5">
+              <div className="flex flex-wrap items-center gap-2.5 pt-1.5 sm:gap-3">
                 <a
                   href="#proyectos"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#F4E9CD] px-5 py-2.5 text-sm font-semibold text-[#031926] transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:bg-white"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#F4E9CD] px-4 py-2 text-xs font-semibold text-[#031926] transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:bg-white sm:px-5 sm:py-2.5 sm:text-sm"
                 >
                   <span>Ver proyectos</span>
                   <ArrowDown className="h-4 w-4" aria-hidden="true" />
@@ -588,7 +588,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
                 <a
                   href={PROFILE.cvUrl}
                   download="CV_Carlos_David_Morales_Bautista.pdf"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#77ACA2]/45 bg-[#031926]/65 px-5 py-2.5 text-sm font-semibold text-[#F4E9CD] backdrop-blur-sm transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:border-[#F4E9CD] hover:text-[#77ACA2]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#77ACA2]/45 bg-[#031926]/85 px-4 py-2 text-xs font-semibold text-[#F4E9CD] backdrop-blur-sm transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:border-[#F4E9CD] hover:text-[#77ACA2] sm:px-5 sm:py-2.5 sm:text-sm"
                 >
                   <span>Currículum</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -596,7 +596,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
 
                 <a
                   href="#proyecto-laboratorios-soc"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#468189]/60 bg-[#468189]/25 px-4 py-2.5 font-mono text-xs font-semibold text-[#9DBEBB] backdrop-blur-sm transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:bg-[#468189]/40 hover:text-[#F4E9CD]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#468189]/70 bg-[#062436]/95 px-3.5 py-2 font-mono text-xs font-semibold text-[#9DBEBB] backdrop-blur-sm transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:bg-[#468189]/40 hover:text-[#F4E9CD] lg:bg-[#468189]/25 lg:px-4 lg:py-2.5"
                 >
                   <Shield className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>SOC Level 1 (En curso)</span>
@@ -654,7 +654,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
               </div>
             </div>
 
-            <div className="hero-fade flex flex-col items-start gap-2.5 lg:items-end">
+            <div className="hero-fade flex w-full flex-col items-center gap-2.5 lg:w-auto lg:items-end">
               {/* Interactive 3D Robo-Dog with crackling brain-dome rays & pop-up dialogue */}
               <RoboDog3D />
 

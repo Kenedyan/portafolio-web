@@ -930,7 +930,7 @@ export function RoboDog3D() {
 
   return (
     <div
-      className="relative flex flex-col items-start lg:items-end"
+      className="relative flex w-fit flex-col items-center lg:items-end"
       onMouseEnter={() => {
         isHoveredRef.current = true;
         setShowBubble(true);
@@ -944,7 +944,7 @@ export function RoboDog3D() {
         href="#sobre-mi"
         aria-live="polite"
         aria-label="Sigue bajando para explorar más del portafolio"
-        className={`absolute left-[84%] top-2 z-40 flex items-center gap-1.5 whitespace-nowrap rounded-2xl border border-[#77ACA2] bg-[#F4E9CD] px-3.5 py-2 font-mono text-xs font-extrabold tracking-tight text-[#031926] shadow-[0_10px_28px_rgba(3,25,38,0.65)] transition-all duration-300 ease-expo lg:left-auto lg:right-[84%] ${
+        className={`absolute left-1/2 -top-7 z-40 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-2xl border border-[#77ACA2] bg-[#F4E9CD] px-3 py-1.5 font-mono text-[11px] font-extrabold tracking-tight text-[#031926] shadow-[0_10px_28px_rgba(3,25,38,0.65)] transition-all duration-300 ease-expo sm:px-3.5 sm:py-2 sm:text-xs lg:left-auto lg:right-[82%] lg:top-2 lg:translate-x-0 ${
           showBubble
             ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
             : "pointer-events-none translate-y-2 scale-75 opacity-0"
@@ -957,7 +957,7 @@ export function RoboDog3D() {
         />
         <span
           aria-hidden="true"
-          className="absolute -left-1.5 top-1/2 h-3 w-3 -translate-y-1/2 rotate-45 border-b border-l border-[#77ACA2] bg-[#F4E9CD] lg:left-auto lg:-right-1.5 lg:border-b-0 lg:border-l-0 lg:border-r lg:border-t"
+          className="absolute -bottom-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-b border-r border-[#77ACA2] bg-[#F4E9CD] lg:bottom-auto lg:left-auto lg:-right-1.5 lg:top-1/2 lg:-translate-x-0 lg:-translate-y-1/2 lg:border-b-0 lg:border-t"
         />
       </a>
 

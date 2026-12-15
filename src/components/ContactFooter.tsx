@@ -41,9 +41,9 @@ export function ContactFooter() {
     <footer id="contacto" className="bg-[var(--bg-page)] pb-12 pt-20 sm:pt-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
-          <div className="relative overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-8 shadow-xl sm:p-12">
-            <div className="relative grid items-center gap-10 lg:grid-cols-12">
-              <div className="space-y-4 lg:col-span-6">
+          <div className="relative overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-xl sm:p-10 lg:p-12">
+            <div className="relative grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+              <div className="min-w-0 space-y-4 lg:col-span-5">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-card-muted)] px-3 py-1 font-mono text-xs font-semibold text-[var(--text-secondary)]">
                     <MapPin
@@ -73,17 +73,17 @@ export function ContactFooter() {
                 </p>
               </div>
 
-              <div className="space-y-3.5 lg:col-span-6">
+              <div className="min-w-0 space-y-3.5 lg:col-span-7">
                 {/* Interactive Email Card */}
-                <div className="flex flex-col gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-muted)] p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-muted)] p-3.5 sm:flex-row sm:items-center sm:justify-between sm:p-4">
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    className="flex min-w-0 items-center gap-3 text-sm font-medium text-[var(--text-primary)] transition-colors hover:text-[var(--accent-warm)]"
+                    className="flex min-w-0 flex-1 items-center gap-3 text-sm font-medium text-[var(--text-primary)] transition-colors hover:text-[var(--accent-warm)]"
                   >
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)]">
                       <Mail className="h-4 w-4" aria-hidden="true" />
                     </span>
-                    <span className="truncate font-mono text-xs sm:text-sm">
+                    <span className="min-w-0 truncate font-mono text-[11px] sm:text-xs xl:text-sm">
                       {PROFILE.email}
                     </span>
                   </a>
@@ -213,7 +213,7 @@ export function ContactFooter() {
               </a>
             ))}
             <span
-              className="hidden h-3 w-px bg-[var(--border-subtle)] sm:inline-block"
+              className="hidden h-3 w-px bg-[var(--border-subtle)] xl:inline-block"
               aria-hidden="true"
             />
             <div className="flex flex-wrap items-center justify-center gap-2">
