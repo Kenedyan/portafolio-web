@@ -102,9 +102,12 @@ function createRivetedPlateTexture(
 
 export function RoboDog3D() {
   const mountRef = useRef<HTMLDivElement | null>(null);
+  const flyContainerRef = useRef<HTMLDivElement | null>(null);
   const pointerTarget = useRef({ x: 0, y: 0 });
   const isHoveredRef = useRef(false);
+  const flightStartRef = useRef<number | null>(null);
   const [showBubble, setShowBubble] = useState(false);
+  const [isFlying, setIsFlying] = useState(false);
   const [webglReady, setWebglReady] = useState(true);
 
   // Periodic sudden pop-up comic dialogue bubble ("¡Sigue bajando!")
@@ -179,6 +182,10 @@ export function RoboDog3D() {
     const brainGlow = new THREE.PointLight(0x9b7cff, 2.2, 4.0);
     brainGlow.position.set(0, 0.95, 0.95);
     scene.add(brainGlow);
+
+    const jetGlow = new THREE.PointLight(0xff8c24, 0, 5.2);
+    jetGlow.position.set(0.45, -0.55, 0);
+    scene.add(jetGlow);
 
     const disposables: Array<{ dispose: () => void }> = [];
     const track = <T extends { dispose: () => void }>(item: T): T => {
@@ -403,6 +410,86 @@ export function RoboDog3D() {
 
       bodyGroup.add(legPivot);
       legPivots.push(legPivot);
+    }
+
+    // 4b. Deployable Twin-Side Jet Thrusters + Multi-Layer Rocket Flames (cartoon blast-off!)
+    interface ThrusterSpec {
+      group: THREE.Group;
+      baseX: number;
+      sideSign: number;
+      flameOuter: THREE.Mesh;
+      flameInner: THREE.Mesh;
+    }
+    const thrusters: ThrusterSpec[] = [];
+    const podBarrelGeo = track(new THREE.CylinderGeometry(0.105, 0.125, 0.24, 16));
+    const podNozzleGeo = track(new THREE.CylinderGeometry(0.085, 0.135, 0.14, 16));
+    const flameOuterGeo = track(new THREE.ConeGeometry(0.115, 0.58, 14));
+    flameOuterGeo.rotateX(Math.PI);
+    flameOuterGeo.translate(0, -0.29, 0);
+    const flameInnerGeo = track(new THREE.ConeGeometry(0.062, 0.38, 12));
+    flameInnerGeo.rotateX(Math.PI);
+    flameInnerGeo.translate(0, -0.19, 0);
+
+    const flameOuterMat = track(
+      new THREE.MeshBasicMaterial({
+        color: 0xff8c1a,
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+      })
+    );
+    const flameInnerMat = track(
+      new THREE.MeshBasicMaterial({
+        color: 0x9bf8ff,
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+      })
+    );
+
+    const thrusterCoords: Array<[number, number]> = [
+      [0.16, 1],
+      [0.16, -1],
+      [0.9, 1],
+      [0.9, -1],
+    ];
+    for (const [tx, sideSign] of thrusterCoords) {
+      const tGroup = new THREE.Group();
+      tGroup.position.set(tx, -0.22, sideSign * 0.34);
+      tGroup.rotation.z = -0.34;
+      tGroup.rotation.x = sideSign * 0.16;
+      tGroup.scale.setScalar(0.001);
+
+      const podBarrel = new THREE.Mesh(podBarrelGeo, steelMat);
+      tGroup.add(podBarrel);
+
+      const podCollar = new THREE.Mesh(
+        track(new THREE.CylinderGeometry(0.118, 0.118, 0.045, 16)),
+        brassMat
+      );
+      podCollar.position.y = 0.04;
+      tGroup.add(podCollar);
+
+      const nozzle = new THREE.Mesh(podNozzleGeo, darkInteriorMat);
+      nozzle.position.y = -0.15;
+      tGroup.add(nozzle);
+
+      const flameOuter = new THREE.Mesh(flameOuterGeo, flameOuterMat);
+      flameOuter.position.y = -0.2;
+      tGroup.add(flameOuter);
+
+      const flameInner = new THREE.Mesh(flameInnerGeo, flameInnerMat);
+      flameInner.position.y = -0.19;
+      tGroup.add(flameInner);
+
+      bodyGroup.add(tGroup);
+      thrusters.push({
+        group: tGroup,
+        baseX: tx,
+        sideSign,
+        flameOuter,
+        flameInner,
+      });
     }
 
     // 5. OVERSIZED GODDARD HEAD GROUP (facing -X)
@@ -795,6 +882,12 @@ export function RoboDog3D() {
     let lastLightningTick = -1;
     const startTime = performance.now();
 
+    const FLIGHT_DURATION = 4.4;
+    const smoothstep = (edge0: number, edge1: number, x: number) => {
+      const clamped = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+      return clamped * clamped * (3 - 2 * clamped);
+    };
+
     const animate = (now: number) => {
       const t = (now - startTime) / 1000;
 
@@ -803,6 +896,69 @@ export function RoboDog3D() {
         renderer.render(scene, camera);
         return;
       }
+
+      // Track double-click rocket flight state (0..FLIGHT_DURATION seconds)
+      let flightElapsed = -1;
+      if (flightStartRef.current !== null) {
+        flightElapsed = (now - flightStartRef.current) / 1000;
+        if (flightElapsed >= FLIGHT_DURATION) {
+          flightStartRef.current = null;
+          flightElapsed = -1;
+          setIsFlying(false);
+          if (flyContainerRef.current) {
+            flyContainerRef.current.style.transform = "";
+          }
+        }
+      }
+
+      const flyingNow = flightElapsed >= 0;
+      const retract = flyingNow
+        ? flightElapsed < 0.55
+          ? smoothstep(0.0, 0.48, flightElapsed)
+          : flightElapsed < 3.45
+            ? 1
+            : 1 - smoothstep(3.45, 4.05, flightElapsed)
+        : 0;
+
+      const thrusterDeploy = flyingNow
+        ? flightElapsed < 0.65
+          ? smoothstep(0.18, 0.58, flightElapsed)
+          : flightElapsed < 3.35
+            ? 1
+            : 1 - smoothstep(3.35, 3.85, flightElapsed)
+        : 0;
+
+      const flameBurn = flyingNow
+        ? flightElapsed < 0.5
+          ? smoothstep(0.32, 0.55, flightElapsed) * 0.6
+          : flightElapsed < 3.15
+            ? 1
+            : Math.max(0, 1 - smoothstep(3.15, 3.6, flightElapsed))
+        : 0;
+
+      const flightU = flyingNow
+        ? Math.max(0, Math.min(1, (flightElapsed - 0.55) / 2.65))
+        : 0;
+      const airborneArc = flyingNow && flightElapsed >= 0.55 && flightElapsed <= 3.2
+        ? Math.sin(flightU * Math.PI)
+        : 0;
+
+      if (flyContainerRef.current && flyingNow) {
+        const isWide = window.innerWidth >= 1024;
+        const fx = isWide
+          ? -Math.sin(flightU * Math.PI) * 260 + Math.sin(flightU * Math.PI * 2) * 55
+          : Math.sin(flightU * Math.PI * 2) * 70;
+        const fy = isWide
+          ? -Math.sin(flightU * Math.PI) * 270 - Math.sin(flightU * Math.PI * 2) * 28
+          : -Math.sin(flightU * Math.PI) * 195;
+        const squatY = flightElapsed < 0.55 ? smoothstep(0, 0.45, flightElapsed) * 10 : 0;
+        const fScale = 1 + airborneArc * 0.16;
+        flyContainerRef.current.style.transform = `translate3d(${fx.toFixed(1)}px, ${(fy + squatY).toFixed(1)}px, 0) scale(${fScale.toFixed(3)})`;
+      }
+
+      // Slightly pull camera back during thruster burn so full flames stay framed cleanly
+      camera.position.z = 4.55 + thrusterDeploy * 0.65;
+      camera.updateProjectionMatrix();
 
       const entrance = Math.min(1, t / 0.7);
       const spring = 1 - Math.pow(1 - entrance, 3);
@@ -813,37 +969,51 @@ export function RoboDog3D() {
       smoothPointer.y += (pointerTarget.current.y - smoothPointer.y) * 0.18;
 
       const cycle = t % 7.5;
-      const inHop = cycle >= 4.4 && cycle < 5.9;
+      const inHop = !flyingNow && cycle >= 4.4 && cycle < 5.9;
       const hopPhase = inHop ? (cycle - 4.4) / 1.5 : 0;
       const hopY = inHop ? Math.abs(Math.sin(hopPhase * Math.PI * 2)) * 0.2 : 0;
-      const trotBob = Math.abs(Math.sin(t * 4.0)) * 0.035;
-      const excitement = inHop ? 1 : isHoveredRef.current ? 0.7 : 0.18;
+      const landingBounce =
+        flyingNow && flightElapsed > 3.85
+          ? Math.sin(((flightElapsed - 3.85) / 0.55) * Math.PI) * 0.14
+          : 0;
+      const trotBob = flyingNow
+        ? Math.sin(t * 24) * 0.03 * flameBurn
+        : Math.abs(Math.sin(t * 4.0)) * 0.035;
+      const excitement = flyingNow ? 1 : inHop ? 1 : isHoveredRef.current ? 0.7 : 0.18;
 
-      bodyGroup.position.y = hopY + trotBob;
-      shadowMesh.scale.setScalar(1 - hopY * 0.85);
-      shadowMat.opacity = 0.46 - hopY * 0.65;
+      bodyGroup.position.y = hopY + trotBob + landingBounce + airborneArc * 0.18;
+      const shadowVisibility = Math.max(0.08, 1 - hopY * 0.85 - airborneArc * 0.88);
+      shadowMesh.scale.setScalar(shadowVisibility);
+      shadowMat.opacity = Math.max(0.04, (0.46 - hopY * 0.65) * (1 - airborneArc * 0.9));
 
-      // Cheeky body sway while facing front + natural turn toward cursor
-      const inWiggle = cycle >= 6.0 && cycle < 7.2;
+      // Cheeky body sway while facing front + banking turn while flying
+      const inWiggle = !flyingNow && cycle >= 6.0 && cycle < 7.2;
       const wiggleOsc = inWiggle
         ? Math.sin(((cycle - 6.0) / 1.2) * Math.PI * 4) * 0.09
         : 0;
+      const flightYaw = flyingNow ? Math.sin(flightU * Math.PI * 2) * 0.65 : 0;
+      const flightPitch = flyingNow
+        ? Math.cos(flightU * Math.PI) * -0.45 * airborneArc - thrusterDeploy * 0.14
+        : 0;
+      const flightRoll = flyingNow ? Math.sin(flightU * Math.PI * 2) * 0.32 : 0;
+
       dogRoot.rotation.y =
         FRONT_YAW +
         wiggleOsc +
-        smoothPointer.x * 0.22 +
-        Math.sin(t * 1.1) * 0.025;
-      bodyGroup.rotation.x = Math.sin(t * 3.1) * 0.04 + wiggleOsc * 0.16;
+        flightYaw +
+        (flyingNow ? 0 : smoothPointer.x * 0.22 + Math.sin(t * 1.1) * 0.025);
+      bodyGroup.rotation.x = Math.sin(t * 3.1) * 0.04 + wiggleOsc * 0.16 + flightRoll;
+      bodyGroup.rotation.z = flightPitch;
 
       // Curious puppy head tilt + accurate 2D gaze tracking (+rot.y = right, +rot.z = pitch down)
-      const inTilt = cycle >= 2.2 && cycle < 3.8;
+      const inTilt = !flyingNow && cycle >= 2.2 && cycle < 3.8;
       const tiltRoll = inTilt
         ? Math.sin(((cycle - 2.2) / 1.6) * Math.PI) * 0.2
         : Math.sin(t * 1.7) * 0.035;
       headGroup.rotation.x = tiltRoll;
-      headGroup.rotation.y = smoothPointer.x * 0.44;
+      headGroup.rotation.y = flyingNow ? flightYaw * 0.35 : smoothPointer.x * 0.44;
       headGroup.rotation.z =
-        smoothPointer.y * 0.34 +
+        (flyingNow ? -0.22 * airborneArc : smoothPointer.y * 0.34) +
         (inHop ? Math.sin(hopPhase * Math.PI * 2) * 0.09 : 0);
 
       // Eyes track cursor smoothly inside their red bezels
@@ -853,10 +1023,12 @@ export function RoboDog3D() {
         eye.rotation.z = 0.08 + smoothPointer.y * 0.18;
       }
 
-      // Mouth stays neatly CLOSED most of the time (~80%), opening only occasionally during happy hop/bark
-      const jawOpen = inHop
-        ? Math.abs(Math.sin(hopPhase * Math.PI * 3)) * 0.38
-        : 0.015;
+      // Mouth stays neatly CLOSED most of the time (~80%), opens excitedly on bark/blast-off
+      const jawOpen = flyingNow
+        ? 0.24 + Math.abs(Math.sin(t * 14)) * 0.16 * airborneArc
+        : inHop
+          ? Math.abs(Math.sin(hopPhase * Math.PI * 3)) * 0.38
+          : 0.015;
       jawPivot.rotation.z = jawOpen;
 
       // Tongue extends briefly only when mouth opens clearly, otherwise tucked safely inside
@@ -868,23 +1040,53 @@ export function RoboDog3D() {
       );
       tongueGroup.rotation.z = tongueOut > 0.1 ? Math.sin(t * 9) * 0.08 : 0;
 
-      // Flapping curved steel ears
-      earSockets[0].rotation.z = Math.sin(t * 6.8) * 0.15 + (inHop ? 0.2 : 0);
-      earSockets[1].rotation.z = Math.cos(t * 6.8) * 0.15 + (inHop ? -0.16 : 0);
+      // Flapping curved steel ears (stream back during rocket flight!)
+      earSockets[0].rotation.z = flyingNow
+        ? 0.38 + Math.sin(t * 22) * 0.14
+        : Math.sin(t * 6.8) * 0.15 + (inHop ? 0.2 : 0);
+      earSockets[1].rotation.z = flyingNow
+        ? 0.38 + Math.cos(t * 22) * 0.14
+        : Math.cos(t * 6.8) * 0.15 + (inHop ? -0.16 : 0);
 
-      // Shark-fin tail wagging side-to-side
-      const wagSpeed = isHoveredRef.current || inHop ? 15 : 9;
+      // Shark-fin tail wagging fast like a rudder/propeller in flight
+      const wagSpeed = flyingNow ? 26 : isHoveredRef.current || inHop ? 15 : 9;
       tailPivot.rotation.x = Math.sin(t * wagSpeed) * 0.38;
 
       // Antenna bobbing slightly
-      antennaGroup.rotation.z = Math.sin(t * 10) * 0.055;
+      antennaGroup.rotation.z = Math.sin(t * (flyingNow ? 20 : 10)) * 0.055;
 
-      // Stepping purple accordion legs
+      // Retracting / telescoping purple accordion legs ("mete sus patitas")
       for (let i = 0; i < legPivots.length; i++) {
         const phase = i === 0 || i === 3 ? t * 4.0 : t * 4.0 + Math.PI;
-        legPivots[i].rotation.z = inHop
+        const walkSwing = inHop
           ? 0.3 * Math.sin(hopPhase * Math.PI * 2)
           : Math.sin(phase) * 0.13;
+        const tuckSwing = i < 2 ? -0.62 : 0.62;
+        legPivots[i].position.y = -0.3 + retract * 0.24;
+        legPivots[i].scale.y = 1 - retract * 0.84;
+        legPivots[i].rotation.z = walkSwing * (1 - retract) + tuckSwing * retract;
+      }
+
+      // Deploy thrusters & roar animated rocket flames ("le salen propulsores")
+      const flicker = 0.82 + Math.sin(t * 58) * 0.18;
+      flameOuterMat.opacity = flameBurn * (0.72 + Math.sin(t * 42) * 0.18);
+      flameInnerMat.opacity = flameBurn * (0.85 + Math.cos(t * 52) * 0.15);
+      jetGlow.intensity = flameBurn * (3.6 + flicker * 1.4);
+
+      for (const thr of thrusters) {
+        const s = 0.001 + thrusterDeploy * 0.999;
+        thr.group.scale.setScalar(s);
+        thr.group.position.z = thr.sideSign * (0.32 + thrusterDeploy * 0.2);
+        thr.flameOuter.scale.set(
+          0.9 + flicker * 0.15,
+          Math.max(0.01, flameBurn * (0.95 + flicker * 0.45)),
+          0.9 + flicker * 0.15
+        );
+        thr.flameInner.scale.set(
+          0.9 + flicker * 0.12,
+          Math.max(0.01, flameBurn * (0.9 + flicker * 0.4)),
+          0.9 + flicker * 0.12
+        );
       }
 
       // Playful blink
@@ -928,6 +1130,13 @@ export function RoboDog3D() {
     };
   }, []);
 
+  const triggerRocketFlight = () => {
+    if (flightStartRef.current !== null) return;
+    flightStartRef.current = performance.now();
+    setIsFlying(true);
+    setShowBubble(false);
+  };
+
   return (
     <div
       className="relative flex w-fit flex-col items-center lg:items-end"
@@ -945,7 +1154,7 @@ export function RoboDog3D() {
         aria-live="polite"
         aria-label="Sigue bajando para explorar más del portafolio"
         className={`absolute left-1/2 -top-7 z-40 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-2xl border border-[#77ACA2] bg-[#F4E9CD] px-3 py-1.5 font-mono text-[11px] font-extrabold tracking-tight text-[#031926] shadow-[0_10px_28px_rgba(3,25,38,0.65)] transition-all duration-300 ease-expo sm:px-3.5 sm:py-2 sm:text-xs lg:left-auto lg:right-[82%] lg:top-2 lg:translate-x-0 ${
-          showBubble
+          showBubble && !isFlying
             ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
             : "pointer-events-none translate-y-2 scale-75 opacity-0"
         }`}
@@ -961,26 +1170,36 @@ export function RoboDog3D() {
         />
       </a>
 
-      {/* Interactive 3D Goddard Robo-Dog Canvas (no bottom scroll pill) */}
-      <a
-        href="#sobre-mi"
-        aria-label="Goddard 3D - Haz clic para bajar a explorar más del portafolio"
-        className="group flex flex-col items-center focus:outline-none"
+      {/* Interactive 3D Goddard Robo-Dog (Double-click triggers jetpack flight!) */}
+      <div
+        ref={flyContainerRef}
+        className={`relative will-change-transform ${isFlying ? "z-50" : "z-10"}`}
       >
-        <div className="relative h-32 w-40 transition-transform duration-300 ease-expo group-hover:scale-105 lg:h-40 lg:w-48 xl:h-44 xl:w-52">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-4 rounded-full bg-[radial-gradient(circle,rgba(119,172,162,0.2),rgba(70,129,137,0.08)_55%,transparent_75%)] blur-md"
-          />
-          {webglReady ? (
-            <div ref={mountRef} className="relative h-full w-full" />
-          ) : (
-            <div className="flex h-full w-full items-center justify-center font-mono text-xs text-[#77ACA2]">
-              3D
-            </div>
-          )}
-        </div>
-      </a>
+        <button
+          type="button"
+          onClick={() => setShowBubble(true)}
+          onDoubleClick={triggerRocketFlight}
+          data-goddard-trigger="true"
+          data-flying={isFlying ? "true" : "false"}
+          title="Doble clic para despegar con propulsores"
+          aria-label="Goddard 3D: doble clic para activar propulsores y volar"
+          className="group flex cursor-pointer flex-col items-center focus:outline-none"
+        >
+          <div className="relative h-32 w-40 transition-transform duration-300 ease-expo group-hover:scale-105 lg:h-40 lg:w-48 xl:h-44 xl:w-52">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-4 rounded-full bg-[radial-gradient(circle,rgba(119,172,162,0.2),rgba(70,129,137,0.08)_55%,transparent_75%)] blur-md"
+            />
+            {webglReady ? (
+              <div ref={mountRef} className="relative h-full w-full" />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center font-mono text-xs text-[#77ACA2]">
+                3D
+              </div>
+            )}
+          </div>
+        </button>
+      </div>
     </div>
   );
 }

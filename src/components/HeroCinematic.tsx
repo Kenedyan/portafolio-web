@@ -654,7 +654,7 @@ export function HeroCinematic({ portrait }: HeroCinematicProps) {
               </div>
             </div>
 
-            <div className="hero-fade flex w-full flex-col items-center gap-2.5 lg:w-auto lg:items-end">
+            <div className="hero-fade relative z-40 flex w-full flex-col items-center gap-2.5 lg:w-auto lg:items-end">
               {/* Interactive 3D Robo-Dog with crackling brain-dome rays & pop-up dialogue */}
               <RoboDog3D />
 
