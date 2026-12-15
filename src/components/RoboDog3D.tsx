@@ -183,7 +183,7 @@ export function RoboDog3D() {
     brainGlow.position.set(0, 0.95, 0.95);
     scene.add(brainGlow);
 
-    const jetGlow = new THREE.PointLight(0xff8c24, 0, 5.2);
+    const jetGlow = new THREE.PointLight(0x2b95ff, 0, 5.2);
     jetGlow.position.set(0.45, -0.55, 0);
     scene.add(jetGlow);
 
@@ -412,7 +412,7 @@ export function RoboDog3D() {
       legPivots.push(legPivot);
     }
 
-    // 4b. Deployable Twin-Side Jet Thrusters + Multi-Layer Rocket Flames (cartoon blast-off!)
+    // 4b. Deployable Twin-Side Blue & Red Jet Thrusters + Blue/Red Rocket Flames
     interface ThrusterSpec {
       group: THREE.Group;
       baseX: number;
@@ -423,16 +423,35 @@ export function RoboDog3D() {
     const thrusters: ThrusterSpec[] = [];
     const podBarrelGeo = track(new THREE.CylinderGeometry(0.105, 0.125, 0.24, 16));
     const podNozzleGeo = track(new THREE.CylinderGeometry(0.085, 0.135, 0.14, 16));
-    const flameOuterGeo = track(new THREE.ConeGeometry(0.115, 0.58, 14));
+    const flameOuterGeo = track(new THREE.ConeGeometry(0.115, 0.62, 14));
     flameOuterGeo.rotateX(Math.PI);
-    flameOuterGeo.translate(0, -0.29, 0);
-    const flameInnerGeo = track(new THREE.ConeGeometry(0.062, 0.38, 12));
+    flameOuterGeo.translate(0, -0.31, 0);
+    const flameInnerGeo = track(new THREE.ConeGeometry(0.065, 0.42, 12));
     flameInnerGeo.rotateX(Math.PI);
-    flameInnerGeo.translate(0, -0.19, 0);
+    flameInnerGeo.translate(0, -0.21, 0);
+
+    const thrusterBlueMat = track(
+      new THREE.MeshStandardMaterial({
+        color: 0x1d70ff,
+        metalness: 0.68,
+        roughness: 0.24,
+        emissive: 0x0b3599,
+        emissiveIntensity: 0.35,
+      })
+    );
+    const thrusterRedMat = track(
+      new THREE.MeshStandardMaterial({
+        color: 0xef233c,
+        metalness: 0.55,
+        roughness: 0.28,
+        emissive: 0x6f0b19,
+        emissiveIntensity: 0.35,
+      })
+    );
 
     const flameOuterMat = track(
       new THREE.MeshBasicMaterial({
-        color: 0xff8c1a,
+        color: 0xff2244,
         transparent: true,
         opacity: 0,
         depthWrite: false,
@@ -440,7 +459,7 @@ export function RoboDog3D() {
     );
     const flameInnerMat = track(
       new THREE.MeshBasicMaterial({
-        color: 0x9bf8ff,
+        color: 0x1de2ff,
         transparent: true,
         opacity: 0,
         depthWrite: false,
@@ -455,22 +474,22 @@ export function RoboDog3D() {
     ];
     for (const [tx, sideSign] of thrusterCoords) {
       const tGroup = new THREE.Group();
-      tGroup.position.set(tx, -0.22, sideSign * 0.34);
-      tGroup.rotation.z = -0.34;
-      tGroup.rotation.x = sideSign * 0.16;
+      tGroup.position.set(tx, -0.2, sideSign * 0.34);
+      tGroup.rotation.z = -0.68;
+      tGroup.rotation.x = sideSign * 0.12;
       tGroup.scale.setScalar(0.001);
 
-      const podBarrel = new THREE.Mesh(podBarrelGeo, steelMat);
+      const podBarrel = new THREE.Mesh(podBarrelGeo, thrusterBlueMat);
       tGroup.add(podBarrel);
 
       const podCollar = new THREE.Mesh(
         track(new THREE.CylinderGeometry(0.118, 0.118, 0.045, 16)),
-        brassMat
+        thrusterRedMat
       );
       podCollar.position.y = 0.04;
       tGroup.add(podCollar);
 
-      const nozzle = new THREE.Mesh(podNozzleGeo, darkInteriorMat);
+      const nozzle = new THREE.Mesh(podNozzleGeo, thrusterRedMat);
       nozzle.position.y = -0.15;
       tGroup.add(nozzle);
 
@@ -882,11 +901,12 @@ export function RoboDog3D() {
     let lastLightningTick = -1;
     const startTime = performance.now();
 
-    const FLIGHT_DURATION = 4.4;
+    const FLIGHT_DURATION = 6.0;
     const smoothstep = (edge0: number, edge1: number, x: number) => {
       const clamped = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
       return clamped * clamped * (3 - 2 * clamped);
     };
+    const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
 
     const animate = (now: number) => {
       const t = (now - startTime) / 1000;
@@ -897,7 +917,7 @@ export function RoboDog3D() {
         return;
       }
 
-      // Track double-click rocket flight state (0..FLIGHT_DURATION seconds)
+      // 5-stage rocket flight: tuck legs -> fly left & vanish -> pause away -> return from left -> land & drop legs
       let flightElapsed = -1;
       if (flightStartRef.current !== null) {
         flightElapsed = (now - flightStartRef.current) / 1000;
@@ -907,6 +927,8 @@ export function RoboDog3D() {
           setIsFlying(false);
           if (flyContainerRef.current) {
             flyContainerRef.current.style.transform = "";
+            flyContainerRef.current.style.opacity = "";
+            flyContainerRef.current.style.pointerEvents = "";
           }
         }
       }
@@ -914,46 +936,100 @@ export function RoboDog3D() {
       const flyingNow = flightElapsed >= 0;
       const retract = flyingNow
         ? flightElapsed < 0.55
-          ? smoothstep(0.0, 0.48, flightElapsed)
-          : flightElapsed < 3.45
+          ? smoothstep(0.0, 0.45, flightElapsed)
+          : flightElapsed < 5.25
             ? 1
-            : 1 - smoothstep(3.45, 4.05, flightElapsed)
+            : 1 - smoothstep(5.25, 5.75, flightElapsed)
         : 0;
 
       const thrusterDeploy = flyingNow
         ? flightElapsed < 0.65
-          ? smoothstep(0.18, 0.58, flightElapsed)
-          : flightElapsed < 3.35
+          ? smoothstep(0.15, 0.52, flightElapsed)
+          : flightElapsed < 5.2
             ? 1
-            : 1 - smoothstep(3.35, 3.85, flightElapsed)
+            : 1 - smoothstep(5.2, 5.65, flightElapsed)
         : 0;
 
       const flameBurn = flyingNow
-        ? flightElapsed < 0.5
-          ? smoothstep(0.32, 0.55, flightElapsed) * 0.6
-          : flightElapsed < 3.15
+        ? flightElapsed < 0.55
+          ? smoothstep(0.32, 0.55, flightElapsed) * 0.75
+          : flightElapsed < 1.85
             ? 1
-            : Math.max(0, 1 - smoothstep(3.15, 3.6, flightElapsed))
+            : flightElapsed < 3.75
+              ? 0
+              : flightElapsed < 5.15
+                ? 1
+                : Math.max(0, 1 - smoothstep(5.15, 5.45, flightElapsed))
         : 0;
 
-      const flightU = flyingNow
-        ? Math.max(0, Math.min(1, (flightElapsed - 0.55) / 2.65))
-        : 0;
-      const airborneArc = flyingNow && flightElapsed >= 0.55 && flightElapsed <= 3.2
-        ? Math.sin(flightU * Math.PI)
-        : 0;
+      const inDeparture = flyingNow && flightElapsed >= 0.55 && flightElapsed < 1.85;
+      const inWait = flyingNow && flightElapsed >= 1.85 && flightElapsed < 3.75;
+      const inReturn = flyingNow && flightElapsed >= 3.75 && flightElapsed < 5.25;
+      const isAirborne = inDeparture || inWait || inReturn;
+
+      let flyOpacity = 1;
+      if (inDeparture) {
+        flyOpacity = 1 - smoothstep(1.35, 1.8, flightElapsed);
+      } else if (inWait) {
+        flyOpacity = 0;
+      } else if (inReturn) {
+        flyOpacity = smoothstep(3.75, 4.2, flightElapsed);
+      }
+
+      let flightYawTarget = FRONT_YAW;
+      let flightPitchTarget = 0;
+      if (flyingNow) {
+        if (flightElapsed < 0.55) {
+          // Turn toward left (-X world => yaw = 0.08) before take-off
+          const turnP = smoothstep(0.12, 0.52, flightElapsed);
+          flightYawTarget = lerp(FRONT_YAW, 0.08, turnP);
+          flightPitchTarget = -0.14 * turnP;
+        } else if (inDeparture) {
+          flightYawTarget = 0.06;
+          flightPitchTarget = -0.22;
+        } else if (inWait) {
+          flightYawTarget = Math.PI - 0.06;
+          flightPitchTarget = -0.18;
+        } else if (inReturn) {
+          // Fly back in facing right (Math.PI), then turn forward toward viewer while braking
+          const brakeTurn = smoothstep(4.65, 5.25, flightElapsed);
+          flightYawTarget = lerp(Math.PI - 0.06, FRONT_YAW, brakeTurn);
+          flightPitchTarget = lerp(-0.18, 0.05, brakeTurn);
+        }
+      }
 
       if (flyContainerRef.current && flyingNow) {
         const isWide = window.innerWidth >= 1024;
-        const fx = isWide
-          ? -Math.sin(flightU * Math.PI) * 260 + Math.sin(flightU * Math.PI * 2) * 55
-          : Math.sin(flightU * Math.PI * 2) * 70;
-        const fy = isWide
-          ? -Math.sin(flightU * Math.PI) * 270 - Math.sin(flightU * Math.PI * 2) * 28
-          : -Math.sin(flightU * Math.PI) * 195;
-        const squatY = flightElapsed < 0.55 ? smoothstep(0, 0.45, flightElapsed) * 10 : 0;
-        const fScale = 1 + airborneArc * 0.16;
-        flyContainerRef.current.style.transform = `translate3d(${fx.toFixed(1)}px, ${(fy + squatY).toFixed(1)}px, 0) scale(${fScale.toFixed(3)})`;
+        const leftExitDist = isWide ? -860 : -360;
+        const liftY = isWide ? -105 : -75;
+
+        let fx = 0;
+        let fy = 0;
+        let fScale = 1;
+
+        if (flightElapsed < 0.55) {
+          fy = smoothstep(0, 0.42, flightElapsed) * 8;
+        } else if (inDeparture) {
+          const p = (flightElapsed - 0.55) / 1.3;
+          const accel = p * p;
+          fx = leftExitDist * accel;
+          fy = liftY * smoothstep(0, 1, p);
+          fScale = 1 - accel * 0.14;
+        } else if (inWait) {
+          fx = leftExitDist;
+          fy = liftY;
+          fScale = 0.86;
+        } else if (inReturn) {
+          const u = (flightElapsed - 3.75) / 1.5;
+          const decel = 1 - Math.pow(1 - u, 3);
+          fx = leftExitDist * (1 - decel);
+          fy = liftY * (1 - decel);
+          fScale = 0.86 + decel * 0.14;
+        }
+
+        flyContainerRef.current.style.transform = `translate3d(${fx.toFixed(1)}px, ${fy.toFixed(1)}px, 0) scale(${fScale.toFixed(3)})`;
+        flyContainerRef.current.style.opacity = flyOpacity.toFixed(3);
+        flyContainerRef.current.style.pointerEvents = flyOpacity < 0.1 ? "none" : "";
       }
 
       // Slightly pull camera back during thruster burn so full flames stay framed cleanly
@@ -973,37 +1049,32 @@ export function RoboDog3D() {
       const hopPhase = inHop ? (cycle - 4.4) / 1.5 : 0;
       const hopY = inHop ? Math.abs(Math.sin(hopPhase * Math.PI * 2)) * 0.2 : 0;
       const landingBounce =
-        flyingNow && flightElapsed > 3.85
-          ? Math.sin(((flightElapsed - 3.85) / 0.55) * Math.PI) * 0.14
+        flyingNow && flightElapsed > 5.5
+          ? Math.sin(((flightElapsed - 5.5) / 0.5) * Math.PI) * 0.14
           : 0;
       const trotBob = flyingNow
         ? Math.sin(t * 24) * 0.03 * flameBurn
         : Math.abs(Math.sin(t * 4.0)) * 0.035;
       const excitement = flyingNow ? 1 : inHop ? 1 : isHoveredRef.current ? 0.7 : 0.18;
 
-      bodyGroup.position.y = hopY + trotBob + landingBounce + airborneArc * 0.18;
-      const shadowVisibility = Math.max(0.08, 1 - hopY * 0.85 - airborneArc * 0.88);
+      bodyGroup.position.y = hopY + trotBob + landingBounce + (isAirborne ? 0.14 : 0);
+      const shadowVisibility = isAirborne ? 0.05 : Math.max(0.08, 1 - hopY * 0.85);
       shadowMesh.scale.setScalar(shadowVisibility);
-      shadowMat.opacity = Math.max(0.04, (0.46 - hopY * 0.65) * (1 - airborneArc * 0.9));
+      shadowMat.opacity = isAirborne ? 0.03 : Math.max(0.04, 0.46 - hopY * 0.65);
 
-      // Cheeky body sway while facing front + banking turn while flying
+      // Cheeky body sway at rest, clean directional yaw + pitch during flight
       const inWiggle = !flyingNow && cycle >= 6.0 && cycle < 7.2;
       const wiggleOsc = inWiggle
         ? Math.sin(((cycle - 6.0) / 1.2) * Math.PI * 4) * 0.09
         : 0;
-      const flightYaw = flyingNow ? Math.sin(flightU * Math.PI * 2) * 0.65 : 0;
-      const flightPitch = flyingNow
-        ? Math.cos(flightU * Math.PI) * -0.45 * airborneArc - thrusterDeploy * 0.14
-        : 0;
-      const flightRoll = flyingNow ? Math.sin(flightU * Math.PI * 2) * 0.32 : 0;
 
-      dogRoot.rotation.y =
-        FRONT_YAW +
-        wiggleOsc +
-        flightYaw +
-        (flyingNow ? 0 : smoothPointer.x * 0.22 + Math.sin(t * 1.1) * 0.025);
-      bodyGroup.rotation.x = Math.sin(t * 3.1) * 0.04 + wiggleOsc * 0.16 + flightRoll;
-      bodyGroup.rotation.z = flightPitch;
+      dogRoot.rotation.y = flyingNow
+        ? flightYawTarget
+        : FRONT_YAW + wiggleOsc + smoothPointer.x * 0.22 + Math.sin(t * 1.1) * 0.025;
+      bodyGroup.rotation.x = flyingNow
+        ? Math.sin(t * 9) * 0.05 * flameBurn
+        : Math.sin(t * 3.1) * 0.04 + wiggleOsc * 0.16;
+      bodyGroup.rotation.z = flightPitchTarget;
 
       // Curious puppy head tilt + accurate 2D gaze tracking (+rot.y = right, +rot.z = pitch down)
       const inTilt = !flyingNow && cycle >= 2.2 && cycle < 3.8;
@@ -1011,9 +1082,9 @@ export function RoboDog3D() {
         ? Math.sin(((cycle - 2.2) / 1.6) * Math.PI) * 0.2
         : Math.sin(t * 1.7) * 0.035;
       headGroup.rotation.x = tiltRoll;
-      headGroup.rotation.y = flyingNow ? flightYaw * 0.35 : smoothPointer.x * 0.44;
+      headGroup.rotation.y = flyingNow ? 0 : smoothPointer.x * 0.44;
       headGroup.rotation.z =
-        (flyingNow ? -0.22 * airborneArc : smoothPointer.y * 0.34) +
+        (flyingNow ? -0.14 * thrusterDeploy : smoothPointer.y * 0.34) +
         (inHop ? Math.sin(hopPhase * Math.PI * 2) * 0.09 : 0);
 
       // Eyes track cursor smoothly inside their red bezels
@@ -1025,7 +1096,7 @@ export function RoboDog3D() {
 
       // Mouth stays neatly CLOSED most of the time (~80%), opens excitedly on bark/blast-off
       const jawOpen = flyingNow
-        ? 0.24 + Math.abs(Math.sin(t * 14)) * 0.16 * airborneArc
+        ? 0.24 + Math.abs(Math.sin(t * 14)) * 0.16 * (isAirborne ? 1 : 0.4)
         : inHop
           ? Math.abs(Math.sin(hopPhase * Math.PI * 3)) * 0.38
           : 0.015;
@@ -1067,11 +1138,12 @@ export function RoboDog3D() {
         legPivots[i].rotation.z = walkSwing * (1 - retract) + tuckSwing * retract;
       }
 
-      // Deploy thrusters & roar animated rocket flames ("le salen propulsores")
+      // Deploy thrusters & roar animated blue-and-red rocket flames
       const flicker = 0.82 + Math.sin(t * 58) * 0.18;
-      flameOuterMat.opacity = flameBurn * (0.72 + Math.sin(t * 42) * 0.18);
-      flameInnerMat.opacity = flameBurn * (0.85 + Math.cos(t * 52) * 0.15);
-      jetGlow.intensity = flameBurn * (3.6 + flicker * 1.4);
+      flameOuterMat.opacity = flameBurn * (0.76 + Math.sin(t * 42) * 0.18);
+      flameInnerMat.opacity = flameBurn * (0.88 + Math.cos(t * 52) * 0.12);
+      jetGlow.color.setHex(Math.sin(t * 34) > 0 ? 0x1e90ff : 0xff2846);
+      jetGlow.intensity = flameBurn * (3.8 + flicker * 1.6);
 
       for (const thr of thrusters) {
         const s = 0.001 + thrusterDeploy * 0.999;
